@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka2026-pwa-v1';
+const CACHE_NAME = 'osaka2026-pwa-v3';
 const ASSETS = [
   './',
   './index.html',

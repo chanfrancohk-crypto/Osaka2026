@@ -195,6 +195,7 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
       font-size: 12.5px;
+      flex-wrap: wrap;
     }
 
     .status-badge {
@@ -295,45 +296,6 @@
     .hero-info-val {
       font-weight: 600;
       color: var(--text);
-    }
-
-    .hero-memo-strip {
-      margin-top: 10px;
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #78350F;
-      cursor: pointer;
-    }
-
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 14px;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .sub-tabs::-webkit-scrollbar { display: none; }
-
-    .sub-tab {
-      flex: 0 0 auto;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .sub-tab.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
     }
 
     .timeline {
@@ -541,37 +503,7 @@
     .info-card-desc {
       font-size: 13px;
       color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      flex: 0 0 auto;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: var(--crimson);
-      color: #FFFFFF;
-      border-color: var(--crimson);
+      white-space: pre-line;
     }
 
     .bottom-nav {
@@ -919,81 +851,444 @@
           date: "2026-12-17",
           weekday: "星期四",
           region: "香港 ➔ 大阪梅田",
-          morning: "11:45太古出發 / 12:00南昌出發至九龍站，搭乘機場快綫",
-          afternoon: "12:54抵香港機場辦理HK Express UO688寄艙；14:45起飛，19:20抵達關西機場第1航廈 (T1)",
-          evening: "20:35搭乘南海特急Rapi:t直達難波（21:15抵達）；難波站無障礙轉乘地鐵四橋線（4站約8分）直達西梅田站；21:45辦理哈頓西梅田飯店入住；晚餐宵夜時間 OPEN 決定，推薦梅田LUCUA神座拉麵",
-          breakfast: "自理 / 家中輕食",
           lunch: "機場快綫 / 機場禁區輕食",
           dinner: "神座拉麵（LUCUA 大阪店 / 梅田周邊，時間 OPEN 決定）",
           hotel: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-          transportSummary: "出發前48小時填妥Visit Japan Web；抵KIX T1後經2樓天橋往關西機場站搭20:35南海特急Rapi:t直達難波（38分）；轉地鐵四橋線至西梅田站步行約3分即抵哈頓西梅田飯店。",
           timeline: [
             {
               time: "11:45 - 12:54",
               activity: "太太與仔仔香港出發 ➔ 香港站乘機場快綫（爸爸九龍站會合）",
               transport: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 班次，於同一列車會合。",
               tips: "刷八達通或使用預訂二維碼乘車。",
-              mapLabel: "香港站路線連結"
+              mapLabel: "香港站"
             },
             {
               time: "12:54 - 14:45",
               activity: "香港國際機場 (HKG) 辦理登機與托運行李",
               transport: "前往 HK Express UO688 櫃檯辦理登機與托運，隨後出境候機（14:45起飛往關西機場第1航廈T1）。",
               tips: "備妥3位乘客實體護照與 Visit Japan Web 二維碼截圖。",
-              mapLabel: "香港機場客運大樓地圖"
+              mapLabel: "香港國際機場"
             },
             {
               time: "19:20 - 20:35",
               activity: "抵達關西機場第1航廈(T1) ➔ 入境通關 ➔ 關西機場站搭 20:35 南海特急 Rapi:t",
               transport: "辦理入境審查及海關申報後，乘升降機上2樓經天橋往關西機場站，搭 20:35 南海特急 Rapi:t 指定席。",
               tips: "全車對號座並設大型行李架，約38分鐘直達難波。",
-              mapLabel: "關西機場至車站路線"
+              mapLabel: "關西國際機場第1航廈"
             },
             {
               time: "20:35 - 21:15",
               activity: "關西機場站 ➔ 南海特急 Rapi:t β 直達南海難波站",
               transport: "於南海關西機場站搭乘特急 Rapi:t β 直達南海難波站（約21:15抵達）。",
               tips: "車廂設有大型行李放置區與鎖扣。",
-              mapLabel: "南海難波站地圖"
+              mapLabel: "南海難波站"
             },
             {
               time: "21:15 - 21:40",
               activity: "南海難波站 ➔ 大阪地鐵四橋線 (難波 ➔ 西梅田)",
               transport: "由南海難波站步行往地鐵四橋線難波站（Y15），乘往西梅田方向列車（4站約8分鐘）直達西梅田站（Y11）。",
               tips: "刷 Apple Pay Suica / ICOCA 即可。",
-              mapLabel: "地鐵西梅田站地圖"
+              mapLabel: "西梅田站"
             },
             {
               time: "21:40 - 22:15",
               activity: "西梅田站 ➔ 步行至哈頓西梅田飯店 (Hearton Hotel Nishi Umeda) Check-in",
               transport: "由西梅田站出站沿平坦路面步行約3分鐘即達哈頓西梅田飯店。",
               tips: "前台出示3本實體護照正本辦理入住。",
-              mapLabel: "哈頓西梅田飯店地圖"
+              mapLabel: "哈頓西梅田飯店"
             },
             {
               time: "OPEN 決定",
               activity: "晚餐宵夜：神座拉麵（LUCUA 大阪店 / 梅田周邊）",
               transport: "由哈頓西梅田飯店步行約3–5分鐘至梅田周邊或 LUCUA 享用。",
               tips: "時間視當日體力與排隊情況彈性安排（注意避開含蟹餐點）。",
-              mapLabel: "神座拉麵LUCUA店地圖"
+              mapLabel: "神座拉麵 LUCUA 大阪店"
             }
-          ],
-          memos: [],
-          budgets: [],
-          tips: []
+          ]
+        },
+        {
+          dayNum: 2,
+          date: "2026-12-18",
+          weekday: "星期五",
+          region: "大阪此花區 (USJ 全日)",
+          lunch: "USJ 園區內主題餐廳 / 輕食",
+          dinner: "國產牛燒肉食べ放題 あぶりや（道頓堀御堂筋店）",
+          hotel: "哈頓西梅田飯店 / 難波周邊",
+          timeline: [
+            {
+              time: "08:00 - 09:00",
+              activity: "梅田出發 ➔ 往日本環球影城 (USJ)",
+              transport: "搭乘 JR 環狀線至西九條站轉乘 JR 夢咲線至環球城站（Universal City），步行約5分鐘抵達 USJ。",
+              tips: "全程刷 Apple Pay Suica / ICOCA；建議提早抵達排隊。",
+              mapLabel: "日本環球影城"
+            },
+            {
+              time: "09:00 - 18:30",
+              activity: "日本環球影城 (USJ) 暢玩",
+              transport: "園內步行移動。",
+              tips: "入園後立即於官方 App 抽取超級任天堂世界整理券；注意保暖及避開含蟹餐點。",
+              mapLabel: "超級任天堂世界 日本環球影城"
+            },
+            {
+              time: "18:30 - 21:00",
+              activity: "返回市區 ➔ 晚餐燒肉",
+              transport: "乘 JR 夢咲線轉 JR 環狀線／地鐵往市區用餐。",
+              tips: "燒肉／壽喜燒／牛扒優先，避開蟹類。",
+              mapLabel: "道頓堀御堂筋"
+            }
+          ]
+        },
+        {
+          dayNum: 3,
+          date: "2026-12-19",
+          weekday: "星期六",
+          region: "大阪市內 (海遊館 / 梅田 / 心齋橋)",
+          lunch: "天保山 Marketplace 美食街",
+          dinner: "涮涮鍋 / 燒肉 / 室內商場美食",
+          hotel: "大阪市內酒店",
+          timeline: [
+            {
+              time: "09:30 - 13:00",
+              activity: "大阪海遊館 ➔ 天保山周邊",
+              transport: "乘大阪地鐵中央線至大阪港站（Osaka Ko），步行約5分鐘至海遊館。",
+              tips: "建議提前預約入場時段，室內行程避寒方便。",
+              mapLabel: "大阪海遊館"
+            },
+            {
+              time: "13:00 - 17:30",
+              activity: "梅田 / 心齋橋室內商場逛街",
+              transport: "地鐵中央線轉御堂筋線前往梅田或心齋橋。",
+              tips: "多利用百貨及地下街室內動線避寒。",
+              mapLabel: "心齋橋"
+            },
+            {
+              time: "17:30 - 21:00",
+              activity: "晚餐與冬季燈飾散步",
+              transport: "步行或乘地鐵返回酒店。",
+              tips: "注意避開含蟹餐點，選擇燒肉、壽喜燒或牛扒。",
+              mapLabel: "梅田"
+            }
+          ]
+        },
+        {
+          dayNum: 4,
+          date: "2026-12-20",
+          weekday: "星期日",
+          region: "奈良古都（餵鹿・東大寺・奈良町）",
+          lunch: "東向商店街 / 奈良市內定食",
+          dinner: "大阪燒 / 燒肉 / 市內晚餐",
+          hotel: "大阪酒店（當晚辦理黑貓宅急便寄行李）",
+          timeline: [
+            {
+              time: "09:00 - 10:30",
+              activity: "前往近鐵奈良站 ➔ 奈良公園・東大寺",
+              transport: "乘近鐵奈良線快速急行直達近鐵奈良站，步行或乘市巴士前往奈良公園與東大寺。",
+              tips: "餵鹿時留意收好紙張及隨身物品；穿著防滑好走鞋。",
+              mapLabel: "東大寺"
+            },
+            {
+              time: "12:00 - 16:30",
+              activity: "東向商店街午餐 ➔ 奈良町散步 ➔ 返回大阪",
+              transport: "近鐵奈良站乘快速急行返回大阪。",
+              tips: "東向商店街有上蓋，適合冬日覓食與休息。",
+              mapLabel: "近鐵奈良站"
+            },
+            {
+              time: "18:00 - 21:30",
+              activity: "晚餐 ➔ 酒店前台辦理黑貓宅急便寄行李",
+              transport: "於酒店前台填寫黑貓宅急便託運單寄往下一站酒店。",
+              tips: "託運單註明入住日期與英文姓名，切勿放入鋰電池／尿袋。",
+              mapLabel: "大阪難波"
+            }
+          ]
+        },
+        {
+          dayNum: 5,
+          date: "2026-12-21",
+          weekday: "星期一",
+          region: "神戶三宮 ➔ 有馬溫泉",
+          lunch: "神戶三宮牛扒 / 定食",
+          dinner: "有馬溫泉旅館會席料理（不吃蟹）",
+          hotel: "神戶有馬御苑旅館 (Arima Gyoen)",
+          timeline: [
+            {
+              time: "09:30 - 14:00",
+              activity: "輕裝前往神戶三宮 ➔ 神戶牛午餐",
+              transport: "乘阪神電鐵快速急行或 JR 前往神戶三宮。",
+              tips: "大行李已交宅急便託運，只帶輕便背包出行。",
+              mapLabel: "神戶三宮"
+            },
+            {
+              time: "14:00 - 15:30",
+              activity: "前往有馬溫泉 ➔ 入住神戶有馬御苑旅館",
+              transport: "由三宮乘巴士或神戶電鐵前往有馬溫泉，步行平路前往旅館。",
+              tips: "出示實體護照辦理入住。",
+              mapLabel: "神戶有馬御苑旅館"
+            },
+            {
+              time: "15:30 - 21:30",
+              activity: "有馬溫泉街・金泉／銀泉泡湯・晚餐",
+              transport: "旅館及溫泉街步行範圍。",
+              tips: "用餐前再次確認不吃蟹備註。",
+              mapLabel: "有馬溫泉"
+            }
+          ]
+        },
+        {
+          dayNum: 6,
+          date: "2026-12-22",
+          weekday: "星期二",
+          region: "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都",
+          lunch: "有馬溫泉街 / 六甲山輕食",
+          dinner: "京都站前和牛燒肉 / 晚餐",
+          hotel: "京都新阪急酒店 (Hotel New Hankyu Kyoto)",
+          timeline: [
+            {
+              time: "10:00 - 12:30",
+              activity: "退房寄存背包 ➔ 有馬溫泉街午餐",
+              transport: "退房後將背包寄放旅館或使用接駁車往纜車站。",
+              tips: "留意冬日山區氣溫較低，做好防寒。",
+              mapLabel: "六甲有馬空中纜車 有馬溫泉站"
+            },
+            {
+              time: "12:30 - 16:45",
+              activity: "六甲山滑雪場玩雪／滑雪體驗",
+              transport: "乘空中纜車及山上巴士前往六甲山滑雪場。",
+              tips: "可於場內租借雪衣及雪具，注意防滑與防寒。",
+              mapLabel: "六甲山滑雪場"
+            },
+            {
+              time: "16:45 - 20:30",
+              activity: "下山前往京都 ➔ 京都新阪急酒店入住及取行李",
+              transport: "乘纜車／巴士轉乘 JR 往京都站，酒店位於京都站對面。",
+              tips: "於前台領取早前宅急便寄達的行李。",
+              mapLabel: "京都新阪急酒店"
+            }
+          ]
+        },
+        {
+          dayNum: 7,
+          date: "2026-12-23",
+          weekday: "星期三",
+          region: "京都（鐵道博物館・清水寺・祇園）",
+          lunch: "京都站 Porta 地下街 / 市內午餐",
+          dinner: "四條河原町 / 京都站周邊晚餐",
+          hotel: "京都新阪急酒店 (Hotel New Hankyu Kyoto)",
+          timeline: [
+            {
+              time: "09:15 - 12:30",
+              activity: "京都鐵道博物館",
+              transport: "由京都站乘巴士或 JR 前往京都鐵道博物館。",
+              tips: "室內展館為主，適合親子與冬日避寒。",
+              mapLabel: "京都鐵道博物館"
+            },
+            {
+              time: "13:30 - 17:30",
+              activity: "清水寺 ➔ 二三年坂 ➔ 祇園／河原町",
+              transport: "乘京都市巴士前往清水道，步行遊覽後往祇園及河原町。",
+              tips: "石級與斜坡較多，建議穿防滑好走鞋。",
+              mapLabel: "清水寺"
+            },
+            {
+              time: "18:00 - 21:00",
+              activity: "晚餐 ➔ 返回京都站酒店",
+              transport: "乘巴士、地鐵或 JR 返回京都站。",
+              tips: "選擇燒肉、壽喜燒或和食定食，避開蟹類。",
+              mapLabel: "四條河原町"
+            }
+          ]
+        },
+        {
+          dayNum: 8,
+          date: "2026-12-24",
+          weekday: "星期四",
+          region: "京都（嵐山・金閣寺・平安夜）",
+          lunch: "嵐山大街湯豆腐 / 蕎麥麵",
+          dinner: "京都平安夜和牛燒肉 / 拉麵小路",
+          hotel: "京都新阪急酒店 (Hotel New Hankyu Kyoto)",
+          timeline: [
+            {
+              time: "09:00 - 13:30",
+              activity: "嵯峨野觀光小火車 ➔ 嵐山竹林・渡月橋",
+              transport: "乘 JR 嵯峨野線往嵯峨嵐山，轉乘觀光小火車及步行遊覽。",
+              tips: "建議選坐有窗車廂較保暖。",
+              mapLabel: "嵯峨嵐山站"
+            },
+            {
+              time: "14:00 - 16:30",
+              activity: "金閣寺參觀",
+              transport: "乘嵐電轉市巴士或直接乘巴士前往金閣寺。",
+              tips: "留意冬季閉園及停止入場時間。",
+              mapLabel: "金閣寺"
+            },
+            {
+              time: "17:30 - 21:30",
+              activity: "返回京都站 ➔ 平安夜晚餐",
+              transport: "乘巴士或 JR 返回京都站周邊。",
+              tips: "平安夜餐廳較多人，建議提早或彈性安排。",
+              mapLabel: "京都站"
+            }
+          ]
+        },
+        {
+          dayNum: 9,
+          date: "2026-12-25",
+          weekday: "星期五",
+          region: "京都 ➔ 大阪天王寺（聖誕日）",
+          lunch: "大阪城 / 天王寺周邊午餐",
+          dinner: "黑毛和牛壽喜燒聖誕大餐（不吃蟹）",
+          hotel: "大阪萬豪都酒店 (Osaka Marriott Miyako Hotel)",
+          timeline: [
+            {
+              time: "09:00 - 11:00",
+              activity: "退房 ➔ 乘特急 Haruka 前往天王寺 ➔ 寄放行李",
+              transport: "於 JR 京都站乘特急 Haruka 直達天王寺站，酒店直通車站。",
+              tips: "確認隨身物品及行李件數。",
+              mapLabel: "大阪萬豪都酒店"
+            },
+            {
+              time: "11:00 - 16:30",
+              activity: "大阪城天守閣 ➔ 阿倍野／天王寺室內商場購物",
+              transport: "乘 JR 環狀線或大阪地鐵往返大阪城及天王寺。",
+              tips: "滿額購物如需退稅請帶齊實體護照。",
+              mapLabel: "大阪城天守閣"
+            },
+            {
+              time: "17:00 - 21:30",
+              activity: "HARUKAS 300 夜景 ➔ 聖誕壽喜燒晚餐",
+              transport: "酒店及天王寺站步行範圍。",
+              tips: "嚴格避開含蟹餐點。",
+              mapLabel: "阿倍野 HARUKAS"
+            }
+          ]
+        },
+        {
+          dayNum: 10,
+          date: "2026-12-26",
+          weekday: "星期六",
+          region: "大阪天王寺 ➔ 關西機場 ➔ 香港",
+          lunch: "關西機場禁區美食街",
+          dinner: "香港溫暖的家",
+          hotel: "返抵香港",
+          timeline: [
+            {
+              time: "08:30 - 10:45",
+              activity: "早餐／退房 ➔ 天王寺站乘特急 Haruka 往關西機場",
+              transport: "由天王寺站乘 JR 特急 Haruka 前往關西國際機場第1航廈（T1）。",
+              tips: "預留充足時間前往機場及辦理登機。",
+              mapLabel: "天王寺站"
+            },
+            {
+              time: "11:15 - 14:00",
+              activity: "抵達關西機場 T1 ➔ 退稅查驗・寄艙・出境",
+              transport: "機場客運大樓內步行。",
+              tips: "免稅商品需隨身備查驗後再辦理托運。",
+              mapLabel: "關西國際機場"
+            },
+            {
+              time: "14:00 - 18:00",
+              activity: "搭機返抵香港國際機場 ➔ 乘機場快綫回家",
+              transport: "抵港後乘機場快綫及港鐵／交通工具返回住所。",
+              tips: "平安完成 10 日 9 夜關西之旅！",
+              mapLabel: "香港國際機場"
+            }
+          ]
         }
       ],
-      hotels: [],
-      tickets: [],
-      dining: []
+      dining: [
+        {
+          category: "拉麵／輕食",
+          name: "神座拉麵（LUCUA 大阪店 / 梅田周邊）",
+          note: "Day 1 彈性安排；注意避開含蟹配料，適合抵達當晚快速暖胃。",
+          mapLabel: "神座拉麵 LUCUA 大阪店"
+        },
+        {
+          category: "燒肉",
+          name: "國產牛燒肉食べ放題 あぶりや（道頓堀御堂筋店）",
+          note: "Day 2 晚餐方向；偏好燒肉／牛扒，避開蟹類。",
+          mapLabel: "道頓堀御堂筋"
+        },
+        {
+          category: "牛扒／鐵板",
+          name: "神戶三宮牛扒／定食",
+          note: "Day 5 午餐方向；神戶牛為主，不吃蟹。",
+          mapLabel: "神戶三宮"
+        },
+        {
+          category: "會席／溫泉料理",
+          name: "神戶有馬御苑旅館 會席料理",
+          note: "Day 5 晚餐／Day 6 早餐；提前備註嚴格不吃蟹。",
+          mapLabel: "神戶有馬御苑旅館"
+        },
+        {
+          category: "壽喜燒",
+          name: "黑毛和牛壽喜燒（天王寺／阿倍野周邊）",
+          note: "Day 9 聖誕晚餐方向；不吃蟹。",
+          mapLabel: "天王寺站"
+        }
+      ],
+      hotels: [
+        {
+          period: "12/17 – 12/21（4晚）",
+          name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          note: "西梅田站步行約3分鐘；留意行李託運安排與 3 人入住護照正本。",
+          mapLabel: "哈頓西梅田飯店"
+        },
+        {
+          period: "12/21 – 12/22（1晚）",
+          name: "神戶有馬御苑旅館 (Arima Gyoen)",
+          note: "有馬溫泉一泊二食；大行李可提前用黑貓宅急便寄往京都酒店，輕裝出行。",
+          mapLabel: "神戶有馬御苑旅館"
+        },
+        {
+          period: "12/22 – 12/25（3晚）",
+          name: "京都新阪急酒店 (Hotel New Hankyu Kyoto)",
+          note: "JR 京都站對面；可於前台領取宅急便寄達行李，冬季出入車站方便。",
+          mapLabel: "京都新阪急酒店"
+        },
+        {
+          period: "12/25 – 12/26（1晚）",
+          name: "大阪萬豪都酒店 (Osaka Marriott Miyako Hotel)",
+          note: "直通天王寺站及 HARUKAS；翌日搭特急 Haruka 往關西機場快捷。",
+          mapLabel: "大阪萬豪都酒店"
+        }
+      ],
+      tickets: [
+        {
+          name: "Visit Japan Web（入境審查及海關申報）",
+          timing: "出發前填寫並截圖 QR Code",
+          note: "3 位旅客分別填寫並保存離線二維碼，加快入境通關。",
+          mapLabel: "關西國際機場"
+        },
+        {
+          name: "香港機場快綫 & HK Express UO688",
+          timing: "2026-12-17",
+          note: "太太與仔仔於香港站上車，爸爸於九龍站會合；留意行李重量與隨身物品規定。",
+          mapLabel: "香港國際機場"
+        },
+        {
+          name: "南海特急 Rapi:t & Apple Pay Suica / ICOCA",
+          timing: "關西機場 ➔ 難波及市內交通",
+          note: "Rapi:t 為全車對號座；日常 JR、地鐵、巴士可刷 Apple Pay 交通卡。",
+          mapLabel: "南海難波站"
+        },
+        {
+          name: "日本環球影城 (USJ) 門票 & 整理券",
+          timing: "2026-12-18",
+          note: "入園後盡快於官方 App 抽整理券，並備妥 3 本實體護照作免稅用途（如適用）。",
+          mapLabel: "日本環球影城"
+        },
+        {
+          name: "黑貓宅急便（行李直送）",
+          timing: "跨市移動日",
+          note: "託運單寫清楚收件酒店名稱、入住日期及姓名；禁寄鋰電池／尿袋。",
+          mapLabel: "京都新阪急酒店"
+        }
+      ]
     };
 
     let currentView = 'itinerary';
     let selectedDayNum = 1;
-    let day2SubTab = 'timeline';
-    let diningFilter = 'ALL';
-    let ticketFilter = 'ALL';
-
     const BOOKMARK_KEY = 'osaka2026_bookmark_v1';
 
     function getBookmark() {
@@ -1043,7 +1338,7 @@
       if (!q || q === '開啟 Google Maps' || q === '開啟地圖') {
         q = fallbackTitle || '大阪';
       }
-      if (!/(日本|大阪|京都|神戶|有馬|六甲|奈良|關西|香港|梅田|難波|心齋橋|嵐山|清水|金閣)/.test(q)) {
+      if (!/(日本|大阪|京都|神戶|有馬|六甲|奈良|關西|香港|梅田|難波|心齋橋|嵐山|清水|金閣|天王寺)/.test(q)) {
         q = '日本 關西 ' + q;
       }
       return q;
@@ -1096,7 +1391,6 @@
 
     function selectDay(dayNum, scrollToItemIdx = null) {
       selectedDayNum = dayNum;
-      day2SubTab = 'timeline';
       renderAll();
       if (scrollToItemIdx !== null) {
         requestAnimationFrame(() => {
@@ -1187,40 +1481,36 @@
         ? `<button class="bookmark-chip" onclick="selectDay(${bm.dayNum}, ${bm.itemIdx})">🔖 Day ${bm.dayNum}・${escapeHtml(String(bm.label || '').slice(0, 10))}…</button>`
         : `<span style="font-size:11.5px;color:var(--text-muted);">點擊卡片可設書籤</span>`;
 
-      const contentHtml = `
-        <div class="timeline">
-          ${day.timeline.map((item, idx) => {
-            const isBm = bm && bm.dayNum === day.dayNum && bm.itemIdx === idx;
-            const isOpenTime = String(item.time || '').includes('OPEN');
-            const mapLabel = cleanMapQuery(item.mapLabel, item.activity);
-            return `
-              <div class="tl-item ${st === 'past' ? 'is-past' : ''} ${isBm ? 'bookmarked' : ''}" id="tl-item-${day.dayNum}-${idx}">
-                <div class="tl-dot"></div>
-                <div class="tl-card" onclick="openTimelineModal(${day.dayNum}, ${idx})">
-                  <div class="tl-header">
-                    <span class="tl-time ${isOpenTime ? 'open-time' : ''}">${escapeHtml(item.time)}</span>
-                    <button class="tl-bookmark-btn" onclick="event.stopPropagation(); saveBookmark(${day.dayNum}, ${idx}, '${escapeAttr(item.activity)}')">
-                      ${isBm ? '🔖 已標記' : '☆ 書籤'}
-                    </button>
-                  </div>
-                  <div class="tl-title">${escapeHtml(item.activity)}</div>
-                  ${item.transport ? `
-                    <div class="tl-sub-transport">
-                      <strong>🚇 交通動線：</strong>${escapeHtml(item.transport)}
-                    </div>
-                  ` : ''}
-                  <div class="tl-footer">
-                    <span class="tl-detail-hint">點擊展開攻略與詳情 ›</span>
-                    <button class="map-pill-btn" onclick="event.stopPropagation(); openMapModal('${escapeAttr(mapLabel)}', '${escapeAttr(item.activity)}')">
-                      📍 地圖
-                    </button>
-                  </div>
-                </div>
+      const timelineHtml = (day.timeline || []).map((item, idx) => {
+        const isBm = bm && bm.dayNum === day.dayNum && bm.itemIdx === idx;
+        const isOpenTime = String(item.time || '').includes('OPEN');
+        const mapLabel = cleanMapQuery(item.mapLabel, item.activity);
+        return `
+          <div class="tl-item ${st === 'past' ? 'is-past' : ''} ${isBm ? 'bookmarked' : ''}" id="tl-item-${day.dayNum}-${idx}">
+            <div class="tl-dot"></div>
+            <div class="tl-card" onclick="openTimelineModal(${day.dayNum}, ${idx})">
+              <div class="tl-header">
+                <span class="tl-time ${isOpenTime ? 'open-time' : ''}">${escapeHtml(item.time)}</span>
+                <button class="tl-bookmark-btn" onclick="event.stopPropagation(); saveBookmark(${day.dayNum}, ${idx}, '${escapeAttr(item.activity)}')">
+                  ${isBm ? '🔖 已標記' : '☆ 書籤'}
+                </button>
               </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+              <div class="tl-title">${escapeHtml(item.activity)}</div>
+              ${item.transport ? `
+                <div class="tl-sub-transport">
+                  <strong>🚇 交通動線：</strong>${escapeHtml(item.transport)}
+                </div>
+              ` : ''}
+              <div class="tl-footer">
+                <span class="tl-detail-hint">點擊展開攻略與詳情 ›</span>
+                <button class="map-pill-btn" onclick="event.stopPropagation(); openMapModal('${escapeAttr(mapLabel)}', '${escapeAttr(item.activity)}')">
+                  📍 地圖
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       return `
         <div class="status-banner">
@@ -1230,34 +1520,61 @@
         <section class="day-hero is-${st}">
           <div class="hero-meta">
             <span class="hero-day-label">DAY ${day.dayNum} ・ ${day.date} (${day.weekday})</span>
-            <span class="tag-pill">${escapeHtml(day.hotel)}</span>
+            <span class="tag-pill">${escapeHtml(day.hotel || '')}</span>
           </div>
-          <h2 class="hero-title">${escapeHtml(day.region)}</h2>
+          <h2 class="hero-title">${escapeHtml(day.region || '')}</h2>
           <div class="hero-grid">
             <div class="hero-info-box">
-              <div class="hero-info-label">🍱 午餐推薦</div>
-              <div class="hero-info-val">${escapeHtml(day.lunch)}</div>
+              <div class="hero-info-label">🍱 午餐安排</div>
+              <div class="hero-info-val">${escapeHtml(day.lunch || '彈性安排')}</div>
             </div>
             <div class="hero-info-box">
               <div class="hero-info-label">🍽️ 晚餐安排</div>
-              <div class="hero-info-val">${escapeHtml(day.dinner)}</div>
+              <div class="hero-info-val">${escapeHtml(day.dinner || '彈性安排')}</div>
             </div>
           </div>
         </section>
-        ${contentHtml}
+        <div class="timeline">${timelineHtml}</div>
       `;
     }
 
     function renderDiningView() {
-      return `<div class="info-card"><div class="info-card-title">精選餐飲</div><div class="info-card-desc">請於完整行程資料中檢視每日餐飲安排。</div></div>`;
+      return (TRIP_DATA.dining || []).map(d => `
+        <div class="info-card" onclick="openGenericModal('${escapeAttr(d.category)}', '${escapeAttr(d.name)}', [{label:'🍽️ 餐飲備註', body:'${escapeAttr(d.note)}'}], '${escapeAttr(d.mapLabel)}')">
+          <div class="info-card-header">
+            <span class="tag-pill gold">${escapeHtml(d.category)}</span>
+            <button class="map-pill-btn" onclick="event.stopPropagation(); openMapModal('${escapeAttr(d.mapLabel)}', '${escapeAttr(d.name)}')">📍 地圖</button>
+          </div>
+          <div class="info-card-title">${escapeHtml(d.name)}</div>
+          <div class="info-card-desc">${escapeHtml(d.note)}</div>
+        </div>
+      `).join('');
     }
 
     function renderHotelsView() {
-      return `<div class="info-card"><div class="info-card-title">酒店行李</div><div class="info-card-desc">請於完整行程資料中檢視酒店及行李安排。</div></div>`;
+      return (TRIP_DATA.hotels || []).map(h => `
+        <div class="info-card" onclick="openGenericModal('${escapeAttr(h.period)}', '${escapeAttr(h.name)}', [{label:'🏨 住宿與行李重點', body:'${escapeAttr(h.note)}'}], '${escapeAttr(h.mapLabel)}')">
+          <div class="info-card-header">
+            <span class="tag-pill teal">${escapeHtml(h.period)}</span>
+            <button class="map-pill-btn" onclick="event.stopPropagation(); openMapModal('${escapeAttr(h.mapLabel)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+          </div>
+          <div class="info-card-title">${escapeHtml(h.name)}</div>
+          <div class="info-card-desc">${escapeHtml(h.note)}</div>
+        </div>
+      `).join('');
     }
 
     function renderTicketsView() {
-      return `<div class="info-card"><div class="info-card-title">票務交通</div><div class="info-card-desc">請於完整行程資料中檢視票券與交通安排。</div></div>`;
+      return (TRIP_DATA.tickets || []).map(t => `
+        <div class="info-card" onclick="openGenericModal('${escapeAttr(t.timing)}', '${escapeAttr(t.name)}', [{label:'🎫 票務／交通重點', body:'${escapeAttr(t.note)}'}], '${escapeAttr(t.mapLabel)}')">
+          <div class="info-card-header">
+            <span class="tag-pill crimson">${escapeHtml(t.timing)}</span>
+            <button class="map-pill-btn" onclick="event.stopPropagation(); openMapModal('${escapeAttr(t.mapLabel)}', '${escapeAttr(t.name)}')">📍 地圖</button>
+          </div>
+          <div class="info-card-title">${escapeHtml(t.name)}</div>
+          <div class="info-card-desc">${escapeHtml(t.note)}</div>
+        </div>
+      `).join('');
     }
 
     function renderMain() {
@@ -1310,8 +1627,8 @@
 
     function escapeAttr(str) {
       return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/'/g, "\\'")
+        .replace(/\/g, '\\')
+        .replace(/'/g, "\'")
         .replace(/"/g, '&quot;');
     }
 
