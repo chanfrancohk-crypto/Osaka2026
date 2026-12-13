@@ -1,23 +1,32 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="2026關西之旅" />
-  <meta name="theme-color" content="#1e293b" />
-  <title>2026 日本大阪關西10日9夜之旅</title>
+  <meta name="apple-mobile-web-app-title" content="Osaka2026" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>2026 日本大阪・京都聖誕親子之旅</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
+      --card-sub: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --primary: #2563eb;
       --primary-soft: #eff6ff;
-      --accent: #e11d48;
+      --crimson: #be123c;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
       --border: #e2e8f0;
+      --tl-line: #cbd5e1;
       --safe-top: env(safe-area-inset-top, 20px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
@@ -25,12 +34,18 @@
       :root {
         --bg: #0f172a;
         --card: #1e293b;
-        --text: #f1f5f9;
+        --card-sub: #0f172a;
+        --text: #f8fafc;
         --muted: #94a3b8;
         --primary: #60a5fa;
-        --primary-soft: #1e3a8a;
-        --accent: #fb7185;
+        --primary-soft: rgba(59, 130, 246, 0.18);
+        --crimson: #fb7185;
+        --gold: #fbbf24;
+        --gold-soft: rgba(245, 158, 11, 0.16);
+        --teal: #2dd4bf;
+        --teal-soft: rgba(45, 212, 191, 0.15);
         --border: #334155;
+        --tl-line: #475569;
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -39,99 +54,332 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: calc(var(--safe-top) + 56px);
-      padding-bottom: calc(var(--safe-bottom) + 76px);
+      padding-top: calc(var(--safe-top) + 104px);
+      padding-bottom: calc(var(--safe-bottom) + 74px);
       line-height: 1.5;
     }
-    header {
+
+    /* Sticky Top Header + Day Strip */
+    .top-chrome {
       position: fixed;
       top: 0; left: 0; right: 0;
       padding-top: var(--safe-top);
-      height: calc(var(--safe-top) + 56px);
-      background: rgba(30, 41, 59, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #7f1d1d 100%);
       color: #fff;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+    .header-row {
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-left: 16px;
-      padding-right: 16px;
-      z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 0 14px;
+      gap: 8px;
     }
-    header h1 { font-size: 17px; margin: 0; font-weight: 700; }
-    header span { font-size: 12px; color: #93c5fd; }
+    .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
+    .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
+    .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hdr-btn:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.24); }
+
     .day-scroller {
       display: flex;
       overflow-x: auto;
-      gap: 8px;
-      padding: 12px 16px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: calc(var(--safe-top) + 56px);
-      z-index: 90;
+      gap: 7px;
+      padding: 6px 14px 10px;
       scrollbar-width: none;
     }
     .day-scroller::-webkit-scrollbar { display: none; }
     .day-pill {
       flex: 0 0 auto;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
+      min-width: 66px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      text-align: center;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .day-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
-    .container { padding: 14px 16px; max-width: 680px; margin: 0 auto; }
-    .card {
+    .day-pill.past:not(.active) { opacity: 0.52; }
+    .day-pill.today:not(.active) {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.24);
+      color: #fef3c7;
+    }
+    .day-pill-sub { font-size: 10px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
+
+    .container { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
+
+    /* Status & Bookmark Bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 9px 12px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      font-size: 12px;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
+      font-size: 11px;
+    }
+    .st-past { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
+    .st-today { background: var(--gold-soft); color: var(--gold); }
+    .st-upcoming { background: var(--primary-soft); color: var(--primary); }
+
+    .bm-jump-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Day Hero Card */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .hero-card.is-past { border-left-color: #94a3b8; }
+    .hero-card.is-today { border-left-color: #f59e0b; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
+    .hero-meals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+    @media (max-width: 480px) { .hero-meals { grid-template-columns: 1fr; } }
+    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
+    .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
+
+    /* LEFT TIMELINE ARCHITECTURE */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 6px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      background: var(--tl-line);
+      border-radius: 3px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      transition: opacity 0.2s ease;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--primary);
+      z-index: 2;
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .tl-card:active { transform: scale(0.99); }
+
+    /* Real-time Past Dimming State */
+    .tl-item.is-past .tl-dot {
+      background: #94a3b8;
+      box-shadow: 0 0 0 2px #94a3b8;
+    }
+    .tl-item.is-past .tl-card {
+      opacity: 0.52;
+      filter: grayscale(0.45);
+      background: var(--card-sub);
+    }
+    .tl-item.is-past .tl-card:hover,
+    .tl-item.is-past .tl-card:active {
+      opacity: 0.88;
+      filter: grayscale(0.1);
+    }
+
+    /* Current Active Event Highlight */
+    .tl-item.is-current .tl-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
+      transform: scale(1.15);
+    }
+    .tl-item.is-current .tl-card {
+      border: 1.5px solid #10b981;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
+    }
+
+    /* Bookmarked Event Highlight */
+    .tl-item.is-bookmarked .tl-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+      transform: scale(1.18);
+    }
+    .tl-item.is-bookmarked .tl-card {
+      border: 1.5px solid #f59e0b;
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--card) 45%);
+    }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
       background: var(--primary-soft);
       color: var(--primary);
     }
-    .badge.warn { background: rgba(225, 29, 72, 0.12); color: var(--accent); }
-    .title { font-size: 16px; font-weight: 700; margin: 4px 0 8px; }
-    .meta { font-size: 13px; color: var(--muted); margin: 4px 0; }
-    .detail-box {
-      font-size: 13.5px;
-      background: var(--bg);
-      padding: 10px;
+    .tl-item.is-past .time-badge {
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--muted);
+    }
+    .tl-item.is-current .time-badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
+    }
+
+    .bm-btn {
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tl-item.is-bookmarked .bm-btn {
+      background: #f59e0b;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+
+    .tl-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      color: var(--text);
+    }
+    .tl-preview {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tl-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+    }
+    .open-detail-hint {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .mini-map-btn {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Generic Cards (Hotels / Food / Tickets) */
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .info-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+    .tag.warn { background: var(--gold-soft); color: var(--gold); }
+    .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
+    .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .info-box {
+      font-size: 13px;
+      background: var(--card-sub);
+      padding: 9px 11px;
       border-radius: 10px;
       margin-top: 8px;
       border-left: 3px solid var(--primary);
     }
-    .map-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 12px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+
+    /* Bottom Navigation */
     nav.bottom-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -145,121 +393,546 @@
       z-index: 100;
     }
     .nav-btn {
+      flex: 1;
       background: none;
       border: none;
       color: var(--muted);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--primary); }
-    .nav-icon { font-size: 18px; }
-    .hidden { display: none; }
+    .nav-btn.active { color: var(--crimson); }
+    .nav-icon { font-size: 19px; }
+
+    /* Bottom Sheet Modal for Event Details */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 660px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 14px 18px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+      animation: sheetUp 0.2s ease-out;
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 22px; padding: 20px 24px; }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(28px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-handle {
+      width: 38px; height: 4px;
+      background: var(--tl-line);
+      border-radius: 999px;
+      margin: 0 auto 12px;
+    }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sheet-title { font-size: 18px; font-weight: 800; margin: 4px 0 0; }
+    .sheet-close {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card-sub);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sheet-sec {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .sheet-sec.traffic { border-left: 4px solid var(--teal); }
+    .sheet-sec.tip { border-left: 4px solid var(--gold); }
+    .sheet-sec-label { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .sheet-sec.traffic .sheet-sec-label { color: var(--teal); }
+    .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
+    .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
+    .sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-action {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-map { background: #047857; color: #fff; }
+    .btn-bm { background: #d97706; color: #fff; }
+    .btn-close { background: var(--primary); color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>🇯🇵 2026 關西10日9夜</h1>
-    <span>2成人+1少年｜全程避寒</span>
-  </header>
-
-  <div id="dayScroller" class="day-scroller"></div>
+  <div class="top-chrome">
+    <div class="header-row">
+      <div class="header-title">
+        <h1>🇯🇵 2026 關西10日9夜之旅</h1>
+        <span>2026/12/17 – 12/26 ・ 2成人+1少年</span>
+      </div>
+      <div class="header-btns">
+        <button class="hdr-btn" id="btnGoBookmark">🔖 跳至書籤</button>
+        <button class="hdr-btn" id="btnGoNow">⏱️ 現在</button>
+      </div>
+    </div>
+    <div id="dayScroller" class="day-scroller"></div>
+  </div>
 
   <main class="container" id="appContent"></main>
 
   <nav class="bottom-bar">
-    <button class="nav-btn active" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>行程總覽</button>
+    <button class="nav-btn active" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
     <button class="nav-btn" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
     <button class="nav-btn" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
     <button class="nav-btn" onclick="switchTab('tickets', this)"><span class="nav-icon">🎫</span>票務開支</button>
   </nav>
 
+  <!-- Event Detail Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div>
+          <span class="tag" id="modalTime"></span>
+          <h2 class="sheet-title" id="modalTitle"></h2>
+        </div>
+        <button class="sheet-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="sheet-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     const tripData = {
       days: [
         {
-          day: "Day 1", date: "12/17 (四)", area: "香港 ➔ 大阪梅田", hotel: "哈頓西梅田飯店",
+          dayNum: 1, day: "Day 1", isoDate: "2026-12-17", date: "12/17 (四)", area: "香港 ➔ 大阪梅田",
+          hotel: "哈頓西梅田飯店", lunch: "機場快綫 / 機場禁區輕食", dinner: "神座拉麵（LUCUA 大阪店）",
           items: [
-            { time: "11:45 - 14:45", title: "香港出發 ➔ 機場快綫 ➔ HK Express UO688", traffic: "11:45太古 / 12:00南昌出發至九龍站轉機場快綫；14:45起飛，19:20抵關西機場T1。", tip: "出發前48小時填妥 Visit Japan Web；備妥3本護照。" },
-            { time: "20:35 - 21:45", title: "南海特急 Rapi:t ➔ 難波轉四橋線 ➔ 西梅田入住", traffic: "2樓天橋直達關西機場站，掃南海數位QR票搭20:35 Rapi:t直達難波(21:15)；站內轉四橋線(4站約8分)直達西梅田站。", tip: "西梅田出站平路步行3分即抵哈頓西梅田飯店；宵夜推薦LUCUA神座拉麵。" }
+            {
+              time: "11:45 - 12:54",
+              title: "香港出發 ➔ 機場快綫會合前往香港國際機場",
+              traffic: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 同班列車會合，約 12:54 抵達機場。",
+              tip: "刷八達通或預訂二維碼乘車；出發前 48 小時填妥 Visit Japan Web 並截圖保存 3 人 QR Code。",
+              detail: "• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
+              mapQuery: "香港國際機場"
+            },
+            {
+              time: "12:54 - 14:45",
+              title: "香港國際機場 (HKG) 辦理登機與寄艙 ➔ UO688 起飛",
+              traffic: "前往 HK Express UO688 櫃檯辦理登機與行李寄艙（起飛前 60 分鐘關櫃），隨後辦理出境及安檢前往登機閘口，14:45 起飛。",
+              tip: "鋰電池、行動電源（尿袋）必須手提上機，嚴禁放入寄艙行李。",
+              detail: "• 航班編號：HK Express UO688\n• 起飛時間：14:45 香港國際機場 (HKG)\n• 預計抵達：19:20 關西國際機場第 1 航廈 (KIX T1)",
+              mapQuery: "香港國際機場一號客運大樓"
+            },
+            {
+              time: "19:20 - 20:35",
+              title: "抵達關西機場 T1 ➔ 入境審查 ➔ 乘 20:35 南海特急 Rapi:t",
+              traffic: "下機後跟隨指示辦理入境審查及海關申報（出示 Visit Japan Web QR Code），取行李後乘升降機上 2 樓經天橋步行往關西機場站，掃南海數位 QR 票入閘搭 20:35 特急 Rapi:t 指定席。",
+              tip: "南海官網數位 QR 票可直接掃碼入閘，免排隊兌換實體票；車廂設大型行李專用架與密碼鎖。",
+              detail: "• 車程約 38 分鐘直達南海難波站。\n• 若入境較預期早，可於網上改簽更早一班 Rapi:t 座位。",
+              mapQuery: "關西國際機場站"
+            },
+            {
+              time: "21:15 - 21:45",
+              title: "南海難波站 ➔ 地鐵四橋線 ➔ 哈頓西梅田飯店 Check-in",
+              traffic: "21:15 抵達南海難波站後，依指示步行往大阪地鐵四橋線難波站（Y15），刷 Apple Pay Suica / ICOCA 乘往西梅田方向列車（4 站約 8 分鐘）直達終點西梅田站（Y11），出站平路步行約 3 分鐘抵酒店。",
+              tip: "四橋線人流較御堂筋線少，且西梅田為終點站，拖大型行李最輕鬆。",
+              detail: "• 住宿酒店：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)\n• 地址：〒530-0001 大阪府大阪市北區梅田3-3-55\n• 入住需出示全體 3 位住客實體護照正本。",
+              mapQuery: "哈頓西梅田飯店"
+            },
+            {
+              time: "21:45 - 23:00",
+              title: "晚餐宵夜：神座拉麵（LUCUA 大阪店 / 梅田周邊）",
+              traffic: "由哈頓西梅田飯店步行約 3–5 分鐘至梅田周邊或 LUCUA 商場享用晚餐。",
+              tip: "時間視當日體力與排隊情況彈性決定；點餐時注意避開含蟹成分配料。",
+              detail: "• 推薦菜式：白菜醬油叉燒拉麵、溫泉蛋、日式煎餃子。\n• 餐後可於酒店附近便利店補給翌日早餐及飲品。",
+              mapQuery: "神座拉麵 LUCUA 大阪店"
+            }
           ]
         },
         {
-          day: "Day 2", date: "12/18 (五)", area: "USJ 環球影城 ➔ 梅田", hotel: "哈頓西梅田飯店",
+          dayNum: 2, day: "Day 2", isoDate: "2026-12-18", date: "12/18 (五)", area: "USJ 環球影城 ➔ 梅田",
+          hotel: "哈頓西梅田飯店", lunch: "Louie's N.Y. Pizza Parlor (USJ)", dinner: "國產牛燒肉食べ放題 あぶりや（梅田）",
           items: [
-            { time: "07:15 - 08:15", title: "西梅田出發 ➔ USJ 排隊入閘搶任天堂整理券", traffic: "07:15出發搭JR夢咲線直通/西九條轉車抵環球城站；07:30-08:00抵大門。", tip: "過閘首5分鐘App搶任天堂整理券（鎖定16:00亮燈場）；不買Express Pass採「一頭一尾」攻防。" },
-            { time: "08:15 - 18:45", title: "哈利波特 ➔ 11:30錯峰薄餅 ➔ 16:00任天堂 ➔ 退稅出閘", traffic: "頭段衝禁忌之旅＋活米村熱奶油啤酒；午間柯南4D避寒；16:00瑪利歐賽車；善用Single Rider。", tip: "18:45前大門持3本護照辦退稅；19:00搭JR返大阪站，晚餐國產牛燒肉食べ放題 あぶりや（不吃蟹）。" }
+            {
+              time: "07:15 - 08:15",
+              title: "西梅田出發 ➔ 抵達 USJ 大門排隊 ➔ 搶超級任天堂世界整理券",
+              traffic: "07:15 由西梅田步行至 JR 大阪站，搭 JR 環狀線至西九條站轉乘 JR 夢咲線（或直通列車）至環球城站（Universal City），步行約 5 分鐘抵 USJ 大門。",
+              tip: "不買 Express Pass 採「一頭一尾」攻防！過閘後首 5 分鐘內務必開啟 USJ 官方 App 抽取「超級任天堂世界」區域入場整理券（優先鎖定 16:00 亮燈時段）。",
+              detail: "• 建議 07:30–07:45 抵達大門排隊，通常會較官方表定時間提早開園。\n• 出門前確認已在 USJ App 預先掃描綁定 3 張門票 QR Code。",
+              mapQuery: "日本環球影城"
+            },
+            {
+              time: "08:15 - 11:15",
+              title: "頭段進攻：哈利波特魔法世界 ➔ 禁忌之旅 ➔ 活米村熱奶油啤酒",
+              traffic: "入園後趁排隊時間最短，直衝哈利波特園區玩「哈利波特禁忌之旅」及「鷹馬的飛行」。",
+              tip: "冬日早晨氣溫較低，玩完室內設施後可於活米村購買熱奶油啤酒（Hot Butterbeer）暖身。",
+              detail: "• 禁忌之旅為室內暖氣設施，刺激度高。\n• 若有空檔可順道觀看魔杖魔法秀。",
+              mapQuery: "哈利波特的魔法世界 日本環球影城"
+            },
+            {
+              time: "11:15 - 15:45",
+              title: "11:15 錯峰薄餅午餐 ➔ 室內劇場避寒 ➔ 善用 Single Rider",
+              traffic: "11:15 提早前往紐約區 Louie's N.Y. Pizza Parlor 錯峰用餐；下午安排名偵探柯南 4-D 現場表演秀、小小兵乘車遊或好萊塢美夢等項目。",
+              tip: "善用 USJ 官方 App 手機點餐免排長龍；熱門過山車如「飛天翼龍」、「好萊塢美夢」可使用 Single Rider 單人優先通道大幅縮短輪候時間（13 歲少年已符合獨立搭乘資格）。",
+              detail: "• 午餐預算：約 JP¥1,750–1,850/人（1/4 大薄餅套餐）。\n• 避寒策略：下午最凍時段多安排室內 4D 劇場及商店逛街。",
+              mapQuery: "Louie's N.Y. Pizza Parlor USJ"
+            },
+            {
+              time: "16:00 - 18:45",
+              title: "16:00 超級任天堂世界 ➔ 瑪利歐賽車 ➔ 18:45 退稅出閘",
+              traffic: "依整理券時間進入超級任天堂世界，玩「瑪利歐賽車～庫巴的挑戰書～」及「耀西冒險」，欣賞傍晚亮燈夜景；18:15 前往大門旁退稅櫃檯辦理退稅。",
+              tip: "USJ 退稅必須於當日離園前在園內指定櫃檯辦理，並出示購買者實體護照正本與收據。",
+              detail: "• 園內餐飲避開含蟹類小食。\n• 18:45 出閘步行至環球城站搭 JR 返回大阪站。",
+              mapQuery: "超級任天堂世界 日本環球影城"
+            },
+            {
+              time: "19:15 - 21:30",
+              title: "晚餐：國產牛燒肉食べ放題 あぶりや（梅田）",
+              traffic: "由 JR 大阪站步行至梅田分店享用晚餐，餐後步行返回哈頓西梅田飯店休息。",
+              tip: "嚴格避開任何含蟹料理；建議提前於官網預約晚市時段。",
+              detail: "• 餐飲預算：< JP¥6,000/人\n• 主打：國產牛燒肉放題、石鍋拌飯、冷麵。",
+              mapQuery: "あぶりや 梅田"
+            }
           ]
         },
         {
-          day: "Day 3", date: "12/19 (六)", area: "海遊館 / 心齋橋 / 難波", hotel: "哈頓西梅田飯店",
+          dayNum: 3, day: "Day 3", isoDate: "2026-12-19", date: "12/19 (六)", area: "海遊館 / 心齋橋 / 難波",
+          hotel: "哈頓西梅田飯店", lunch: "天保山浪花美食橫丁（北極星／自由軒）", dinner: "豚匠 難波邸（黑豚涮涮鍋竹籠蒸）",
           items: [
-            { time: "09:15 - 13:30", title: "大阪海遊館 ➔ 天保山 Marketplace 午餐＆摩天輪", traffic: "西梅田站搭地鐵四橋線至本町轉中央線往大阪港站。", tip: "全室內暖氣避寒；浪花美食橫丁推薦北極星蛋包飯／自由軒咖哩。" },
-            { time: "13:45 - 21:00", title: "心齋橋大丸/PARCO ➔ 御堂筋彩燈 ➔ 難波黑豚涮涮鍋", traffic: "心齋橋大丸4-A出口設直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘）。", tip: "大丸本館7樓辦退稅；晚餐享用「豚匠 難波邸」黑豚涮涮鍋竹籠蒸。" }
+            {
+              time: "09:15 - 13:30",
+              title: "大阪海遊館（全室內暖氣避寒） ➔ 天保山 Marketplace 午餐",
+              traffic: "西梅田站搭地鐵四橋線至本町站，轉乘中央線至大阪港站（1 號出口步行約 5 分鐘）抵海遊館。",
+              tip: "建議提前網上購買指定入場時段門票免排隊；館內全暖氣非常適合冬日親子。",
+              detail: "• 午餐於隔壁天保山 Marketplace「浪花美食橫丁」享用（推薦北極星蛋包飯、自由軒咖哩，避開蟹類）。\n• 餐後可視天氣決定是否搭乘天保山大摩天輪。",
+              mapQuery: "大阪海遊館"
+            },
+            {
+              time: "13:45 - 18:00",
+              title: "心齋橋大丸百貨 / PARCO 室內購物 ➔ 御堂筋冬季彩燈",
+              traffic: "大阪港站搭中央線至本町站轉御堂筋線至心齋橋站（大丸百貨 4-A 出口設有直達升降機）。",
+              tip: "心齋橋筋商店街有全天候頂蓋遮風避雨；大丸百貨本館 7 樓設有退稅櫃檯（需帶實體護照）。",
+              detail: "• PARCO 6 樓設有吉卜力、哥吉拉、寶可夢等動漫主題商店，適合親子逛街。\n• 17:00 後亮燈可沿御堂筋步行往難波欣賞冬季彩燈。",
+              mapQuery: "大丸心齋橋店"
+            },
+            {
+              time: "18:30 - 21:00",
+              title: "晚餐：豚匠 難波邸（黑豚涮涮鍋） ➔ 四橋線直達返西梅田",
+              traffic: "步行至難波享用晚餐；餐後由地鐵四橋線難波站（Y15）乘列車 4 站（約 8 分鐘）直達西梅田站返酒店。",
+              tip: "熱騰騰黑豚涮涮鍋與竹籠蒸非常暖胃，且完全避開蟹類。",
+              detail: "• 餐飲預算：< JP¥6,000/人\n• 交通提示：從難波返西梅田務必認準藍色標誌的「四橋線 (Yotsubashi Line)」，無需轉車。",
+              mapQuery: "豚匠 難波邸"
+            }
           ]
         },
         {
-          day: "Day 4", date: "12/20 (日)", area: "奈良古都 ➔ 梅田寄行李", hotel: "哈頓西梅田飯店",
+          dayNum: 4, day: "Day 4", isoDate: "2026-12-20", date: "12/20 (日)", area: "奈良古都 ➔ 梅田寄行李",
+          hotel: "哈頓西梅田飯店", lunch: "東向商店街（志津香釜飯 / 麵闘庵烏冬）", dinner: "千房大阪燒（道頓堀 / 梅田）",
           items: [
-            { time: "08:55 - 15:30", title: "近鐵快速急行 ➔ 奈良公園餵鹿 ➔ 東大寺 ➔ 東向商店街", traffic: "西梅田搭四橋線至難波轉09:20近鐵快速急行直達近鐵奈良站（2號出口設升降機）。", tip: "東向商店街全程有蓋避寒（推薦釜飯/熱烏冬）；下午漫步奈良町。" },
-            { time: "16:00 - 21:00", title: "返難波千房大阪燒 ➔ 酒店辦理黑貓宅急便寄行李往京都", traffic: "16:00近鐵返難波/道頓堀晚餐；返回哈頓西梅田飯店。", tip: "晚間於哈頓前台寄出3件大行李往「京都蒙特利酒店」（指定12/22送達，禁放鋰電池/尿袋）。" }
+            {
+              time: "08:55 - 12:00",
+              title: "近鐵快速急行 ➔ 奈良公園餵鹿 ➔ 東大寺大佛殿",
+              traffic: "西梅田站搭地鐵四橋線至難波站，轉乘 09:20 近鐵奈良線「快速急行」直達近鐵奈良站（2 號出口設升降機），步行或乘市巴士往奈良公園與東大寺。",
+              tip: "餵鹿餅時先把紙條撕掉，餵完攤開雙手示意沒有食物；冬日奈良較市區低 2–3 度，注意保暖。",
+              detail: "• 近鐵快速急行無需額外特急券，直接刷 Apple Pay Suica / ICOCA 即可搭乘。\n• 東大寺參道平坦好走，適合一家大小慢慢參觀。",
+              mapQuery: "東大寺"
+            },
+            {
+              time: "12:00 - 16:00",
+              title: "東向商店街有蓋避寒午餐 ➔ 奈良町古街散步",
+              traffic: "由東大寺步行返回近鐵奈良站旁的東向商店街（Higashimuki Shopping Street）用餐，下午漫步奈良町。",
+              tip: "東向商店街全程有頂蓋遮風，冬日休息覓食最舒適（推薦熱騰騰釜飯或烏冬）。",
+              detail: "• 奈良町有許多江戶時代町家改建的雜貨店與和菓子鋪（如中谷堂艾草麻糬）。",
+              mapQuery: "東向商店街 奈良"
+            },
+            {
+              time: "16:00 - 21:00",
+              title: "近鐵返難波 ➔ 千房大阪燒晚餐 ➔ 酒店辦理黑貓宅急便寄行李",
+              traffic: "16:00 由近鐵奈良站乘快速急行返回大阪難波，享用千房大阪燒晚餐後搭四橋線返哈頓西梅田飯店。",
+              tip: "【重要任務】晚間於哈頓西梅田飯店前台填寫「黑貓宅急便」託運單，將 3 件大行李直接寄往後日的「京都蒙特利酒店」（指定 12/22 送達）。",
+              detail: "• 託運單填寫重點：收件酒店名稱「ホテルモントレ京都 (Hotel Monterey Kyoto)」、入住日期「12月22日」、預訂人英文全名。\n• 嚴禁在託運行李內放置行動電源（尿袋）或備用鋰電池。",
+              mapQuery: "哈頓西梅田飯店"
+            }
           ]
         },
         {
-          day: "Day 5", date: "12/21 (一)", area: "梅田 ➔ 神戶三宮 ➔ 有馬溫泉", hotel: "神戶有馬御苑旅館",
+          dayNum: 5, day: "Day 5", isoDate: "2026-12-21", date: "12/21 (一)", area: "梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
+          hotel: "神戶有馬御苑旅館", lunch: "神戶三宮神戶牛鐵板燒 / 定食", dinner: "有馬御苑特撰會席料理（嚴格不吃蟹）",
           items: [
-            { time: "09:30 - 13:30", title: "輕裝退房 ➔ 神戶三宮中心街 ➔ 神戶牛午餐", traffic: "只背輕便背包；阪神大阪梅田站搭直通特急（約30分）或JR新快速（約21分）直達三宮。", tip: "三宮中心街有頂蓋避寒；享用神戶牛鐵板燒/定食（不吃蟹）。" },
-            { time: "14:00 - 21:00", title: "高速巴士直達有馬溫泉 ➔ 入住有馬御苑 ➔ 金銀湯＆會席料理", traffic: "三宮巴士總站搭神姬/JR高速巴士直達有馬溫泉，步行2分平路抵旅館。", tip: "15:00入住協調晚餐時間；享用一泊二食特撰會席料理（嚴格不吃蟹）。" }
+            {
+              time: "09:30 - 13:30",
+              title: "輕裝退房 ➔ 前往神戶三宮中心街 ➔ 享用神戶牛午餐",
+              traffic: "只背 1 晚換洗衣物輕便背包退房；步行至阪神大阪梅田站搭「直通特急」（約 30 分鐘）或 JR 大阪站搭「新快速」（約 21 分鐘）直達神戶三宮。",
+              tip: "三宮中心街有高挑玻璃頂蓋，冬日逛街暖和舒適；午餐享用神戶牛排／鐵板燒，嚴格避開含蟹前菜。",
+              detail: "• 大行李已於昨晚寄往京都，今日上下樓梯與轉乘高速巴士完全零負擔。",
+              mapQuery: "神戶三宮站"
+            },
+            {
+              time: "14:00 - 15:15",
+              title: "三宮高速巴士直達有馬溫泉 ➔ 入住神戶有馬御苑旅館",
+              traffic: "前往三宮巴士總站（Mint Kobe 1 樓）乘搭神姬巴士／JR 高速巴士直達「有馬溫泉」站（車程約 30–40 分鐘），下車步行 2–3 分鐘平路即抵旅館。",
+              tip: "15:00 辦理入住時，於前台再次確認晚餐及早餐「嚴格不吃蟹（カニ不可）」備註，並預約翌日 12:30 往纜車站免費接駁車。",
+              detail: "• 住宿旅館：神戶有馬御苑旅館 (Arima Gyoen)\n• 地址：〒651-1401 兵庫縣神戶市北區有馬町1296\n• 電話：+81-78-904-3737",
+              mapQuery: "神戶有馬御苑旅館"
+            },
+            {
+              time: "15:30 - 21:30",
+              title: "金泉・銀泉雙名湯泡湯體驗 ➔ 旅館一泊二食會席料理",
+              traffic: "旅館內及有馬溫泉街步行範圍。",
+              tip: "有馬御苑同時擁有富含鐵質的紅褐色「金泉」與無色碳酸「銀泉」，建議晚餐前先泡一次，睡前再泡一次。",
+              detail: "• 晚餐於旅館內享用特撰會席料理（已備註全團不吃蟹）。",
+              mapQuery: "有馬溫泉"
+            }
           ]
         },
         {
-          day: "Day 6", date: "12/22 (二)", area: "有馬溫泉 ➔ 六甲山滑雪 ➔ 京都", hotel: "京都蒙特利酒店",
+          dayNum: 6, day: "Day 6", isoDate: "2026-12-22", date: "12/22 (二)", area: "有馬溫泉 ➔ 六甲山滑雪 ➔ 京都",
+          hotel: "京都蒙特利酒店", lunch: "有馬溫泉街（明石燒 / 釜飯）", dinner: "京的燒肉處 弘（京都站前店）",
           items: [
-            { time: "08:00 - 12:20", title: "旅館晨浴 ➔ 日式朝食 ➔ 10:00退房寄背包逛溫泉街", traffic: "漫步湯本坂、金之湯免費足湯；溫泉街享用明石燒/釜飯午餐。", tip: "12:30搭旅館免費接駁車往六甲有馬空中纜車站。" },
-            { time: "12:30 - 23:00", title: "纜車登六甲山滑雪場 ➔ 轉JR新快速往京都入住領行李", traffic: "13:15–16:30六甲山滑雪場玩雪（租雪衣雪具）；下山轉JR新快速直達京都站，轉地鐵烏丸線至烏丸御池站（6號出口設升降機）。", tip: "於京都蒙特利前台領取3件大行李；晚餐「京的燒肉處 弘」；21:00返酒店頂樓天然溫泉Spa（開放至23:00）。" }
+            {
+              time: "08:00 - 12:20",
+              title: "旅館晨浴 ➔ 日式朝食 ➔ 10:00 退房寄背包逛湯本坂溫泉街",
+              traffic: "08:00 享用旅館日式早餐，10:00 退房後將輕便背包暫存旅館前台，步行逛湯本坂老街、炭酸煎餅鋪及金之湯免費足湯。",
+              tip: "11:15 於溫泉街享用明石燒或熱騰騰釜飯午餐，12:15 返回有馬御苑大堂集合。",
+              detail: "• 12:30 搭乘旅館免費接駁車前往「六甲有馬空中纜車 有馬溫泉站」。",
+              mapQuery: "湯本坂 有馬溫泉"
+            },
+            {
+              time: "12:30 - 16:45",
+              title: "六甲有馬空中纜車 ➔ 六甲山滑雪場玩雪體驗",
+              traffic: "12:30 搭接駁車至纜車站，乘空中纜車登上六甲山頂站，轉乘六甲山上巴士直達「六甲山滑雪場 (Rokko Snow Park)」。",
+              tip: "場內設有專為親子設計的「雪樂園 (Snow Land)」玩雪區（可玩雪盆、堆雪人），並可現場租借防寒雪衣、雪褲與雪靴。",
+              detail: "• 山上氣溫接近 0°C 或以下，務必戴好冷帽、手套及圍巾。\n• 16:30 結束玩雪，搭山上巴士轉六甲纜車下山至六甲纜車下站。",
+              mapQuery: "六甲山滑雪場"
+            },
+            {
+              time: "16:45 - 23:00",
+              title: "下山轉 JR 新快速直達京都 ➔ 入住領取行李 ➔ 燒肉弘 ＆ 頂樓溫泉",
+              traffic: "六甲纜車下站乘神戶市巴士 16 系統至 JR 六甲道站，搭 JR 新快速直達京都站，轉地鐵烏丸線至烏丸御池站（6 號出口設升降機步行 2 分鐘）抵京都蒙特利酒店。",
+              tip: "辦理入住時於前台領取 12/20 寄出的 3 件大行李；晚餐享用「京的燒肉處 弘」（不吃蟹）；21:00 後可免費使用酒店頂樓天然溫泉 Spa（開放至 23:00）。",
+              detail: "• 住宿酒店：京都蒙特利酒店 (Hotel Monterey Kyoto)\n• 地址：〒604-8161 京都市中京區烏丸通三條下ル饅頭屋町604",
+              mapQuery: "京都蒙特利酒店"
+            }
           ]
         },
         {
-          day: "Day 7", date: "12/23 (三)", area: "京都 (Porta/清水寺/祇園/河原町)", hotel: "京都蒙特利酒店",
+          dayNum: 7, day: "Day 7", isoDate: "2026-12-23", date: "12/23 (三)", area: "京都 (Porta / 清水寺 / 祇園 / 河原町)",
+          hotel: "京都蒙特利酒店", lunch: "京都站 Porta 地下街（名代豬排 / 杵屋烏冬）", dinner: "四條河原町 / 先斗町晚餐",
           items: [
-            { time: "08:30 - 13:15", title: "京都站前早餐 ➔ Porta地下街室內逛街午餐", traffic: "避開京都鐵道博物館週三休館，上午全室內暖氣逛街。", tip: "推薦進進堂早餐、Porta名代豬排或杵屋烏冬。" },
-            { time: "13:30 - 21:00", title: "清水寺 ➔ 二三年坂 ➔ 祇園花見小路 ➔ 新京極/河原町", traffic: "京都站前搭市巴士往清水道；傍晚漫步八坂神社、新京極有蓋商店街。", tip: "清水寺斜坡宜穿防滑鞋；約20:30返酒店享受頂樓天然溫泉Spa（至23:00）。" }
+            {
+              time: "08:30 - 13:15",
+              title: "京都站前早餐 ➔ Porta 地下街全室內暖氣逛街與午餐",
+              traffic: "烏丸御池站搭地鐵烏丸線至京都站；因京都鐵道博物館逢週三休館，今日上午安排京都站 Porta 地下街與伊勢丹室內逛街避寒。",
+              tip: "早餐推薦「進進堂」現烤麵包；午餐推薦 Porta 內的「名代豬排 かつくら」或「杵屋烏冬」。",
+              detail: "• Porta 地下街全區有暖氣且連通各大百貨，冬日早晨非常舒適。",
+              mapQuery: "京都Porta地下街"
+            },
+            {
+              time: "13:30 - 17:30",
+              title: "清水寺 ➔ 二三年坂 ➔ 八坂神社 ➔ 祇園花見小路",
+              traffic: "京都站前巴士站乘市巴士 206 號至「清水道」站下車，沿緩坡步行上清水寺參拜，隨後經三年坂、二年坂一路下坡漫步至八坂神社與祇園。",
+              tip: "先搭車上清水寺再沿二三年坂一路「下坡」行往祇園，比逆向爬坡省力得多；石板路較滑，建議穿防滑鞋。",
+              detail: "• 沿途可品嚐抹茶雪糕、八橋甜點及購買京都限定伴手禮。",
+              mapQuery: "清水寺"
+            },
+            {
+              time: "17:30 - 21:30",
+              title: "新京極 / 寺町京極有蓋商店街 ➔ 河原町晚餐 ➔ 返酒店泡天然溫泉",
+              traffic: "由祇園步行過四條大橋即達河原町及新京極有蓋商店街；晚餐後乘地鐵烏丸線（四條站 ➔ 烏丸御池站 1 站）返酒店。",
+              tip: "新京極商店街全程有頂蓋遮風；約 20:30 返抵京都蒙特利酒店，可上頂樓天然溫泉 Spa 消除步行疲勞。",
+              detail: "• 晚餐選擇燒肉、壽喜燒、炸豬排或拉麵（避開蟹類）。",
+              mapQuery: "新京極商店街"
+            }
           ]
         },
         {
-          day: "Day 8", date: "12/24 (四)", area: "京都嵐山 ➔ 平安夜和牛大餐", hotel: "京都蒙特利酒店",
+          dayNum: 8, day: "Day 8", isoDate: "2026-12-24", date: "12/24 (四)", area: "京都嵐山 ➔ 平安夜和牛大餐",
+          hotel: "京都蒙特利酒店", lunch: "嵐山大街（湯豆腐鍋 / 手打蕎麥麵）", dinner: "京都平安夜精選和牛燒肉大餐",
           items: [
-            { time: "09:00 - 13:15", title: "JR嵯峨野線往嵐山 ➔ 竹林小徑 ➔ 天龍寺 ➔ 渡月橋午餐", traffic: "烏丸御池轉JR嵯峨野線約10:30抵嵯峨嵐山站。", tip: "午餐推薦嵐山湯豆腐鍋或手打蕎麥麵。" },
-            { time: "14:02 - 21:00", title: "14:02 嵯峨野觀光小火車 ➔ JR馬堀返京都市區", traffic: "搭乘14:02小火車往龜岡（預訂1-4號有窗車廂保暖，右側保津川景）；步行8-10分至JR馬堀站返京都。", tip: "平安夜享精選和牛燒肉大餐（不吃蟹）；晚間返酒店天然溫泉Spa。" }
+            {
+              time: "09:00 - 13:30",
+              title: "JR 嵯峨野線往嵐山 ➔ 竹林小徑 ➔ 天龍寺 ➔ 渡月橋午餐",
+              traffic: "烏丸御池站乘地鐵至京都站（或二條站）轉乘 JR 嵯峨野線，約 10:15 抵達 JR 嵯峨嵐山站，步行遊覽竹林小徑、天龍寺與渡月橋。",
+              tip: "嵐山河畔風較大，需穿防風羽絨；午餐推薦熱騰騰的「嵐山湯豆腐鍋」或「手打蕎麥麵」。",
+              detail: "• 13:30 步行返回「小火車嵯峨站」（緊鄰 JR 嵯峨嵐山站）準備搭乘觀光小火車。",
+              mapQuery: "渡月橋 嵐山"
+            },
+            {
+              time: "14:02 - 16:00",
+              title: "14:02 嵯峨野觀光小火車（有窗暖氣車廂） ➔ JR 馬堀站返京都市區",
+              traffic: "搭乘 14:02 嵯峨野觀光小火車由嵯峨站往龜岡站（約 25 分鐘），抵達後出站步行約 8–10 分鐘平路至 JR 馬堀站，搭 JR 嵯峨野線返回京都市區。",
+              tip: "冬季強烈建議預訂 1–4 號「有玻璃窗車廂」（避開無窗富貴號冷風）；單數號 A/B 座位靠近保津川峽谷景觀。",
+              detail: "• JR 馬堀站往京都方向班次頻密，約 25 分鐘即返抵京都站。",
+              mapQuery: "小火車嵯峨站"
+            },
+            {
+              time: "17:30 - 21:30",
+              title: "平安夜京都和牛燒肉大餐 ➔ 京都站聖誕燈飾 ➔ 酒店 Spa",
+              traffic: "返回京都站或烏丸御池周邊享用平安夜晚餐，餐後欣賞京都站大樓階梯聖誕燈光秀。",
+              tip: "12/24 平安夜餐廳極為爆滿，務必提前訂位，並重申全團不吃蟹。",
+              detail: "• 餐飲預算：< JP¥6,000/人\n• 21:00 返酒店頂樓天然溫泉 Spa 泡湯。",
+              mapQuery: "京都站大樓"
+            }
           ]
         },
         {
-          day: "Day 9", date: "12/25 (五)", area: "京都鐵道博物館 / 金閣寺 (聖誕日)", hotel: "京都蒙特利酒店",
+          dayNum: 9, day: "Day 9", isoDate: "2026-12-25", date: "12/25 (五)", area: "京都鐵道博物館 / 金閣寺 (聖誕日)",
+          hotel: "京都蒙特利酒店", lunch: "京都站 Porta / 伊勢丹午餐", dinner: "黑毛和牛壽喜燒聖誕大餐（不吃蟹）",
           items: [
-            { time: "09:30 - 14:00", title: "京都鐵道博物館（全室內暖氣） ➔ 京都站午餐", traffic: "京都站前搭巴士往博物館（週五正常開館）；午間返Porta/伊勢丹。", tip: "觀賞53輛真實蒸汽火車與新幹線；全室內避寒。" },
-            { time: "14:15 - 21:30", title: "金閣寺 ➔ 四條/京都站聖誕燈飾 ➔ 和牛壽喜燒聖誕大餐", traffic: "京都站前B3搭市巴士205號直達金閣寺道（留意16:00前入場）。", tip: "傍晚百貨退稅；享黑毛和牛壽喜燒聖誕大餐（不吃蟹）；21:00前返酒店泡湯及打包行李。" }
+            {
+              time: "09:30 - 13:30",
+              title: "京都鐵道博物館（全室內暖氣展館） ➔ 京都站午餐",
+              traffic: "京都站前巴士站乘市巴士（205 / 208 號）或 JR 嵯峨野線 1 站至「梅小路京都西站」步行 2 分鐘即達博物館。",
+              tip: "週五正常開館！館內展出 53 輛真實蒸汽火車、新幹線 0 系及模擬駕駛體驗，全室內暖氣舒適好逛。",
+              detail: "• 12:30 返回京都站 Porta 地下街或伊勢丹百貨享用午餐。",
+              mapQuery: "京都鐵道博物館"
+            },
+            {
+              time: "14:00 - 16:30",
+              title: "金閣寺（鹿苑寺）冬季午後陽光巡禮",
+              traffic: "京都站前 B3 乘車處搭市巴士 205 號直達「金閣寺道」站（車程約 40 分鐘），步行 3 分鐘入園。",
+              tip: "金閣寺 17:00 閉園（最後入場約 16:30），務必於 15:30 前抵達，午後陽光照射金閣倒影最清晰。",
+              detail: "• 參觀完畢可乘巴士返四條烏丸或京都站。",
+              mapQuery: "金閣寺"
+            },
+            {
+              time: "17:00 - 22:00",
+              title: "百貨最後退稅衝刺 ➔ 聖誕黑毛和牛壽喜燒大餐 ➔ 打包行李",
+              traffic: "四條烏丸／京都站周邊室內百貨購物及用餐，餐後返回京都蒙特利酒店。",
+              tip: "購物退稅需持 3 本實體護照正本；晚餐享用黑毛和牛壽喜燒慶祝聖誕節（嚴格不吃蟹）。",
+              detail: "• 21:00 前返酒店泡最後一次天然溫泉，並將所有免稅品與戰利品裝箱（液體類務必放入寄艙大行李，行動電源放隨身背包）。",
+              mapQuery: "京都蒙特利酒店"
+            }
           ]
         },
         {
-          day: "Day 10", date: "12/26 (六)", area: "京都 ➔ 關西機場 ➔ 香港", hotel: "香港溫暖的家",
+          dayNum: 10, day: "Day 10", isoDate: "2026-12-26", date: "12/26 (六)", area: "京都 ➔ 關西機場 ➔ 香港",
+          hotel: "香港溫暖的家", lunch: "關西機場 T1 禁區美食街", dinner: "香港溫暖的家",
           items: [
-            { time: "08:00 - 10:50", title: "08:45前退房自攜行李 ➔ 地鐵至京都站 ➔ 特急 Haruka", traffic: "今日不寄黑貓，全家攜3件大行李搭烏丸線升降機至京都站30號月台，搭08:45 Haruka 13號或09:30 Haruka 15號直達關西機場。", tip: "Haruka車廂設專屬大型行李架；約10:00–10:50抵關西機場站。" },
-            { time: "11:00 - 18:00", title: "海關退稅 ➔ HK Express UO687 寄艙 ➔ 14:00起飛返港", traffic: "2樓天橋直達T1 4樓出發大堂；11:30前完成退稅核銷與寄艙（起飛前60分關櫃）。", tip: "過關後免稅店最後衝刺；14:00起飛，約18:00平安返抵香港。" }
+            {
+              time: "08:00 - 10:50",
+              title: "08:45 前退房自攜行李 ➔ 地鐵至京都站 ➔ 特急 Haruka 直達關西機場",
+              traffic: "今日不寄黑貓宅急便！全家自攜 3 件大行李，由烏丸御池站 6 號出口升降機搭地鐵烏丸線至京都站，前往 JR 京都站 30 號月台乘搭 08:45（Haruka 13 號）或 09:30（Haruka 15 號）直達關西機場（約 75–80 分鐘）。",
+              tip: "Haruka 車廂頭尾設有大型行李專用置物架；預先購買指定席確保全家連座。",
+              detail: "• 預計 10:00–10:50 抵達關西機場站。",
+              mapQuery: "JR京都站"
+            },
+            {
+              time: "11:00 - 14:00",
+              title: "關西機場 T1 海關退稅核銷 ➔ UO687 寄艙 ➔ 禁區免稅購物",
+              traffic: "關西機場站出閘上 2 樓經天橋步行至第 1 航廈（T1）4 樓國際線出發大堂。",
+              tip: "11:30 前完成寄艙手續（HK Express 起飛前 60 分鐘準時關櫃）；通過安檢與海關時出示護照完成退稅電子核銷。",
+              detail: "• 航班編號：HK Express UO687\n• 起飛時間：14:00 關西國際機場 (KIX T1)\n• 禁區內可購買 Royce 生朱古力、白色戀人、Press Butter Sand 等手信並享用午餐。",
+              mapQuery: "關西國際機場第1航廈"
+            },
+            {
+              time: "14:00 - 18:00",
+              title: "UO687 飛返香港國際機場 ➔ 乘機場快綫平安回家",
+              traffic: "預計 17:45–18:00 返抵香港國際機場，辦理入境及領取行李後乘機場快綫及港鐵返家。",
+              tip: "平安圓滿完成 2026 關西 10 日 9 夜聖誕親子之旅！",
+              detail: "• 抵達香港後記得分發隨身物品與檢查行李件數。",
+              mapQuery: "香港國際機場"
+            }
           ]
         }
       ],
       hotels: [
-        { dates: "12/17 (四) – 12/21 (一) • 4晚", name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)", addr: "〒530-0001 大阪府大阪市北區梅田3-3-55", tel: "+81-6-6342-1111", time: "Check-in 15:00 / Check-out 12:00", note: "距地鐵四橋線西梅田站步行約3分鐘；12/20晚前台寄黑貓宅急便3件大行李往京都蒙特利酒店（指定12/22送達）。" },
-        { dates: "12/21 (一) – 12/22 (二) • 1晚", name: "神戶有馬御苑旅館 (Arima Gyoen)", addr: "〒651-1401 兵庫縣神戶市北區有馬町1296", tel: "+81-78-904-3737", time: "Check-in 15:00 / Check-out 10:00", note: "距有馬溫泉站及高速巴士站步行2-3分平路；設金泉與銀泉大浴場；含一泊二食會席料理（不吃蟹）；12:30設免費接駁車往空中纜車站。" },
-        { dates: "12/22 (二) – 12/26 (六) • 4晚", name: "京都蒙特利酒店 (Hotel Monterey Kyoto)", addr: "〒604-8161 京都府京都市中京區烏丸通三條下ル饅頭屋町604", tel: "+81-75-251-7111", time: "Check-in 15:00 / Check-out 11:00", note: "烏丸御池站6號出口（設升降機）步行約2分；頂樓設天然溫泉Spa（開放至23:00）；12/22入住領取3件大行李。" }
+        {
+          dates: "12/17 (四) – 12/21 (一) • 4晚",
+          name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          addr: "〒530-0001 大阪府大阪市北區梅田3-3-55",
+          tel: "+81-6-6342-1111",
+          time: "Check-in 15:00 / Check-out 12:00",
+          note: "距地鐵四橋線西梅田站步行約 3 分鐘平路；12/20 晚於前台寄黑貓宅急便 3 件大行李往京都蒙特利酒店（指定 12/22 送達）。"
+        },
+        {
+          dates: "12/21 (一) – 12/22 (二) • 1晚",
+          name: "神戶有馬御苑旅館 (Arima Gyoen)",
+          addr: "〒651-1401 兵庫縣神戶市北區有馬町1296",
+          tel: "+81-78-904-3737",
+          time: "Check-in 15:00 / Check-out 10:00",
+          note: "距有馬溫泉站及高速巴士站步行 2–3 分平路；設金泉與銀泉大浴場；含一泊二食會席料理（嚴格不吃蟹）；12/22 12:30 設免費接駁車往空中纜車站。"
+        },
+        {
+          dates: "12/22 (二) – 12/26 (六) • 4晚",
+          name: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          addr: "〒604-8161 京都府京都市中京區烏丸通三條下ル饅頭屋町604",
+          tel: "+81-75-251-7111",
+          time: "Check-in 15:00 / Check-out 11:00",
+          note: "烏丸御池站 6 號出口（設升降機）步行約 2 分；頂樓設天然溫泉 Spa（開放至 23:00）；12/22 入住領取 3 件大行李；12/26 退房自攜行李搭 Haruka 往機場。"
+        }
       ],
       food: [
-        { day: "Day 1 晚餐", name: "神座拉麵（LUCUA 大阪店）", dish: "白菜醬油叉燒拉麵、溫泉蛋、煎餃子", price: "JP¥1,000–1,800/人", note: "免預約，售票機點餐" },
-        { day: "Day 2 午餐", name: "Louie's N.Y. Pizza Parlor (USJ)", dish: "1/4大薄餅套餐、熱奶油啤酒", price: "JP¥1,750–1,850/人", note: "11:15提早錯峰入座，可用手機點餐" },
+        { day: "Day 1 晚餐", name: "神座拉麵（LUCUA 大阪店）", dish: "白菜醬油叉燒拉麵、溫泉蛋、煎餃子", price: "JP¥1,000–1,800/人", note: "免預約，售票機點餐，避開含蟹配料" },
+        { day: "Day 2 午餐", name: "Louie's N.Y. Pizza Parlor (USJ)", dish: "1/4 大薄餅套餐、熱奶油啤酒", price: "JP¥1,750–1,850/人", note: "11:15 提早錯峰入座，可用手機點餐" },
         { day: "Day 2 晚餐", name: "國產牛燒肉食べ放題 あぶりや（梅田）", dish: "國產牛燒肉放題", price: "< JP¥6,000/人", note: "嚴格備註不吃蟹" },
         { day: "Day 3 晚餐", name: "豬肉涮涮鍋竹籠蒸 豚匠 難波邸", dish: "黑豚涮涮鍋、竹籠蒸料理", price: "< JP¥6,000/人", note: "難波站近四橋線返西梅田" },
         { day: "Day 4 晚餐", name: "千房（道頓堀大廈店 / 梅田分店）", dish: "道頓堀燒、廣島燒、炒麵", price: "JP¥1,500–2,500/人", note: "晚間返酒店寄黑貓行李" },
@@ -268,103 +941,380 @@
         { day: "Day 8–9 晚餐", name: "京都精選和牛燒肉 ＆ 黑毛和牛壽喜燒", dish: "平安夜和牛燒肉 / 聖誕壽喜燒大餐", price: "< JP¥6,000/人", note: "聖誕期間提前預約，嚴格不吃蟹" }
       ],
       tickets: [
-        { cat: "入境申報", name: "Visit Japan Web（入境及海關）", cost: "免費 (JP¥0)", note: "出發前48小時填寫3人資料並截圖保存離線QR Code" },
-        { cat: "香港交通", name: "機場快綫（香港/九龍站 ➔ 機場）", cost: "約 HK$315–$345 (3人)", note: "太太及仔仔香港站12:30上車；爸爸九龍站12:33同車會合" },
-        { cat: "關西交通", name: "南海特急 Rapi:t ＋ 地鐵四橋線", cost: "JP¥4,950 (3人)", note: "南海官網數位QR票直接掃碼入閘，免換實體票" },
-        { cat: "主題樂園", name: "日本環球影城 (USJ) 1日門票", cost: "約 JP¥25,800–32,700 (3人)", note: "不買Fast Pass；入園首5分鐘App搶任天堂整理券" },
+        { cat: "入境申報", name: "Visit Japan Web（入境及海關）", cost: "免費 (JP¥0)", note: "出發前 48 小時填寫 3 人資料並截圖保存離線 QR Code" },
+        { cat: "香港交通", name: "機場快綫（香港/九龍站 ➔ 機場）", cost: "約 HK$315–$345 (3人)", note: "太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合" },
+        { cat: "關西交通", name: "南海特急 Rapi:t ＋ 地鐵四橋線", cost: "JP¥4,950 (3人)", note: "南海官網數位 QR 票直接掃碼入閘，免換實體票" },
+        { cat: "主題樂園", name: "日本環球影城 (USJ) 1 日門票", cost: "約 JP¥25,800–32,700 (3人)", note: "不買 Fast Pass；入園首 5 分鐘 App 搶任天堂整理券" },
         { cat: "日常交通", name: "Apple Pay 手機 Suica / ICOCA", cost: "按程扣款", note: "關西地鐵、JR、近鐵、市巴士全程拍卡" },
-        { cat: "已記開支", name: "機票 ＆ 有馬溫泉旅館預付", cost: "機票 HK$13,073｜有馬 HK$3,582.63", note: "大阪及京都酒店（Trip.com預訂）按訂單明細結算" }
+        { cat: "已記開支", name: "機票 ＆ 有馬溫泉旅館預付", cost: "機票 HK$13,073｜有馬 HK$3,582.63", note: "大阪及京都酒店（Trip.com 預訂）按訂單明細結算" }
       ]
     };
 
-    let currentTab = 'itinerary';
+    const BOOKMARK_KEY = "osaka2026_pwa_bookmark_v2";
+    let currentTab = "itinerary";
     let selectedDay = 0;
 
-    function initDayScroller() {
-      const scroller = document.getElementById('dayScroller');
-      scroller.innerHTML = tripData.days.map((d, idx) =>
-        `<button class="day-pill ${idx === selectedDay ? 'active' : ''}" onclick="selectDay(${idx})">${d.day} ${d.date.split(' ')[0]}</button>`
-      ).join('');
+    function getBookmark() {
+      try {
+        const raw = localStorage.getItem(BOOKMARK_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
     }
 
-    function selectDay(idx) {
+    function setBookmark(dayIdx, itemIdx, label) {
+      const bm = { dayIdx, itemIdx, label, savedAt: Date.now() };
+      try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bm)); } catch (e) {}
+      showToast(`🔖 已儲存書籤：Day ${dayIdx + 1}・${label.slice(0, 14)}`);
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    // Parse "HH:MM - HH:MM" into start/end minutes from 00:00
+    function parseTimeRange(timeStr) {
+      const m = String(timeStr || "").match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      const startMin = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      let endMin = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      if (endMin < startMin) endMin += 24 * 60;
+      return { startMin, endMin };
+    }
+
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    // Determine event temporal state ('past' | 'current' | 'upcoming') based on real-time clock
+    function getEventTemporalState(dayIsoDate, timeStr) {
+      const now = new Date();
+      const todayStr = getLocalDateStr(now);
+      if (dayIsoDate < todayStr) return "past";
+      if (dayIsoDate > todayStr) return "upcoming";
+
+      const range = parseTimeRange(timeStr);
+      if (!range) return "upcoming";
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      if (nowMin > range.endMin) return "past";
+      if (nowMin >= range.startMin && nowMin <= range.endMin) return "current";
+      return "upcoming";
+    }
+
+    function getDayTemporalState(dayIsoDate) {
+      const todayStr = getLocalDateStr(new Date());
+      if (dayIsoDate < todayStr) return "past";
+      if (dayIsoDate === todayStr) return "today";
+      return "upcoming";
+    }
+
+    function initDayScroller() {
+      const scroller = document.getElementById("dayScroller");
+      if (currentTab !== "itinerary") {
+        scroller.classList.add("hidden");
+        return;
+      }
+      scroller.classList.remove("hidden");
+      const bm = getBookmark();
+      scroller.innerHTML = tripData.days.map((d, idx) => {
+        const st = getDayTemporalState(d.isoDate);
+        const hasBm = bm && bm.dayIdx === idx;
+        const subText = hasBm ? "🔖書籤" : (st === "past" ? "已過" : (st === "today" ? "今日" : d.date.split(" ")[1]));
+        return `
+          <button class="day-pill ${idx === selectedDay ? "active" : ""} ${st}" onclick="selectDay(${idx})">
+            <div>${d.day} ${d.date.split(" ")[0]}</div>
+            <div class="day-pill-sub">${subText}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectDay(idx, scrollToItemIdx = null) {
       selectedDay = idx;
-      initDayScroller();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+      if (scrollToItemIdx !== null) {
+        requestAnimationFrame(() => {
+          const card = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function switchTab(tab, btn) {
       currentTab = tab;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('dayScroller').classList.toggle('hidden', tab !== 'itinerary');
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openEventModal(dayIdx, itemIdx) {
+      const d = tripData.days[dayIdx];
+      const item = d.items[itemIdx];
+      const bm = getBookmark();
+      const isBm = bm && bm.dayIdx === dayIdx && bm.itemIdx === itemIdx;
+      const state = getEventTemporalState(d.isoDate, item.time);
+      const stateLabel = state === "past" ? " ・ 已過時段" : (state === "current" ? " ・ 進行中" : "");
+
+      document.getElementById("modalTime").textContent = `${d.day} ${d.date} ・ ${item.time}${stateLabel}`;
+      document.getElementById("modalTitle").textContent = item.title;
+
+      let bodyHtml = "";
+      if (item.traffic) {
+        bodyHtml += `
+          <div class="sheet-sec traffic">
+            <div class="sheet-sec-label">🚇 詳細交通動線與出入口指引</div>
+            <div class="sheet-sec-body">${escapeHtml(item.traffic)}</div>
+          </div>
+        `;
+      }
+      if (item.detail) {
+        bodyHtml += `
+          <div class="sheet-sec">
+            <div class="sheet-sec-label">📋 行程細項與備忘</div>
+            <div class="sheet-sec-body">${escapeHtml(item.detail)}</div>
+          </div>
+        `;
+      }
+      if (item.tip) {
+        bodyHtml += `
+          <div class="sheet-sec tip">
+            <div class="sheet-sec-label">💡 攻略 / 餐飲 / 退稅提示</div>
+            <div class="sheet-sec-body">${escapeHtml(item.tip)}</div>
+          </div>
+        `;
+      }
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.title)}`;
+      document.getElementById("modalActions").innerHTML = `
+        <a class="btn-action btn-map" href="${mapUrl}" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+        <button class="btn-action btn-bm" onclick="setBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}'); closeModal();">
+          ${isBm ? "🔖 已設為當前書籤" : "🔖 設為進度書籤"}
+        </button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openInfoModal(badge, title, lines, mapQuery = null) {
+      document.getElementById("modalTime").textContent = badge;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = lines.map(l => `
+        <div class="sheet-sec ${l.type || ""}">
+          <div class="sheet-sec-label">${escapeHtml(l.label)}</div>
+          <div class="sheet-sec-body">${escapeHtml(l.text)}</div>
+        </div>
+      `).join("");
+
+      let actions = "";
+      if (mapQuery) {
+        actions += `<a class="btn-action btn-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}" target="_blank" rel="noopener">📍 Google Maps 導航</a>`;
+      }
+      actions += `<button class="btn-action btn-close" onclick="closeModal()">關閉</button>`;
+      document.getElementById("modalActions").innerHTML = actions;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("open");
     }
 
     function render() {
-      const container = document.getElementById('appContent');
-      if (currentTab === 'itinerary') {
+      const container = document.getElementById("appContent");
+      if (currentTab === "itinerary") {
         const d = tripData.days[selectedDay];
+        const dayState = getDayTemporalState(d.isoDate);
+        const bm = getBookmark();
+
+        const stHtml = dayState === "past"
+          ? `<span class="status-pill st-past">⏳ 已過期日期 (${d.isoDate})</span>`
+          : (dayState === "today"
+            ? `<span class="status-pill st-today">✨ 今日行程 (${d.isoDate})</span>`
+            : `<span class="status-pill st-upcoming">📅 即將出發 (${d.isoDate})</span>`);
+
+        const bmHtml = bm
+          ? `<button class="bm-jump-chip" onclick="selectDay(${bm.dayIdx}, ${bm.itemIdx})">🔖 Day ${bm.dayIdx + 1}・${escapeHtml(bm.label.slice(0, 11))}…</button>`
+          : `<span style="color:var(--muted);font-size:11px;">點擊卡片右上角「☆ 書籤」可儲存進度</span>`;
+
+        const timelineHtml = d.items.map((item, idx) => {
+          const evState = getEventTemporalState(d.isoDate, item.time);
+          const isBm = bm && bm.dayIdx === selectedDay && bm.itemIdx === idx;
+          const statusTag = evState === "past" ? "（已過）" : (evState === "current" ? "（進行中）" : "");
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.title)}`;
+
+          return `
+            <div class="tl-item is-${evState} ${isBm ? "is-bookmarked" : ""}" id="event-${selectedDay}-${idx}">
+              <div class="tl-dot"></div>
+              <div class="tl-card" onclick="openEventModal(${selectedDay}, ${idx})">
+                <div class="tl-head">
+                  <span class="time-badge">🕒 ${escapeHtml(item.time)}${statusTag}</span>
+                  <button class="bm-btn" onclick="event.stopPropagation(); setBookmark(${selectedDay}, ${idx}, '${escapeAttr(item.title)}')">
+                    ${isBm ? "🔖 已書籤" : "☆ 書籤"}
+                  </button>
+                </div>
+                <div class="tl-title">${escapeHtml(item.title)}</div>
+                <div class="tl-preview">🚇 ${escapeHtml(item.traffic)}</div>
+                <div class="tl-foot">
+                  <span class="open-detail-hint">點擊展開交通與攻略詳情 ›</span>
+                  <a class="mini-map-btn" href="${mapUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 地圖</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
         container.innerHTML = `
-          <div class="card" style="border-color: var(--primary);">
-            <div class="card-header">
-              <span class="badge">${d.day} • ${d.date}</span>
-              <span class="badge warn">🏨 ${d.hotel}</span>
-            </div>
-            <div class="title">${d.area}</div>
+          <div class="status-bar">
+            ${stHtml}
+            ${bmHtml}
           </div>
-          ${d.items.map(item => `
-            <div class="card">
-              <span class="badge">${item.time}</span>
-              <div class="title">${item.title}</div>
-              <div class="meta">🚇 <strong>交通動線：</strong>${item.traffic}</div>
-              <div class="detail-box">💡 <strong>重點備忘：</strong>${item.tip}</div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.title.split('➔').pop().trim())}" target="_blank">📍 Google Maps 導航</a>
+          <div class="hero-card is-${dayState}">
+            <div class="hero-top">
+              <span class="hero-day">${d.day} ・ ${d.date}</span>
+              <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
             </div>
-          `).join('')}
+            <div class="hero-title">${escapeHtml(d.area)}</div>
+            <div class="hero-meals">
+              <div class="meal-box"><strong>🍱 午餐安排</strong>${escapeHtml(d.lunch)}</div>
+              <div class="meal-box"><strong>🍽️ 晚餐安排</strong>${escapeHtml(d.dinner)}</div>
+            </div>
+          </div>
+          <div class="timeline">${timelineHtml}</div>
         `;
-      } else if (currentTab === 'hotels') {
+      } else if (currentTab === "hotels") {
         container.innerHTML = tripData.hotels.map(h => `
-          <div class="card">
-            <span class="badge">${h.dates}</span>
-            <div class="title">${h.name}</div>
-            <div class="meta">📍 ${h.addr}</div>
-            <div class="meta">📞 <a href="tel:${h.tel}" style="color:var(--primary)">${h.tel}</a> ｜ 🕒 ${h.time}</div>
-            <div class="detail-box">${h.note}</div>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name)}" target="_blank">🗺️ 開啟 Google Maps</a>
+          <div class="info-card" onclick="openInfoModal('${escapeAttr(h.dates)}', '${escapeAttr(h.name)}', [
+            {label:'📍 地址與電話', text:'${escapeAttr(h.addr)}\\n電話：${escapeAttr(h.tel)}\\n${escapeAttr(h.time)}'},
+            {label:'🧳 住宿與行李指引', text:'${escapeAttr(h.note)}', type:'tip'}
+          ], '${escapeAttr(h.name)}')">
+            <div class="info-head">
+              <span class="tag">${escapeHtml(h.dates)}</span>
+              <a class="mini-map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name)}" target="_blank" onclick="event.stopPropagation()">📍 地圖</a>
+            </div>
+            <div class="info-title">${escapeHtml(h.name)}</div>
+            <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
+            <div class="info-meta">📞 ${escapeHtml(h.tel)} ｜ 🕒 ${escapeHtml(h.time)}</div>
+            <div class="info-box">${escapeHtml(h.note)}</div>
           </div>
-        `).join('');
-      } else if (currentTab === 'food') {
+        `).join("");
+      } else if (currentTab === "food") {
         container.innerHTML = tripData.food.map(f => `
-          <div class="card">
-            <div class="card-header">
-              <span class="badge">${f.day}</span>
-              <span class="badge warn">${f.price}</span>
+          <div class="info-card" onclick="openInfoModal('${escapeAttr(f.day)}', '${escapeAttr(f.name)}', [
+            {label:'🍽️ 主打菜式與預算', text:'主打：${escapeAttr(f.dish)}\\n預算：${escapeAttr(f.price)}'},
+            {label:'💡 餐飲備註', text:'${escapeAttr(f.note)}', type:'tip'}
+          ], '${escapeAttr(f.name)}')">
+            <div class="info-head">
+              <span class="tag">${escapeHtml(f.day)}</span>
+              <span class="tag warn">${escapeHtml(f.price)}</span>
             </div>
-            <div class="title">${f.name}</div>
-            <div class="meta">🍽️ <strong>主打：</strong>${f.dish}</div>
-            <div class="detail-box">${f.note}</div>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name)}" target="_blank">📍 搜尋餐廳位置</a>
+            <div class="info-title">${escapeHtml(f.name)}</div>
+            <div class="info-meta">🍽️ <strong>主打：</strong>${escapeHtml(f.dish)}</div>
+            <div class="info-box">${escapeHtml(f.note)}</div>
           </div>
-        `).join('');
-      } else if (currentTab === 'tickets') {
+        `).join("");
+      } else if (currentTab === "tickets") {
         container.innerHTML = tripData.tickets.map(t => `
-          <div class="card">
-            <div class="card-header">
-              <span class="badge">${t.cat}</span>
-              <span class="badge warn">${t.cost}</span>
+          <div class="info-card" onclick="openInfoModal('${escapeAttr(t.cat)}', '${escapeAttr(t.name)}', [
+            {label:'💰 費用估算', text:'${escapeAttr(t.cost)}'},
+            {label:'🎫 使用與備忘', text:'${escapeAttr(t.note)}', type:'traffic'}
+          ])">
+            <div class="info-head">
+              <span class="tag">${escapeHtml(t.cat)}</span>
+              <span class="tag warn">${escapeHtml(t.cost)}</span>
             </div>
-            <div class="title">${t.name}</div>
-            <div class="detail-box">${t.note}</div>
+            <div class="info-title">${escapeHtml(t.name)}</div>
+            <div class="info-box">${escapeHtml(t.note)}</div>
           </div>
-        `).join('');
+        `).join("");
       }
     }
 
-    initDayScroller();
-    render();
+    function renderAll() {
+      initDayScroller();
+      render();
+    }
+
+    document.getElementById("btnGoBookmark").addEventListener("click", () => {
+      const bm = getBookmark();
+      if (!bm) {
+        showToast("尚未設定書籤，點擊行程卡片右上角「☆ 書籤」即可記錄！");
+        return;
+      }
+      currentTab = "itinerary";
+      document.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      selectDay(bm.dayIdx, bm.itemIdx);
+      showToast(`🔖 已跳轉至 Day ${bm.dayIdx + 1} 書籤位置`);
+    });
+
+    document.getElementById("btnGoNow").addEventListener("click", () => {
+      const todayStr = getLocalDateStr(new Date());
+      let targetDayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
+      if (targetDayIdx === -1) {
+        const upcomingIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
+        targetDayIdx = upcomingIdx !== -1 ? upcomingIdx : 0;
+      }
+      currentTab = "itinerary";
+      document.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      const d = tripData.days[targetDayIdx];
+      let targetItemIdx = d.items.findIndex(it => getEventTemporalState(d.isoDate, it.time) !== "past");
+      if (targetItemIdx === -1) targetItemIdx = 0;
+      selectDay(targetDayIdx, targetItemIdx);
+      showToast(`⏱️ 已定位至 ${d.day} 當前／下一個行程`);
+    });
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(s) {
+      return String(s || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initial boot: prioritize saved bookmark, otherwise today's date, otherwise Day 1
+    (function init() {
+      const bm = getBookmark();
+      const todayStr = getLocalDateStr(new Date());
+      const todayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
+      if (bm && typeof bm.dayIdx === "number") {
+        selectedDay = bm.dayIdx;
+      } else if (todayIdx !== -1) {
+        selectedDay = todayIdx;
+      } else {
+        const nextIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
+        selectedDay = nextIdx !== -1 ? nextIdx : 0;
+      }
+      renderAll();
+
+      // Auto-refresh dimming every 60 seconds
+      setInterval(() => {
+        if (currentTab === "itinerary") renderAll();
+      }, 60000);
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
