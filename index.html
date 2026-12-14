@@ -67,7 +67,7 @@
       padding-top: calc(var(--safe-top) + 66px);
     }
 
-    /* Sticky Top Header + Day Strip (Safe clearance below iPhone Dynamic Island) */
+    /* Sticky Top Header + Day Strip */
     .top-chrome {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -224,8 +224,8 @@
     .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
     .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
     .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
-    .hero-meals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
-    @media (max-width: 480px) { .hero-meals { grid-template-columns: 1fr; } }
+    .hero-meals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
+    @media (max-width: 560px) { .hero-meals { grid-template-columns: 1fr; } }
     .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
     .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
 
@@ -273,7 +273,6 @@
     }
     .tl-card:active { transform: scale(0.99); }
 
-    /* Real-time Past Dimming State */
     .tl-item.is-past .tl-dot {
       background: #94a3b8;
       box-shadow: 0 0 0 2px #94a3b8;
@@ -289,7 +288,6 @@
       filter: grayscale(0.1);
     }
 
-    /* Current Active Event Highlight */
     .tl-item.is-current .tl-dot {
       background: #10b981;
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
@@ -300,7 +298,6 @@
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
     }
 
-    /* Bookmarked Event Highlight */
     .tl-item.is-bookmarked .tl-dot {
       background: #f59e0b;
       box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
@@ -447,7 +444,6 @@
       cursor: pointer;
     }
 
-    /* Inline Accordion Expand Drawer inside Timeline Card */
     .tl-expand-panel {
       display: none;
       margin-top: 10px;
@@ -497,6 +493,70 @@
     .inline-btn.green { background: var(--green); color: #fff; border-color: var(--green); }
     .inline-btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
 
+    /* Dining Filter & Option Cards */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+    .meal-slot-block {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .meal-slot-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dining-opt-card {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .dining-opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .dining-opt-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .dining-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Map Zoom Bar */
     .map-zoom-bar {
       display: flex;
@@ -531,7 +591,7 @@
       border-color: var(--teal);
     }
 
-    /* Generic Cards (Hotels / Food / Tickets / Bookmarks) */
+    /* Generic Cards */
     .info-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -544,6 +604,7 @@
     .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
     .tag.warn { background: var(--gold-soft); color: var(--gold); }
     .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.crimson { background: rgba(190, 18, 60, 0.12); color: var(--crimson); }
     .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
     .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
     .info-box {
@@ -657,7 +718,6 @@
     .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
     .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
 
-    /* Popup Map Frame */
     .map-box {
       width: 100%;
       height: 340px;
@@ -673,7 +733,6 @@
       border: 0;
     }
 
-    /* Expense & Import Forms inside Modal */
     .exp-form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -750,7 +809,6 @@
     .btn-ticket { background: #be123c; color: #fff; }
     .btn-close { background: var(--primary); color: #fff; }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 64px);
@@ -776,7 +834,7 @@
     <div class="header-row">
       <div class="header-title">
         <h1>🇯🇵 2026 關西10日9夜之旅</h1>
-        <span>2026/12/17 – 12/26 ・ 2成人+1少年</span>
+        <span>2026/12/17 – 12/26 ・ 2成人+1少年 ・ 不吃蟹</span>
       </div>
       <div class="header-btns">
         <button type="button" class="hdr-btn" id="btnMyBookmarks">🔖 我的書籤 (<span id="bmCountBadge">0</span>)</button>
@@ -791,7 +849,7 @@
   <nav class="bottom-bar">
     <button type="button" class="nav-btn active" data-nav="itinerary" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
     <button type="button" class="nav-btn" data-nav="hotels" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
-    <button type="button" class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
+    <button type="button" class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選餐飲</button>
     <button type="button" class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
   </nav>
 
@@ -862,7 +920,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v1";
+    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v2";
     const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
     const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
@@ -893,1828 +951,595 @@
     let unsubscribeCloud = null;
     let cloudStatus = "connecting";
 
-    function normalizeTripSchema(raw) {
-      if (!raw || typeof raw !== "object" || !Array.isArray(raw.days) || raw.days.length === 0) {
-        return null;
-      }
-      const travelers = raw.travelers && typeof raw.travelers === "object"
-        ? raw.travelers
-        : { adults: 2, teens: 1, totalCount: 3, note: "2位成人＋1位13歲少年（按3成人計）" };
-      const dietaryRules = raw.dietaryRules && typeof raw.dietaryRules === "object"
-        ? raw.dietaryRules
-        : { noCrab: true, excludedChains: ["溫野菜", "壽司郎"], lunchStyle: "順路輕食為主", dinnerBudgetLimitPerPersonJPY: 6000 };
-
-      const days = raw.days.map((d, idx) => {
-        const dayNum = typeof d.day === "number" ? d.day : (d.dayNum || idx + 1);
-        const rawDate = String(d.date || "");
-        const isoMatch = rawDate.match(/^\d{4}-\d{2}-\d{2}/);
-        const isoDate = d.isoDate || (isoMatch ? isoMatch[0] : "");
-        const weekdayStr = d.weekday ? ` (${d.weekday})` : "";
-        const shortDate = isoMatch ? `${isoMatch[0].slice(5).replace("-", "/")}${weekdayStr}` : rawDate;
-        const meals = d.meals && typeof d.meals === "object" ? d.meals : {};
-        const lunchText = d.lunch || meals.lunch || "午餐";
-        const dinnerText = d.dinner || meals.dinner || "晚餐";
-        const diningOptions = d.diningOptions && typeof d.diningOptions === "object" ? d.diningOptions : null;
-
-        let items = Array.isArray(d.items) && d.items.length > 0 ? d.items : [];
-        if (items.length === 0) {
-          const buildTipLunch = () => {
-            const lList = (diningOptions && Array.isArray(diningOptions.lunch)) ? diningOptions.lunch : [];
-            return lList.length ? `午市推介：${lList.map(x => x.name).join(" / ")}` : (dietaryRules.lunchStyle || "順路輕食為主");
-          };
-          const buildTipDinner = () => {
-            const cap = dietaryRules.dinnerBudgetLimitPerPersonJPY ? `晚餐上限 JP¥${dietaryRules.dinnerBudgetLimitPerPersonJPY}/人` : "";
-            const noCrab = dietaryRules.noCrab ? "嚴格不吃蟹" : "";
-            const excl = Array.isArray(dietaryRules.excludedChains) && dietaryRules.excludedChains.length
-              ? `排除：${dietaryRules.excludedChains.join("、")}`
-              : "";
-            return [noCrab, cap, excl].filter(Boolean).join(" ・ ");
-          };
-          if (d.morning) {
-            items.push({
-              time: "上午時段",
-              title: `${d.area || "當日行程"} — 上午`,
-              traffic: d.transportAndNotes || "",
-              tip: dietaryRules.lunchStyle || "順路輕食為主",
-              detail: d.morning,
-              mapQuery: d.area || "大阪"
-            });
-          }
-          if (d.afternoon) {
-            items.push({
-              time: "下午時段",
-              title: `${d.area || "當日行程"} — 下午`,
-              traffic: d.transportAndNotes || "",
-              tip: buildTipLunch(),
-              detail: d.afternoon,
-              mapQuery: d.area || "大阪"
-            });
-          }
-          if (d.evening) {
-            items.push({
-              time: "晚間時段",
-              title: `${d.area || "當日行程"} — 晚間與住宿`,
-              traffic: d.transportAndNotes || "",
-              tip: buildTipDinner(),
-              detail: `${d.evening}${d.hotel ? "\n🏨 住宿：" + d.hotel : ""}`,
-              mapQuery: d.hotel || d.area || "大阪"
-            });
-          }
-        }
-
-        return {
-          ...d,
-          dayNum,
-          isoDate,
-          day: typeof d.day === "string" && d.day.startsWith("Day") ? d.day : `Day ${dayNum}`,
-          date: shortDate || d.date || "",
-          lunch: lunchText,
-          dinner: dinnerText,
-          hotel: d.hotel || "",
-          transportAndNotes: d.transportAndNotes || "",
-          diningOptions,
-          items
-        };
-      });
-
-      const hotels = Array.isArray(raw.hotels) && raw.hotels.length > 0
-        ? raw.hotels
-        : (() => {
-            const seen = new Set();
-            const list = [];
-            days.forEach((d, i) => {
-              if (d.hotel && !seen.has(d.hotel) && !d.hotel.includes("溫暖的家")) {
-                seen.add(d.hotel);
-                list.push({
-                  id: "hotel_" + d.hotel.replace(/[^a-zA-Z0-9]+/g, "_").toLowerCase(),
-                  dayNum: d.dayNum || (i + 1),
-                  dayLabel: `${d.day} (${d.isoDate || d.date})`,
-                  dates: `${d.isoDate || d.date} 起入住`,
-                  name: d.hotel,
-                  addr: `日本關西 — ${d.area || ""}`,
-                  tel: "請參閱訂房確認單",
-                  time: "依酒店入住規定",
-                  note: d.transportAndNotes || ""
-                });
-              }
-            });
-            return list;
-          })();
-
-      const food = Array.isArray(raw.food) && raw.food.length > 0
-        ? raw.food
-        : (() => {
-            const list = [];
-            days.forEach(d => {
-              const opts = d.diningOptions || {};
-              ["lunch", "dinner"].forEach(slot => {
-                const arr = Array.isArray(opts[slot]) ? opts[slot] : [];
-                arr.forEach(o => {
-                  list.push({
-                    day: `${d.day} ${slot === "lunch" ? "午餐推介" : "晚餐推介"}`,
-                    name: o.name || "",
-                    dish: `${o.type || ""} ・ 排隊：${o.queueTime || "-"}`,
-                    price: o.budget || "",
-                    note: o.bookingMethod || ""
-                  });
-                });
-              });
-            });
-            return list;
-          })();
-
-      const tickets = Array.isArray(raw.tickets) && raw.tickets.length > 0
-        ? raw.tickets
-        : [
+    // Built-in default data aligned with Google Sheet "行程" & "飲食" + importable JSON schema
+    const DEFAULT_TRIP_DATA = {
+      tripTitle: "2026 日本大阪關西10日9夜之旅",
+      dateRange: "2026-12-17 至 2026-12-26",
+      travelers: {
+        adults: 2,
+        teens: 1,
+        totalCount: 3,
+        note: "2位成人＋1位13歲少年（按3成人計）"
+      },
+      dietaryRules: {
+        noCrab: true,
+        excludedChains: ["溫野菜", "壽司郎"],
+        lunchStyle: "順路輕食為主",
+        dinnerBudgetLimitPerPersonJPY: 6000
+      },
+      days: [
+        {
+          dayNum: 1, day: "Day 1", isoDate: "2026-12-17", date: "12/17 (四)", area: "香港 ➔ 大阪梅田",
+          hotel: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "香港出發前輕食／機場快綫沿線簡餐", type: "輕食", budget: "約 HK$40–$80 / 人", queueTime: "0–10 分鐘", bookingMethod: "免預約，即買即走" },
+              { name: "香港國際機場禁區外輕食咖啡／烘焙店", type: "輕食", budget: "約 HK$50–$90 / 人", queueTime: "5–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "隨身輕食／便利店飲品", type: "輕食", budget: "約 HK$20–$50 / 人", queueTime: "免排隊", bookingMethod: "自備或現場購買" }
+            ],
+            lunch: [
+              { name: "關西機場第1航廈輕食／日式簡餐", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "南海特急 Rapi:t 車內／難波站前輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "0–10 分鐘", bookingMethod: "免預約，即買即食" },
+              { name: "西梅田／酒店周邊便利店或輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，現場選購" }
+            ],
+            dinner: [
+              { name: "西梅田／梅田周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "視晚間時段約 10–25 分鐘", bookingMethod: "視店家支援 Tabelog / 官網預約或現場候位" },
+              { name: "難波／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "現場候位或線上訂位" },
+              { name: "西梅田酒店附近晚市輕盈和食／定食", type: "晚餐推介", budget: "約 JP¥2,000–JP¥4,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" }
+            ]
+          },
+          items: [
             {
-              cat: "行程概覽",
-              name: raw.tripTitle || "2026 日本大阪關西10日9夜之旅",
-              cost: raw.dateRange || "",
-              note: travelers.note || ""
+              time: "11:45 - 12:54",
+              title: "香港出發 ➔ 機場快綫會合前往香港國際機場",
+              traffic: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 同班列車會合，約 12:54 抵達機場。",
+              tip: "刷八達通或預訂二維碼乘車；出發前 48 小時填妥 Visit Japan Web 並截圖保存 3 人 QR Code。",
+              detail: "• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
+              ticketInfo: "• 機場快綫（香港/九龍站 ➔ 機場）：約 HK$315–$345（3人）\n• 備註：太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合；可用八達通或預訂二維碼車票。",
+              mapQuery: "香港國際機場"
             },
             {
-              cat: "飲食規則",
-              name: `晚餐上限 JP¥${dietaryRules.dinnerBudgetLimitPerPersonJPY || 6000}/人${dietaryRules.noCrab ? "（嚴格不吃蟹）" : ""}`,
-              cost: dietaryRules.lunchStyle || "",
-              note: Array.isArray(dietaryRules.excludedChains) && dietaryRules.excludedChains.length
-                ? `排除：${dietaryRules.excludedChains.join("、")}`
-                : ""
+              time: "12:54 - 14:45",
+              title: "香港國際機場 (HKG) 辦理登機與寄艙 ➔ UO688 起飛",
+              traffic: "前往 HK Express UO688 櫃檯辦理登機與行李寄艙（起飛前 60 分鐘關櫃），隨後辦理出境及安檢前往登機閘口，14:45 起飛。",
+              tip: "鋰電池、行動電源（尿袋）必須手提上機，嚴禁放入寄艙行李。",
+              detail: "• 航班編號：HK Express UO688\n• 起飛時間：14:45 香港國際機場 (HKG)\n• 預計抵達：19:20 關西國際機場第 1 航廈 (KIX T1)",
+              ticketInfo: "• 去程機票（HK Express UO688）：已預付（來回機票合共 HK$13,073）\n• Visit Japan Web 入境及海關申報：免費 (JP¥0)，出發前 48 小時填妥並截圖 3 人 QR Code。",
+              mapQuery: "香港國際機場一號客運大樓"
+            },
+            {
+              time: "19:20 - 20:35",
+              title: "抵達關西機場 T1 ➔ 入境審查 ➔ 乘 20:35 南海特急 Rapi:t",
+              traffic: "下機後跟隨指示辦理入境審查及海關申報（出示 Visit Japan Web QR Code），取行李後乘升降機上 2 樓經天橋步行往關西機場站，掃南海數位 QR 票入閘搭 20:35 特急 Rapi:t 指定席。",
+              tip: "南海官網數位 QR 票可直接掃碼入閘，免排隊兌換實體票；車廂設大型行李專用架與密碼鎖。",
+              detail: "• 車程約 38 分鐘直達南海難波站。\n• 若入境較預期早，可於網上改簽更早一班 Rapi:t 座位。",
+              ticketInfo: "• 南海特急 Rapi:t ＋ 地鐵四橋線套票：JP¥4,950（3人）\n• 購票方式：南海電鐵官網預購數位 QR 票，手機直接掃碼入閘，免排隊兌換實體票。",
+              mapQuery: "關西國際機場站"
+            },
+            {
+              time: "21:15 - 23:00",
+              title: "南海難波站 ➔ 地鐵四橋線 ➔ 哈頓西梅田飯店入住 ➔ 晚餐宵夜",
+              traffic: "21:15 抵南海難波站後無障礙轉乘地鐵四橋線（刷 Suica/IC 卡，4 站約 8 分）直達西梅田站終點，出站平路步行 3 分抵哈頓西梅田飯店；21:45 入住，晚餐宵夜時間 OPEN 決定。",
+              tip: "四橋線人流較御堂筋線少，且西梅田為終點站，拖大型行李最輕鬆；全團嚴格不吃蟹。",
+              detail: "• 住宿酒店：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)\n• 晚餐宵夜視當日體力、行程進度與現場排隊/入座情況彈性決定。",
+              mapQuery: "哈頓西梅田飯店"
             }
-          ];
-
-      return {
-        tripTitle: raw.tripTitle || "2026 日本大阪關西10日9夜之旅",
-        dateRange: raw.dateRange || "2026-12-17 至 2026-12-26",
-        travelers,
-        dietaryRules,
-        days,
-        hotels,
-        food,
-        tickets
-      };
-    }
-
-    const DEFAULT_TRIP_DATA = {
-          "tripTitle": "2026 日本大阪關西10日9夜之旅",
-          "dateRange": "2026-12-17 至 2026-12-26",
-          "travelers": {
-                "adults": 2,
-                "teens": 1,
-                "totalCount": 3,
-                "note": "2位成人＋1位13歲少年（按3成人計）"
-          },
-          "dietaryRules": {
-                "noCrab": true,
-                "excludedChains": [
-                      "溫野菜",
-                      "壽司郎"
-                ],
-                "lunchStyle": "順路輕食為主",
-                "dinnerBudgetLimitPerPersonJPY": 6000
-          },
-          "days": [
-                {
-                      "day": "Day 1",
-                      "date": "12/17 (星期四)",
-                      "weekday": "星期四",
-                      "area": "香港 ➔ 大阪梅田",
-                      "morning": "11:45太古出發 / 12:00南昌出發至九龍站，搭乘機場快綫",
-                      "afternoon": "12:54抵香港機場辦理HK Express UO688寄艙；14:45起飛，19:20抵達關西機場第1航廈 (T1)",
-                      "evening": "20:35搭乘南海特急Rapi:t直達難波（21:15抵達）；難波站無障礙轉乘地鐵四橋線（4站約8分）直達西梅田站；21:45辦理哈頓西梅田飯店入住；晚餐宵夜時間 OPEN 決定，享用晚餐",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                      "transportAndNotes": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "香港出發前輕食／機場快綫沿線簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 HK$40–$80 / 人",
-                                        "queueTime": "0–10 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  },
-                                  {
-                                        "name": "香港國際機場禁區外輕食咖啡／烘焙店",
-                                        "type": "輕食",
-                                        "budget": "約 HK$50–$90 / 人",
-                                        "queueTime": "5–15 分鐘",
-                                        "bookingMethod": "免預約，現場點餐"
-                                  },
-                                  {
-                                        "name": "隨身輕食／便利店飲品",
-                                        "type": "輕食",
-                                        "budget": "約 HK$20–$50 / 人",
-                                        "queueTime": "免排隊",
-                                        "bookingMethod": "自備或現場購買"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "關西機場第1航廈輕食／日式簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,000–JP¥1,800 / 人",
-                                        "queueTime": "5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "南海特急 Rapi:t 車內／難波站前輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "0–10 分鐘",
-                                        "bookingMethod": "免預約，即買即食"
-                                  },
-                                  {
-                                        "name": "西梅田／酒店周邊便利店或輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，現場選購"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "西梅田／梅田周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "視晚間時段約 10–25 分鐘",
-                                        "bookingMethod": "視店家支援 Tabelog / 官網預約或現場候位"
-                                  },
-                                  {
-                                        "name": "難波／四橋線沿線推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–25 分鐘",
-                                        "bookingMethod": "現場候位或線上訂位"
-                                  },
-                                  {
-                                        "name": "西梅田酒店附近晚市輕盈和食／定食",
-                                        "type": "晚餐推介",
-                                        "budget": "約 JP¥2,000–JP¥4,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  }
-                            ]
-                      },
-                      "dayNum": 1,
-                      "isoDate": "2026-12-17",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "香港 ➔ 大阪梅田 — 上午行程",
-                                  "traffic": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "11:45太古出發 / 12:00南昌出發至九龍站，搭乘機場快綫",
-                                  "mapQuery": "香港 ➔ 大阪梅田"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "香港 ➔ 大阪梅田 — 下午行程",
-                                  "traffic": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。",
-                                  "tip": "午市推介：關西機場第1航廈輕食／日式簡餐, 南海特急 Rapi:t 車內／難波站前輕食",
-                                  "detail": "12:54抵香港機場辦理HK Express UO688寄艙；14:45起飛，19:20抵達關西機場第1航廈 (T1)",
-                                  "mapQuery": "香港 ➔ 大阪梅田"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "香港 ➔ 大阪梅田 — 晚間與住宿",
-                                  "traffic": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "20:35搭乘南海特急Rapi:t直達難波（21:15抵達）；難波站無障礙轉乘地鐵四橋線（4站約8分）直達西梅田站；21:45辦理哈頓西梅田飯店入住；晚餐宵夜時間 OPEN 決定，享用晚餐\n🏨 住宿：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                                  "mapQuery": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 2",
-                      "date": "12/18 (星期五)",
-                      "weekday": "星期五",
-                      "area": "大阪此花區 (USJ) ➔ 梅田",
-                      "morning": "07:15西梅田出發，07:30–08:00抵USJ大門排隊準備入閘（週五常提早30–60分開閘）；過閘首5分鐘App搶任天堂整理券（鎖定16:00亮燈場）；①頭段直衝哈利波特禁忌之旅＋活米村熱奶油啤酒；②順遊侏羅紀飛天翼龍/大白鯊",
-                      "afternoon": "11:30錯峰薄餅午餐；③正午避寒柯南4D現場秀；彈性逛小小兵/歡樂好聲音；④16:00亮燈入超級任天堂玩瑪利歐賽車：庫巴的挑戰書；⑤尾段執漏侏羅紀乘船遊（善用Single Rider）",
-                      "evening": "18:45前大門採購免稅退稅出閘，19:00環球城站乘JR夢咲線直通/西九條轉車直達JR大阪站返梅田；晚餐時間 OPEN 決定（視出園體力與排隊彈性決定），享用國產牛燒肉食べ放題 あぶりや（梅田店/阪急梅田店，不吃蟹）；梅田散步回酒店",
-                      "meals": {
-                            "breakfast": "便利店熱飲、飯糰、三文治（排隊入園前吃完）",
-                            "lunch": "Louie's N.Y. 薄餅 (11:30錯峰午餐) / 活米村熱奶油啤酒 / 耀西小食",
-                            "dinner": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，時間 OPEN 決定，不吃蟹）"
-                      },
-                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                      "transportAndNotes": "07:30–08:00抵門口搶頭啖湯；不買Express Pass落實「一頭一尾」攻防；體感可低至3–6°C，採洋蔥式保暖穿法；園內購物滿額持3本護照辦退稅；全程刷手機Suica。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "西梅田／環球城站前便利店輕食（飯糰、三文治、熱飲）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，入園排隊前吃完"
-                                  },
-                                  {
-                                        "name": "大阪站／西梅田烘焙輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥700–JP¥1,300 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，現場購買"
-                                  },
-                                  {
-                                        "name": "酒店附近輕食飲品外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,100 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "Louie's N.Y. Pizza Parlor（路易斯紐約披薩餐廳，11:30錯峰）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,500–JP¥2,500 / 人",
-                                        "queueTime": "錯峰約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場排隊入座"
-                                  },
-                                  {
-                                        "name": "活米村熱奶油啤酒／園區輕食小站",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,600 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場排隊"
-                                  },
-                                  {
-                                        "name": "超級任天堂世界 耀西小食／園區簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,000–JP¥2,000 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "需持園區門票及整理券／入場資格，現場點餐"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "約 JP¥4,500–JP¥6,000 / 人",
-                                        "queueTime": "預約可減排；晚間熱門時段約 15–35 分鐘",
-                                        "bookingMethod": "官方網站／EPARK 線上預約（不吃蟹）"
-                                  },
-                                  {
-                                        "name": "梅田周邊其他精選燒肉／和食推介（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "官網或訂位平台預約／現場候位"
-                                  },
-                                  {
-                                        "name": "西梅田一帶晚市推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "現場候位或線上預約"
-                                  }
-                            ]
-                      },
-                      "dayNum": 2,
-                      "isoDate": "2026-12-18",
-                      "lunch": "Louie's N.Y. 薄餅 (11:30錯峰午餐) / 活米村熱奶油啤酒 / 耀西小食",
-                      "dinner": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，時間 OPEN 決定，不吃蟹）",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "大阪此花區 (USJ) ➔ 梅田 — 上午行程",
-                                  "traffic": "07:30–08:00抵門口搶頭啖湯；不買Express Pass落實「一頭一尾」攻防；體感可低至3–6°C，採洋蔥式保暖穿法；園內購物滿額持3本護照辦退稅；全程刷手機Suica。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "07:15西梅田出發，07:30–08:00抵USJ大門排隊準備入閘（週五常提早30–60分開閘）；過閘首5分鐘App搶任天堂整理券（鎖定16:00亮燈場）；①頭段直衝哈利波特禁忌之旅＋活米村熱奶油啤酒；②順遊侏羅紀飛天翼龍/大白鯊",
-                                  "mapQuery": "大阪此花區 (USJ) ➔ 梅田"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "大阪此花區 (USJ) ➔ 梅田 — 下午行程",
-                                  "traffic": "07:30–08:00抵門口搶頭啖湯；不買Express Pass落實「一頭一尾」攻防；體感可低至3–6°C，採洋蔥式保暖穿法；園內購物滿額持3本護照辦退稅；全程刷手機Suica。",
-                                  "tip": "午市推介：Louie's N.Y. Pizza Parlor（路易斯紐約披薩餐廳，11:30錯峰）, 活米村熱奶油啤酒／園區輕食小站",
-                                  "detail": "11:30錯峰薄餅午餐；③正午避寒柯南4D現場秀；彈性逛小小兵/歡樂好聲音；④16:00亮燈入超級任天堂玩瑪利歐賽車：庫巴的挑戰書；⑤尾段執漏侏羅紀乘船遊（善用Single Rider）",
-                                  "mapQuery": "大阪此花區 (USJ) ➔ 梅田"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "大阪此花區 (USJ) ➔ 梅田 — 晚間與住宿",
-                                  "traffic": "07:30–08:00抵門口搶頭啖湯；不買Express Pass落實「一頭一尾」攻防；體感可低至3–6°C，採洋蔥式保暖穿法；園內購物滿額持3本護照辦退稅；全程刷手機Suica。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "18:45前大門採購免稅退稅出閘，19:00環球城站乘JR夢咲線直通/西九條轉車直達JR大阪站返梅田；晚餐時間 OPEN 決定（視出園體力與排隊彈性決定），享用國產牛燒肉食べ放題 あぶりや（梅田店/阪急梅田店，不吃蟹）；梅田散步回酒店\n🏨 住宿：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                                  "mapQuery": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 3",
-                      "date": "12/19 (星期六)",
-                      "weekday": "星期六",
-                      "area": "大阪市內 (海遊館/心齋橋/難波/梅田)",
-                      "morning": "09:15由西梅田站乘地鐵四橋線至本町轉中央線往大阪海遊館（鯨鯊、企鵝餵食秀）；天保山大摩天輪",
-                      "afternoon": "天保山Marketplace享用午餐；地鐵往心齋橋大丸/PARCO室內購物；傍晚御堂筋彩燈、難波Parks",
-                      "evening": "晚餐時間 OPEN 決定，於難波享用晚餐；晚上乘地鐵四橋線直達西梅田站回酒店放戰利品；梅田地下街逛街",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                      "transportAndNotes": "刷手機Suica；海遊館門票建議提早預約；心齋橋大丸4-A出口直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘），免南北折返。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "西梅田／梅田站周邊咖啡館或烘焙輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "本町／中央線沿線輕食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,400 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "酒店附近便利店／輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "天保山 Marketplace 美食廣場輕食／簡餐（無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "週末午餐約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場找位及點餐"
-                                  },
-                                  {
-                                        "name": "大阪港／天保山周邊烏冬或丼物輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,000–JP¥1,800 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場排隊"
-                                  },
-                                  {
-                                        "name": "心齋橋大丸／PARCO 室內輕食或咖啡簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場候位"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "難波／難波 Parks 周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "週六晚間約 15–30 分鐘",
-                                        "bookingMethod": "建議提前線上預約或現場候位"
-                                  },
-                                  {
-                                        "name": "心齋橋／四橋線沿線推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "支援線上訂位者建議提前預約"
-                                  },
-                                  {
-                                        "name": "西梅田／梅田推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–25 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  }
-                            ]
-                      },
-                      "dayNum": 3,
-                      "isoDate": "2026-12-19",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "大阪市內 (海遊館/心齋橋/難波/梅田) — 上午行程",
-                                  "traffic": "刷手機Suica；海遊館門票建議提早預約；心齋橋大丸4-A出口直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘），免南北折返。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "09:15由西梅田站乘地鐵四橋線至本町轉中央線往大阪海遊館（鯨鯊、企鵝餵食秀）；天保山大摩天輪",
-                                  "mapQuery": "大阪市內 (海遊館/心齋橋/難波/梅田)"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "大阪市內 (海遊館/心齋橋/難波/梅田) — 下午行程",
-                                  "traffic": "刷手機Suica；海遊館門票建議提早預約；心齋橋大丸4-A出口直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘），免南北折返。",
-                                  "tip": "午市推介：天保山 Marketplace 美食廣場輕食／簡餐（無蟹）, 大阪港／天保山周邊烏冬或丼物輕食",
-                                  "detail": "天保山Marketplace享用午餐；地鐵往心齋橋大丸/PARCO室內購物；傍晚御堂筋彩燈、難波Parks",
-                                  "mapQuery": "大阪市內 (海遊館/心齋橋/難波/梅田)"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "大阪市內 (海遊館/心齋橋/難波/梅田) — 晚間與住宿",
-                                  "traffic": "刷手機Suica；海遊館門票建議提早預約；心齋橋大丸4-A出口直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘），免南北折返。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "晚餐時間 OPEN 決定，於難波享用晚餐；晚上乘地鐵四橋線直達西梅田站回酒店放戰利品；梅田地下街逛街\n🏨 住宿：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                                  "mapQuery": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 4",
-                      "date": "12/20 (星期日)",
-                      "weekday": "星期日",
-                      "area": "奈良古都 ➔ 大阪梅田",
-                      "morning": "08:55西梅田站乘地鐵四橋線至難波轉近鐵快速急行直達近鐵奈良站；10:15奈良公園餵鹿、東大寺大佛殿",
-                      "afternoon": "東向商店街享用午餐；下午漫步奈良町老街傳統工藝店與町家咖啡店，16:00近鐵快速急行返難波/道頓堀",
-                      "evening": "晚餐時間 OPEN 決定，享用晚餐；返回哈頓西梅田飯店辦理黑貓寄行李往京都",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                      "transportAndNotes": "西梅田提早出發至難波轉近鐵；東向商店街全程有蓋避風雨；晚間於哈頓酒店前台交寄黑貓宅急便3件大行李往「京都蒙特利酒店」（指定12/22送達）。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "西梅田／難波轉乘站周邊輕食咖啡館",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "難波站周邊烘焙店／輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥700–JP¥1,300 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，現場購買"
-                                  },
-                                  {
-                                        "name": "酒店附近便利店／輕食早餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "奈良東向商店街有蓋街道輕食／麵食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "週日午市約 10–25 分鐘",
-                                        "bookingMethod": "免預約，現場排隊候位"
-                                  },
-                                  {
-                                        "name": "近鐵奈良站周邊茶漬飯／烏冬／丼物輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "奈良町老街町家咖啡館輕食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,300–JP¥2,400 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "部分町家店支援電話／官網預約或現場候位"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "難波／道頓堀周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "週日晚間約 15–30 分鐘",
-                                        "bookingMethod": "建議線上預約或提早入座"
-                                  },
-                                  {
-                                        "name": "近鐵難波／四橋線沿線推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–25 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  },
-                                  {
-                                        "name": "西梅田／梅田周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "現場候位或線上預約"
-                                  }
-                            ]
-                      },
-                      "dayNum": 4,
-                      "isoDate": "2026-12-20",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "奈良古都 ➔ 大阪梅田 — 上午行程",
-                                  "traffic": "西梅田提早出發至難波轉近鐵；東向商店街全程有蓋避風雨；晚間於哈頓酒店前台交寄黑貓宅急便3件大行李往「京都蒙特利酒店」（指定12/22送達）。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "08:55西梅田站乘地鐵四橋線至難波轉近鐵快速急行直達近鐵奈良站；10:15奈良公園餵鹿、東大寺大佛殿",
-                                  "mapQuery": "奈良古都 ➔ 大阪梅田"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "奈良古都 ➔ 大阪梅田 — 下午行程",
-                                  "traffic": "西梅田提早出發至難波轉近鐵；東向商店街全程有蓋避風雨；晚間於哈頓酒店前台交寄黑貓宅急便3件大行李往「京都蒙特利酒店」（指定12/22送達）。",
-                                  "tip": "午市推介：奈良東向商店街有蓋街道輕食／麵食簡餐, 近鐵奈良站周邊茶漬飯／烏冬／丼物輕食",
-                                  "detail": "東向商店街享用午餐；下午漫步奈良町老街傳統工藝店與町家咖啡店，16:00近鐵快速急行返難波/道頓堀",
-                                  "mapQuery": "奈良古都 ➔ 大阪梅田"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "奈良古都 ➔ 大阪梅田 — 晚間與住宿",
-                                  "traffic": "西梅田提早出發至難波轉近鐵；東向商店街全程有蓋避風雨；晚間於哈頓酒店前台交寄黑貓宅急便3件大行李往「京都蒙特利酒店」（指定12/22送達）。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "晚餐時間 OPEN 決定，享用晚餐；返回哈頓西梅田飯店辦理黑貓寄行李往京都\n🏨 住宿：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                                  "mapQuery": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 5",
-                      "date": "12/21 (星期一)",
-                      "weekday": "星期一",
-                      "area": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
-                      "morning": "09:30退房（只背輕便背包），步行至阪神大阪梅田站乘直通特急（約30分）或JR大阪站乘新快速（約21分）直達神戶三宮站",
-                      "afternoon": "三宮中心街/大丸逛街並享用午餐；三宮巴士總站搭神姬巴士/JR高速巴士直達有馬溫泉，15:00入住神戶有馬御苑旅館；漫步溫泉街，享受金之湯/銀之湯",
-                      "evening": "晚餐時間 OPEN 決定，辦理入住時協調時段，享用晚餐（不吃蟹）",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "神戶有馬御苑旅館 (Arima Gyoen)",
-                      "transportAndNotes": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "大阪梅田／JR大阪站周邊咖啡館或烘焙輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "阪神梅田站周邊輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥700–JP¥1,300 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，現場購買"
-                                  },
-                                  {
-                                        "name": "西梅田便利店／輕食早餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "神戶三宮中心街／大丸周邊輕食簡餐（無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,300–JP¥2,400 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "三宮站周邊洋食／咖喱／麵食輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場排隊"
-                                  },
-                                  {
-                                        "name": "三宮巴士總站前輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥900–JP¥1,600 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，現場購買"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "神戶有馬御苑旅館 館內晚餐（嚴格不吃蟹，入住時協調時段）",
-                                        "type": "晚餐推介",
-                                        "budget": "依住宿方案計（若單點／另計控制在 JP¥6,000 以內 / 人）",
-                                        "queueTime": "免排隊，指定或協調時段入座",
-                                        "bookingMethod": "預訂住宿時備註不吃蟹，Check-in 時確認時段"
-                                  },
-                                  {
-                                        "name": "有馬溫泉街推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "建議提前電話或官網預約／現場確認營業時間"
-                                  },
-                                  {
-                                        "name": "三宮／神戶市區返回途中推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  }
-                            ]
-                      },
-                      "dayNum": 5,
-                      "isoDate": "2026-12-21",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉 — 上午行程",
-                                  "traffic": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "09:30退房（只背輕便背包），步行至阪神大阪梅田站乘直通特急（約30分）或JR大阪站乘新快速（約21分）直達神戶三宮站",
-                                  "mapQuery": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉 — 下午行程",
-                                  "traffic": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。",
-                                  "tip": "午市推介：神戶三宮中心街／大丸周邊輕食簡餐（無蟹）, 三宮站周邊洋食／咖喱／麵食輕食",
-                                  "detail": "三宮中心街/大丸逛街並享用午餐；三宮巴士總站搭神姬巴士/JR高速巴士直達有馬溫泉，15:00入住神戶有馬御苑旅館；漫步溫泉街，享受金之湯/銀之湯",
-                                  "mapQuery": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉 — 晚間與住宿",
-                                  "traffic": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "晚餐時間 OPEN 決定，辦理入住時協調時段，享用晚餐（不吃蟹）\n🏨 住宿：神戶有馬御苑旅館 (Arima Gyoen)",
-                                  "mapQuery": "神戶有馬御苑旅館 (Arima Gyoen)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 6",
-                      "date": "12/22 (星期二)",
-                      "weekday": "星期二",
-                      "area": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都",
-                      "morning": "旅館晨浴及享用早餐；10:00退房寄存背包，漫步有馬溫泉街、金之湯足湯",
-                      "afternoon": "11:45溫泉街享用午餐，12:30旅館接駁車至空中纜車有馬溫泉站，乘纜車登六甲山轉巴士；13:15–16:30六甲山滑雪場玩雪滑雪（租借雪衣雪具），16:30離開滑雪場，山上巴士至山上站➔六甲纜車下山➔巴士接駁至JR站轉新快速往京都站；入住京都蒙特利酒店領取3件行李",
-                      "evening": "享用晚餐；21:00返酒店享用天然溫泉Spa放鬆（開放至23:00）",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                      "transportAndNotes": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "有馬溫泉街／旅館早餐或周邊輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,000–JP¥2,000 / 人",
-                                        "queueTime": "約 0–10 分鐘",
-                                        "bookingMethod": "依旅館安排或免預約現場入座"
-                                  },
-                                  {
-                                        "name": "有馬溫泉站前輕食咖啡館",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "有馬便利店／烘焙輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "有馬溫泉街蕎麥麵／烏冬／定食輕食（11:45，無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場候位"
-                                  },
-                                  {
-                                        "name": "有馬溫泉街輕食咖喱／丼物小店",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,100–JP¥2,000 / 人",
-                                        "queueTime": "約 10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "六甲山滑雪場／山上輕食簡餐（備用）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,000 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場點餐"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "京都站前／烏丸御池周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–25 分鐘",
-                                        "bookingMethod": "建議線上預約或現場候位"
-                                  },
-                                  {
-                                        "name": "京都蒙特利酒店周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "支援訂位者提前預約，方便21:00前返酒店泡湯"
-                                  },
-                                  {
-                                        "name": "京都站 Porta／周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  }
-                            ]
-                      },
-                      "dayNum": 6,
-                      "isoDate": "2026-12-22",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都 — 上午行程",
-                                  "traffic": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "旅館晨浴及享用早餐；10:00退房寄存背包，漫步有馬溫泉街、金之湯足湯",
-                                  "mapQuery": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都 — 下午行程",
-                                  "traffic": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。",
-                                  "tip": "午市推介：有馬溫泉街蕎麥麵／烏冬／定食輕食（11:45，無蟹）, 有馬溫泉街輕食咖喱／丼物小店",
-                                  "detail": "11:45溫泉街享用午餐，12:30旅館接駁車至空中纜車有馬溫泉站，乘纜車登六甲山轉巴士；13:15–16:30六甲山滑雪場玩雪滑雪（租借雪衣雪具），16:30離開滑雪場，山上巴士至山上站➔六甲纜車下山➔巴士接駁至JR站轉新快速往京都站；入住京都蒙特利酒店領取3件行李",
-                                  "mapQuery": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都 — 晚間與住宿",
-                                  "traffic": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "享用晚餐；21:00返酒店享用天然溫泉Spa放鬆（開放至23:00）\n🏨 住宿：京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                                  "mapQuery": "京都蒙特利酒店 (Hotel Monterey Kyoto)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 7",
-                      "date": "12/23 (星期三)",
-                      "weekday": "星期三",
-                      "area": "京都 (京都站/清水寺/祇園/四條河原町)",
-                      "morning": "09:30京都站前/Porta地下街悠閒早餐與室內逛街（避開鐵道博物館週三休館）",
-                      "afternoon": "Porta地下街享用午餐；13:30市巴士往清水道，參觀清水寺本堂舞台、音羽之瀑、漫步二三年坂",
-                      "evening": "傍晚遊祇園花見小路、八坂神社，逛四條通/新京極通有蓋商店街；享用晚餐；散步鴨川夜景；約20:30–21:00返回京都蒙特利酒店，享受頂樓天然溫泉Spa（開放至23:00）",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                      "transportAndNotes": "鐵道博物館週三休館改期；市巴士往清水道；清水寺斜坡宜穿防滑好走鞋；新京極有蓋雨雪無阻；刷手機Suica；晚餐後提早返回京都蒙特利酒店享受天然溫泉（23:00閉館前）；續住京都蒙特利酒店。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "京都站前／Porta 地下街咖啡館或烘焙輕食（09:30）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "京都站周邊日式輕食／飯糰簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,400 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "酒店附近／烏丸御池烘焙輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "京都站 Porta 地下街輕食／烏冬／丼物簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,100–JP¥2,000 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場候位"
-                                  },
-                                  {
-                                        "name": "京都站周邊室內商場輕食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "清水道／二三年坂沿線輕食簡餐（備用）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,300–JP¥2,300 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "免預約，現場排隊"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "四條河原町／新京極周邊推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–30 分鐘",
-                                        "bookingMethod": "建議線上預約或現場候位"
-                                  },
-                                  {
-                                        "name": "祇園／鴨川沿線推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–30 分鐘",
-                                        "bookingMethod": "熱門店建議提前於 Tabelog / 官網預約"
-                                  },
-                                  {
-                                        "name": "烏丸御池／酒店返回路線推介餐廳（無蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  }
-                            ]
-                      },
-                      "dayNum": 7,
-                      "isoDate": "2026-12-23",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "京都 (京都站/清水寺/祇園/四條河原町) — 上午行程",
-                                  "traffic": "鐵道博物館週三休館改期；市巴士往清水道；清水寺斜坡宜穿防滑好走鞋；新京極有蓋雨雪無阻；刷手機Suica；晚餐後提早返回京都蒙特利酒店享受天然溫泉（23:00閉館前）；續住京都蒙特利酒店。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "09:30京都站前/Porta地下街悠閒早餐與室內逛街（避開鐵道博物館週三休館）",
-                                  "mapQuery": "京都 (京都站/清水寺/祇園/四條河原町)"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "京都 (京都站/清水寺/祇園/四條河原町) — 下午行程",
-                                  "traffic": "鐵道博物館週三休館改期；市巴士往清水道；清水寺斜坡宜穿防滑好走鞋；新京極有蓋雨雪無阻；刷手機Suica；晚餐後提早返回京都蒙特利酒店享受天然溫泉（23:00閉館前）；續住京都蒙特利酒店。",
-                                  "tip": "午市推介：京都站 Porta 地下街輕食／烏冬／丼物簡餐, 京都站周邊室內商場輕食簡餐",
-                                  "detail": "Porta地下街享用午餐；13:30市巴士往清水道，參觀清水寺本堂舞台、音羽之瀑、漫步二三年坂",
-                                  "mapQuery": "京都 (京都站/清水寺/祇園/四條河原町)"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "京都 (京都站/清水寺/祇園/四條河原町) — 晚間與住宿",
-                                  "traffic": "鐵道博物館週三休館改期；市巴士往清水道；清水寺斜坡宜穿防滑好走鞋；新京極有蓋雨雪無阻；刷手機Suica；晚餐後提早返回京都蒙特利酒店享受天然溫泉（23:00閉館前）；續住京都蒙特利酒店。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "傍晚遊祇園花見小路、八坂神社，逛四條通/新京極通有蓋商店街；享用晚餐；散步鴨川夜景；約20:30–21:00返回京都蒙特利酒店，享受頂樓天然溫泉Spa（開放至23:00）\n🏨 住宿：京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                                  "mapQuery": "京都蒙特利酒店 (Hotel Monterey Kyoto)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 8",
-                      "date": "12/24 (星期四)",
-                      "weekday": "星期四",
-                      "area": "京都 (嵐山，平安夜)",
-                      "morning": "約10:30抵達JR嵯峨嵐山站；10:30–11:30嵐山竹林小徑；11:30–12:20天龍寺曹源池庭園",
-                      "afternoon": "12:20–13:15渡月橋一帶享用午餐及休整；13:20–13:30抵小火車嵯峨站；14:02搭乘嵯峨野觀光小火車往龜岡（約25分，有窗車廂保暖，右手邊保津川溪谷景觀）；抵龜岡後步行約8–10分至JR馬堀站搭JR嵯峨野線返回京都",
-                      "evening": "返回京都市區／烏丸御池・三條；享用晚餐（嚴格不吃蟹）；約20:30–21:00返回京都蒙特利酒店，享用頂樓天然溫泉Spa暖身放鬆（開放至23:00）；續住京都蒙特利酒店",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                      "transportAndNotes": "14:02小火車提早1個月訂1-4號有窗車廂保暖（右側河景最佳）；抵龜岡步行約8-10分至JR馬堀站搭JR返京都；金閣寺改至12/25下午參觀；全程刷Suica；平安夜晚餐後回酒店享受天然溫泉（開放至23:00）；續住京都蒙特利酒店。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "京都站／JR嵯峨野線沿線咖啡館或烘焙輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "烏丸御池／酒店周邊輕食早餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "車站便利店／輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "嵐山渡月橋周邊烏冬／蕎麥麵／輕食簡餐（12:20–13:15，無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場候位（需準時銜接13:20抵小火車嵯峨站）"
-                                  },
-                                  {
-                                        "name": "天龍寺／嵐山大街輕食咖啡或丼物",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "小火車嵯峨站周邊快速輕食／外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，即買即食"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "烏丸御池／三條周邊平安夜推介餐廳（嚴格不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "平安夜熱門時段約 20–35 分鐘",
-                                        "bookingMethod": "強烈建議提前線上預約"
-                                  },
-                                  {
-                                        "name": "京都市區／四條周邊推介餐廳（嚴格不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–30 分鐘",
-                                        "bookingMethod": "建議提前線上訂位"
-                                  },
-                                  {
-                                        "name": "京都站周邊推介餐廳（嚴格不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  }
-                            ]
-                      },
-                      "dayNum": 8,
-                      "isoDate": "2026-12-24",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "京都 (嵐山，平安夜) — 上午行程",
-                                  "traffic": "14:02小火車提早1個月訂1-4號有窗車廂保暖（右側河景最佳）；抵龜岡步行約8-10分至JR馬堀站搭JR返京都；金閣寺改至12/25下午參觀；全程刷Suica；平安夜晚餐後回酒店享受天然溫泉（開放至23:00）；續住京都蒙特利酒店。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "約10:30抵達JR嵯峨嵐山站；10:30–11:30嵐山竹林小徑；11:30–12:20天龍寺曹源池庭園",
-                                  "mapQuery": "京都 (嵐山，平安夜)"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "京都 (嵐山，平安夜) — 下午行程",
-                                  "traffic": "14:02小火車提早1個月訂1-4號有窗車廂保暖（右側河景最佳）；抵龜岡步行約8-10分至JR馬堀站搭JR返京都；金閣寺改至12/25下午參觀；全程刷Suica；平安夜晚餐後回酒店享受天然溫泉（開放至23:00）；續住京都蒙特利酒店。",
-                                  "tip": "午市推介：嵐山渡月橋周邊烏冬／蕎麥麵／輕食簡餐（12:20–13:15，無蟹）, 天龍寺／嵐山大街輕食咖啡或丼物",
-                                  "detail": "12:20–13:15渡月橋一帶享用午餐及休整；13:20–13:30抵小火車嵯峨站；14:02搭乘嵯峨野觀光小火車往龜岡（約25分，有窗車廂保暖，右手邊保津川溪谷景觀）；抵龜岡後步行約8–10分至JR馬堀站搭JR嵯峨野線返回京都",
-                                  "mapQuery": "京都 (嵐山，平安夜)"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "京都 (嵐山，平安夜) — 晚間與住宿",
-                                  "traffic": "14:02小火車提早1個月訂1-4號有窗車廂保暖（右側河景最佳）；抵龜岡步行約8-10分至JR馬堀站搭JR返京都；金閣寺改至12/25下午參觀；全程刷Suica；平安夜晚餐後回酒店享受天然溫泉（開放至23:00）；續住京都蒙特利酒店。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "返回京都市區／烏丸御池・三條；享用晚餐（嚴格不吃蟹）；約20:30–21:00返回京都蒙特利酒店，享用頂樓天然溫泉Spa暖身放鬆（開放至23:00）；續住京都蒙特利酒店\n🏨 住宿：京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                                  "mapQuery": "京都蒙特利酒店 (Hotel Monterey Kyoto)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 9",
-                      "date": "12/25 (星期五)",
-                      "weekday": "星期五",
-                      "area": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日)",
-                      "morning": "09:30京都站前搭巴士至京都鐵道博物館（全室內展館避寒，體驗蒸汽火車與新幹線）",
-                      "afternoon": "返京都站Porta/伊勢丹享用午餐；搭市巴士205號至世界文化遺產「金閣寺」（舍利殿倒映鏡湖池冬日絕景，留意16:30閉園/16:00前入場）；傍晚AEON Mall/四條百貨室內採購退稅，欣賞京都站大階梯聖誕燈飾",
-                      "evening": "享用晚餐（不吃蟹）；約21:00前返回京都蒙特利酒店，把握最後一晚享受天然溫泉放鬆（至23:00）並整理打包行李；續住京都蒙特利酒店",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                      "transportAndNotes": "京都鐵道博物館全室內避寒；下午金閣寺參觀（16:00前入場，現場日圓現金購票）；四條或京都站前百貨購物退稅；聖誕大餐提前預約；21:00前返酒店享用天然溫泉（開放至23:00）及打包行李；續住京都蒙特利酒店。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "京都站周邊咖啡館或烘焙輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "烏丸御池／酒店周邊輕食早餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,500 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "京都站便利店／輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "京都站 Porta／伊勢丹輕食簡餐（無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "聖誕午市約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場候位"
-                                  },
-                                  {
-                                        "name": "京都鐵道博物館內／周邊輕食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,100–JP¥1,900 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場點餐"
-                                  },
-                                  {
-                                        "name": "金閣寺／市巴士205號沿線輕食簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,100 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "京都站前／四條周邊聖誕推介餐廳（不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "聖誕晚間熱門時段約 20–35 分鐘",
-                                        "bookingMethod": "建議提前線上預約"
-                                  },
-                                  {
-                                        "name": "AEON Mall／京都站周邊推介餐廳（不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 15–25 分鐘",
-                                        "bookingMethod": "線上預約或現場候位"
-                                  },
-                                  {
-                                        "name": "烏丸御池／酒店附近推介餐廳（不吃蟹）",
-                                        "type": "晚餐推介",
-                                        "budget": "JP¥6,000 以內 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "支援訂位者提前預約，方便21:00前返酒店"
-                                  }
-                            ]
-                      },
-                      "dayNum": 9,
-                      "isoDate": "2026-12-25",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日) — 上午行程",
-                                  "traffic": "京都鐵道博物館全室內避寒；下午金閣寺參觀（16:00前入場，現場日圓現金購票）；四條或京都站前百貨購物退稅；聖誕大餐提前預約；21:00前返酒店享用天然溫泉（開放至23:00）及打包行李；續住京都蒙特利酒店。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "09:30京都站前搭巴士至京都鐵道博物館（全室內展館避寒，體驗蒸汽火車與新幹線）",
-                                  "mapQuery": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日)"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日) — 下午行程",
-                                  "traffic": "京都鐵道博物館全室內避寒；下午金閣寺參觀（16:00前入場，現場日圓現金購票）；四條或京都站前百貨購物退稅；聖誕大餐提前預約；21:00前返酒店享用天然溫泉（開放至23:00）及打包行李；續住京都蒙特利酒店。",
-                                  "tip": "午市推介：京都站 Porta／伊勢丹輕食簡餐（無蟹）, 京都鐵道博物館內／周邊輕食簡餐",
-                                  "detail": "返京都站Porta/伊勢丹享用午餐；搭市巴士205號至世界文化遺產「金閣寺」（舍利殿倒映鏡湖池冬日絕景，留意16:30閉園/16:00前入場）；傍晚AEON Mall/四條百貨室內採購退稅，欣賞京都站大階梯聖誕燈飾",
-                                  "mapQuery": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日)"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日) — 晚間與住宿",
-                                  "traffic": "京都鐵道博物館全室內避寒；下午金閣寺參觀（16:00前入場，現場日圓現金購票）；四條或京都站前百貨購物退稅；聖誕大餐提前預約；21:00前返酒店享用天然溫泉（開放至23:00）及打包行李；續住京都蒙特利酒店。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "享用晚餐（不吃蟹）；約21:00前返回京都蒙特利酒店，把握最後一晚享受天然溫泉放鬆（至23:00）並整理打包行李；續住京都蒙特利酒店\n🏨 住宿：京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                                  "mapQuery": "京都蒙特利酒店 (Hotel Monterey Kyoto)"
-                            }
-                      ]
-                },
-                {
-                      "day": "Day 10",
-                      "date": "12/26 (星期六)",
-                      "weekday": "星期六",
-                      "area": "京都 ➔ 關西機場 ➔ 香港",
-                      "morning": "08:00–08:30享用早餐；08:45前退房（不寄黑貓，全家直接自攜行李出發），烏丸御池站乘地鐵烏丸線（全程設升降機）直達京都站；搭乘JR特急Haruka直達關西機場（建議搭08:45 Haruka 13號或09:30 Haruka 15號，預訂指定席，車廂設大型行李架）",
-                      "afternoon": "10:00–10:50抵關西機場站，經2樓天橋直達第1航廈(T1) 4樓出發大堂；11:00–11:30前辦理海關退稅核銷與HK Express UO687櫃檯寄艙（起飛前60分關櫃）；享用午餐與免稅店最後衝刺；14:00搭乘UO687起飛返港",
-                      "evening": "約18:00順利抵達香港國際機場，搭乘機場快綫平安歸家，圓滿結束關西聖誕之旅！",
-                      "meals": {
-                            "breakfast": "早餐",
-                            "lunch": "午餐",
-                            "dinner": "晚餐"
-                      },
-                      "hotel": "溫暖的家",
-                      "transportAndNotes": "回程不寄黑貓，全家退房後直接攜帶行李搭地鐵烏丸線至京都站；於JR京都站30號月台搭特急Haruka直達關西機場（約75–85分，預訂指定席）；11:00–11:30前完成海關退稅核銷並至HK Express櫃檯托運3件大行李（配合14:00 UO687航班）；刷Suica/實體票。",
-                      "diningOptions": {
-                            "breakfast": [
-                                  {
-                                        "name": "京都站／烏丸御池周邊快速早餐輕食（08:00–08:30）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥700–JP¥1,400 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，快速出餐或外帶"
-                                  },
-                                  {
-                                        "name": "京都站內烘焙店／咖啡輕食",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥700–JP¥1,300 / 人",
-                                        "queueTime": "約 5–10 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  },
-                                  {
-                                        "name": "便利店輕食外帶至 Haruka 車上享用",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥600–JP¥1,200 / 人",
-                                        "queueTime": "0–5 分鐘",
-                                        "bookingMethod": "免預約，現場購買"
-                                  }
-                            ],
-                            "lunch": [
-                                  {
-                                        "name": "關西機場第1航廈(T1) 4樓出發大堂／禁區輕食簡餐（無蟹）",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
-                                        "queueTime": "約 10–20 分鐘",
-                                        "bookingMethod": "免預約，現場入座（留意14:00 UO687登機時間）"
-                                  },
-                                  {
-                                        "name": "關西機場麵食／烏冬／丼物快速簡餐",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥1,100–JP¥1,900 / 人",
-                                        "queueTime": "約 10–15 分鐘",
-                                        "bookingMethod": "免預約，現場點餐"
-                                  },
-                                  {
-                                        "name": "機場便利店／輕食外帶",
-                                        "type": "輕食",
-                                        "budget": "約 JP¥800–JP¥1,400 / 人",
-                                        "queueTime": "5–10 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ],
-                            "dinner": [
-                                  {
-                                        "name": "香港家中晚餐／居所周邊輕食簡餐",
-                                        "type": "晚餐推介",
-                                        "budget": "約 HK$50–$120 / 人",
-                                        "queueTime": "0–10 分鐘",
-                                        "bookingMethod": "免預約"
-                                  },
-                                  {
-                                        "name": "香港國際機場抵港後輕食／茶餐廳簡餐",
-                                        "type": "晚餐推介",
-                                        "budget": "約 HK$60–$120 / 人",
-                                        "queueTime": "約 5–15 分鐘",
-                                        "bookingMethod": "免預約，現場入座"
-                                  },
-                                  {
-                                        "name": "機場快綫沿線站點輕食／外帶",
-                                        "type": "輕食",
-                                        "budget": "約 HK$50–$100 / 人",
-                                        "queueTime": "0–10 分鐘",
-                                        "bookingMethod": "免預約，即買即走"
-                                  }
-                            ]
-                      },
-                      "dayNum": 10,
-                      "isoDate": "2026-12-26",
-                      "lunch": "午餐",
-                      "dinner": "晚餐",
-                      "items": [
-                            {
-                                  "time": "上午時段",
-                                  "title": "京都 ➔ 關西機場 ➔ 香港 — 上午行程",
-                                  "traffic": "回程不寄黑貓，全家退房後直接攜帶行李搭地鐵烏丸線至京都站；於JR京都站30號月台搭特急Haruka直達關西機場（約75–85分，預訂指定席）；11:00–11:30前完成海關退稅核銷並至HK Express櫃檯托運3件大行李（配合14:00 UO687航班）；刷Suica/實體票。",
-                                  "tip": "餐飲規則：嚴格不吃蟹｜午市：順路輕食為主",
-                                  "detail": "08:00–08:30享用早餐；08:45前退房（不寄黑貓，全家直接自攜行李出發），烏丸御池站乘地鐵烏丸線（全程設升降機）直達京都站；搭乘JR特急Haruka直達關西機場（建議搭08:45 Haruka 13號或09:30 Haruka 15號，預訂指定席，車廂設大型行李架）",
-                                  "mapQuery": "京都 ➔ 關西機場 ➔ 香港"
-                            },
-                            {
-                                  "time": "下午時段",
-                                  "title": "京都 ➔ 關西機場 ➔ 香港 — 下午行程",
-                                  "traffic": "回程不寄黑貓，全家退房後直接攜帶行李搭地鐵烏丸線至京都站；於JR京都站30號月台搭特急Haruka直達關西機場（約75–85分，預訂指定席）；11:00–11:30前完成海關退稅核銷並至HK Express櫃檯托運3件大行李（配合14:00 UO687航班）；刷Suica/實體票。",
-                                  "tip": "午市推介：關西機場第1航廈(T1) 4樓出發大堂／禁區輕食簡餐（無蟹）, 關西機場麵食／烏冬／丼物快速簡餐",
-                                  "detail": "10:00–10:50抵關西機場站，經2樓天橋直達第1航廈(T1) 4樓出發大堂；11:00–11:30前辦理海關退稅核銷與HK Express UO687櫃檯寄艙（起飛前60分關櫃）；享用午餐與免稅店最後衝刺；14:00搭乘UO687起飛返港",
-                                  "mapQuery": "京都 ➔ 關西機場 ➔ 香港"
-                            },
-                            {
-                                  "time": "晚間時段",
-                                  "title": "京都 ➔ 關西機場 ➔ 香港 — 晚間與住宿",
-                                  "traffic": "回程不寄黑貓，全家退房後直接攜帶行李搭地鐵烏丸線至京都站；於JR京都站30號月台搭特急Haruka直達關西機場（約75–85分，預訂指定席）；11:00–11:30前完成海關退稅核銷並至HK Express櫃檯托運3件大行李（配合14:00 UO687航班）；刷Suica/實體票。",
-                                  "tip": "晚餐上限：JP¥6000/人（嚴格不吃蟹，排除 溫野菜, 壽司郎）",
-                                  "detail": "約18:00順利抵達香港國際機場，搭乘機場快綫平安歸家，圓滿結束關西聖誕之旅！\n🏨 住宿：溫暖的家",
-                                  "mapQuery": "溫暖的家"
-                            }
-                      ]
-                }
-          ],
-          "hotels": [
-                {
-                      "id": "hotel_hearton_hotel_nishi_umeda",
-                      "dayNum": 1,
-                      "dayLabel": "Day 1 (2026-12-17)",
-                      "dates": "2026-12-17 起入住",
-                      "name": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-                      "addr": "日本關西 — 香港 ➔ 大阪梅田",
-                      "tel": "請參閱訂房確認單",
-                      "time": "依酒店入住規定",
-                      "note": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。"
-                },
-                {
-                      "id": "hotel_arima_gyoen",
-                      "dayNum": 5,
-                      "dayLabel": "Day 5 (2026-12-21)",
-                      "dates": "2026-12-21 起入住",
-                      "name": "神戶有馬御苑旅館 (Arima Gyoen)",
-                      "addr": "日本關西 — 大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
-                      "tel": "請參閱訂房確認單",
-                      "time": "依酒店入住規定",
-                      "note": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。"
-                },
-                {
-                      "id": "hotel_hotel_monterey_kyoto",
-                      "dayNum": 6,
-                      "dayLabel": "Day 6 (2026-12-22)",
-                      "dates": "2026-12-22 起入住",
-                      "name": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-                      "addr": "日本關西 — 有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都",
-                      "tel": "請參閱訂房確認單",
-                      "time": "依酒店入住規定",
-                      "note": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。"
-                }
-          ],
-          "food": [
-                {
-                      "day": "Day 1 午餐推介",
-                      "name": "關西機場第1航廈輕食／日式簡餐",
-                      "dish": "輕食 ・ 排隊：5–15 分鐘",
-                      "price": "約 JP¥1,000–JP¥1,800 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 1 午餐推介",
-                      "name": "南海特急 Rapi:t 車內／難波站前輕食",
-                      "dish": "輕食 ・ 排隊：0–10 分鐘",
-                      "price": "約 JP¥800–JP¥1,500 / 人",
-                      "note": "免預約，即買即食"
-                },
-                {
-                      "day": "Day 1 午餐推介",
-                      "name": "西梅田／酒店周邊便利店或輕食外帶",
-                      "dish": "輕食 ・ 排隊：0–5 分鐘",
-                      "price": "約 JP¥600–JP¥1,200 / 人",
-                      "note": "免預約，現場選購"
-                },
-                {
-                      "day": "Day 1 晚餐推介",
-                      "name": "西梅田／梅田周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：視晚間時段約 10–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "視店家支援 Tabelog / 官網預約或現場候位"
-                },
-                {
-                      "day": "Day 1 晚餐推介",
-                      "name": "難波／四橋線沿線推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "現場候位或線上訂位"
-                },
-                {
-                      "day": "Day 1 晚餐推介",
-                      "name": "西梅田酒店附近晚市輕盈和食／定食",
-                      "dish": "晚餐推介 ・ 排隊：約 5–15 分鐘",
-                      "price": "約 JP¥2,000–JP¥4,500 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 2 午餐推介",
-                      "name": "Louie's N.Y. Pizza Parlor（路易斯紐約披薩餐廳，11:30錯峰）",
-                      "dish": "輕食 ・ 排隊：錯峰約 10–20 分鐘",
-                      "price": "約 JP¥1,500–JP¥2,500 / 人",
-                      "note": "免預約，現場排隊入座"
-                },
-                {
-                      "day": "Day 2 午餐推介",
-                      "name": "活米村熱奶油啤酒／園區輕食小站",
-                      "dish": "輕食 ・ 排隊：約 5–15 分鐘",
-                      "price": "約 JP¥800–JP¥1,600 / 人",
-                      "note": "免預約，現場排隊"
-                },
-                {
-                      "day": "Day 2 午餐推介",
-                      "name": "超級任天堂世界 耀西小食／園區簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,000–JP¥2,000 / 人",
-                      "note": "需持園區門票及整理券／入場資格，現場點餐"
-                },
-                {
-                      "day": "Day 2 晚餐推介",
-                      "name": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：預約可減排；晚間熱門時段約 15–35 分鐘",
-                      "price": "約 JP¥4,500–JP¥6,000 / 人",
-                      "note": "官方網站／EPARK 線上預約（不吃蟹）"
-                },
-                {
-                      "day": "Day 2 晚餐推介",
-                      "name": "梅田周邊其他精選燒肉／和食推介（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "官網或訂位平台預約／現場候位"
-                },
-                {
-                      "day": "Day 2 晚餐推介",
-                      "name": "西梅田一帶晚市推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "現場候位或線上預約"
-                },
-                {
-                      "day": "Day 3 午餐推介",
-                      "name": "天保山 Marketplace 美食廣場輕食／簡餐（無蟹）",
-                      "dish": "輕食 ・ 排隊：週末午餐約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場找位及點餐"
-                },
-                {
-                      "day": "Day 3 午餐推介",
-                      "name": "大阪港／天保山周邊烏冬或丼物輕食",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,000–JP¥1,800 / 人",
-                      "note": "免預約，現場排隊"
-                },
-                {
-                      "day": "Day 3 午餐推介",
-                      "name": "心齋橋大丸／PARCO 室內輕食或咖啡簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場候位"
-                },
-                {
-                      "day": "Day 3 晚餐推介",
-                      "name": "難波／難波 Parks 周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：週六晚間約 15–30 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議提前線上預約或現場候位"
-                },
-                {
-                      "day": "Day 3 晚餐推介",
-                      "name": "心齋橋／四橋線沿線推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "支援線上訂位者建議提前預約"
-                },
-                {
-                      "day": "Day 3 晚餐推介",
-                      "name": "西梅田／梅田推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 4 午餐推介",
-                      "name": "奈良東向商店街有蓋街道輕食／麵食簡餐",
-                      "dish": "輕食 ・ 排隊：週日午市約 10–25 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場排隊候位"
-                },
-                {
-                      "day": "Day 4 午餐推介",
-                      "name": "近鐵奈良站周邊茶漬飯／烏冬／丼物輕食",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 4 午餐推介",
-                      "name": "奈良町老街町家咖啡館輕食簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,300–JP¥2,400 / 人",
-                      "note": "部分町家店支援電話／官網預約或現場候位"
-                },
-                {
-                      "day": "Day 4 晚餐推介",
-                      "name": "難波／道頓堀周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：週日晚間約 15–30 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議線上預約或提早入座"
-                },
-                {
-                      "day": "Day 4 晚餐推介",
-                      "name": "近鐵難波／四橋線沿線推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 4 晚餐推介",
-                      "name": "西梅田／梅田周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "現場候位或線上預約"
-                },
-                {
-                      "day": "Day 5 午餐推介",
-                      "name": "神戶三宮中心街／大丸周邊輕食簡餐（無蟹）",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,300–JP¥2,400 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 5 午餐推介",
-                      "name": "三宮站周邊洋食／咖喱／麵食輕食",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場排隊"
-                },
-                {
-                      "day": "Day 5 午餐推介",
-                      "name": "三宮巴士總站前輕食外帶",
-                      "dish": "輕食 ・ 排隊：5–10 分鐘",
-                      "price": "約 JP¥900–JP¥1,600 / 人",
-                      "note": "免預約，現場購買"
-                },
-                {
-                      "day": "Day 5 晚餐推介",
-                      "name": "神戶有馬御苑旅館 館內晚餐（嚴格不吃蟹，入住時協調時段）",
-                      "dish": "晚餐推介 ・ 排隊：免排隊，指定或協調時段入座",
-                      "price": "依住宿方案計（若單點／另計控制在 JP¥6,000 以內 / 人）",
-                      "note": "預訂住宿時備註不吃蟹，Check-in 時確認時段"
-                },
-                {
-                      "day": "Day 5 晚餐推介",
-                      "name": "有馬溫泉街推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議提前電話或官網預約／現場確認營業時間"
-                },
-                {
-                      "day": "Day 5 晚餐推介",
-                      "name": "三宮／神戶市區返回途中推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 6 午餐推介",
-                      "name": "有馬溫泉街蕎麥麵／烏冬／定食輕食（11:45，無蟹）",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場候位"
-                },
-                {
-                      "day": "Day 6 午餐推介",
-                      "name": "有馬溫泉街輕食咖喱／丼物小店",
-                      "dish": "輕食 ・ 排隊：約 10 分鐘",
-                      "price": "約 JP¥1,100–JP¥2,000 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 6 午餐推介",
-                      "name": "六甲山滑雪場／山上輕食簡餐（備用）",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,000 / 人",
-                      "note": "免預約，現場點餐"
-                },
-                {
-                      "day": "Day 6 晚餐推介",
-                      "name": "京都站前／烏丸御池周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議線上預約或現場候位"
-                },
-                {
-                      "day": "Day 6 晚餐推介",
-                      "name": "京都蒙特利酒店周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "支援訂位者提前預約，方便21:00前返酒店泡湯"
-                },
-                {
-                      "day": "Day 6 晚餐推介",
-                      "name": "京都站 Porta／周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 7 午餐推介",
-                      "name": "京都站 Porta 地下街輕食／烏冬／丼物簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,100–JP¥2,000 / 人",
-                      "note": "免預約，現場候位"
-                },
-                {
-                      "day": "Day 7 午餐推介",
-                      "name": "京都站周邊室內商場輕食簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 7 午餐推介",
-                      "name": "清水道／二三年坂沿線輕食簡餐（備用）",
-                      "dish": "輕食 ・ 排隊：約 15–25 分鐘",
-                      "price": "約 JP¥1,300–JP¥2,300 / 人",
-                      "note": "免預約，現場排隊"
-                },
-                {
-                      "day": "Day 7 晚餐推介",
-                      "name": "四條河原町／新京極周邊推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–30 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議線上預約或現場候位"
-                },
-                {
-                      "day": "Day 7 晚餐推介",
-                      "name": "祇園／鴨川沿線推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–30 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "熱門店建議提前於 Tabelog / 官網預約"
-                },
-                {
-                      "day": "Day 7 晚餐推介",
-                      "name": "烏丸御池／酒店返回路線推介餐廳（無蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 8 午餐推介",
-                      "name": "嵐山渡月橋周邊烏冬／蕎麥麵／輕食簡餐（12:20–13:15，無蟹）",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場候位（需準時銜接13:20抵小火車嵯峨站）"
-                },
-                {
-                      "day": "Day 8 午餐推介",
-                      "name": "天龍寺／嵐山大街輕食咖啡或丼物",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 8 午餐推介",
-                      "name": "小火車嵯峨站周邊快速輕食／外帶",
-                      "dish": "輕食 ・ 排隊：5–10 分鐘",
-                      "price": "約 JP¥800–JP¥1,500 / 人",
-                      "note": "免預約，即買即食"
-                },
-                {
-                      "day": "Day 8 晚餐推介",
-                      "name": "烏丸御池／三條周邊平安夜推介餐廳（嚴格不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：平安夜熱門時段約 20–35 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "強烈建議提前線上預約"
-                },
-                {
-                      "day": "Day 8 晚餐推介",
-                      "name": "京都市區／四條周邊推介餐廳（嚴格不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–30 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議提前線上訂位"
-                },
-                {
-                      "day": "Day 8 晚餐推介",
-                      "name": "京都站周邊推介餐廳（嚴格不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 9 午餐推介",
-                      "name": "京都站 Porta／伊勢丹輕食簡餐（無蟹）",
-                      "dish": "輕食 ・ 排隊：聖誕午市約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場候位"
-                },
-                {
-                      "day": "Day 9 午餐推介",
-                      "name": "京都鐵道博物館內／周邊輕食簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,100–JP¥1,900 / 人",
-                      "note": "免預約，現場點餐"
-                },
-                {
-                      "day": "Day 9 午餐推介",
-                      "name": "金閣寺／市巴士205號沿線輕食簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,100 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 9 晚餐推介",
-                      "name": "京都站前／四條周邊聖誕推介餐廳（不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：聖誕晚間熱門時段約 20–35 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "建議提前線上預約"
-                },
-                {
-                      "day": "Day 9 晚餐推介",
-                      "name": "AEON Mall／京都站周邊推介餐廳（不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 15–25 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "線上預約或現場候位"
-                },
-                {
-                      "day": "Day 9 晚餐推介",
-                      "name": "烏丸御池／酒店附近推介餐廳（不吃蟹）",
-                      "dish": "晚餐推介 ・ 排隊：約 10–20 分鐘",
-                      "price": "JP¥6,000 以內 / 人",
-                      "note": "支援訂位者提前預約，方便21:00前返酒店"
-                },
-                {
-                      "day": "Day 10 午餐推介",
-                      "name": "關西機場第1航廈(T1) 4樓出發大堂／禁區輕食簡餐（無蟹）",
-                      "dish": "輕食 ・ 排隊：約 10–20 分鐘",
-                      "price": "約 JP¥1,200–JP¥2,200 / 人",
-                      "note": "免預約，現場入座（留意14:00 UO687登機時間）"
-                },
-                {
-                      "day": "Day 10 午餐推介",
-                      "name": "關西機場麵食／烏冬／丼物快速簡餐",
-                      "dish": "輕食 ・ 排隊：約 10–15 分鐘",
-                      "price": "約 JP¥1,100–JP¥1,900 / 人",
-                      "note": "免預約，現場點餐"
-                },
-                {
-                      "day": "Day 10 午餐推介",
-                      "name": "機場便利店／輕食外帶",
-                      "dish": "輕食 ・ 排隊：5–10 分鐘",
-                      "price": "約 JP¥800–JP¥1,400 / 人",
-                      "note": "免預約，即買即走"
-                },
-                {
-                      "day": "Day 10 晚餐推介",
-                      "name": "香港家中晚餐／居所周邊輕食簡餐",
-                      "dish": "晚餐推介 ・ 排隊：0–10 分鐘",
-                      "price": "約 HK$50–$120 / 人",
-                      "note": "免預約"
-                },
-                {
-                      "day": "Day 10 晚餐推介",
-                      "name": "香港國際機場抵港後輕食／茶餐廳簡餐",
-                      "dish": "晚餐推介 ・ 排隊：約 5–15 分鐘",
-                      "price": "約 HK$60–$120 / 人",
-                      "note": "免預約，現場入座"
-                },
-                {
-                      "day": "Day 10 晚餐推介",
-                      "name": "機場快綫沿線站點輕食／外帶",
-                      "dish": "輕食 ・ 排隊：0–10 分鐘",
-                      "price": "約 HK$50–$100 / 人",
-                      "note": "免預約，即買即走"
-                }
-          ],
-          "tickets": [
-                {
-                      "cat": "行程資訊",
-                      "name": "2026 日本大阪關西10日9夜之旅",
-                      "cost": "2026-12-17 至 2026-12-26",
-                      "note": "2位成人＋1位13歲少年（按3成人計）"
-                },
-                {
-                      "cat": "飲食規則",
-                      "name": "晚餐上限 JP¥6000/人（嚴格不吃蟹）",
-                      "cost": "順路輕食為主",
-                      "note": "排除連鎖店：溫野菜, 壽司郎"
-                }
           ]
+        },
+        {
+          dayNum: 2, day: "Day 2", isoDate: "2026-12-18", date: "12/18 (五)", area: "大阪此花區 (USJ) ➔ 梅田",
+          hotel: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          breakfast: "便利店熱飲、飯糰、三文治（排隊入園前吃完）",
+          lunch: "Louie's N.Y. 薄餅 (11:30錯峰午餐) / 活米村熱奶油啤酒 / 耀西小食",
+          dinner: "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，時間 OPEN 決定，不吃蟹）",
+          diningOptions: {
+            breakfast: [
+              { name: "西梅田／環球城站前便利店輕食（飯糰、三文治、熱飲）", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，入園排隊前吃完" },
+              { name: "大阪站／西梅田烘焙輕食外帶", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，現場購買" },
+              { name: "酒店附近輕食飲品外帶", type: "輕食", budget: "約 JP¥600–JP¥1,100 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "Louie's N.Y. Pizza Parlor（路易斯紐約披薩餐廳，11:30錯峰）", type: "輕食", budget: "約 JP¥1,500–JP¥2,500 / 人", queueTime: "錯峰約 10–20 分鐘", bookingMethod: "免預約，現場排隊入座" },
+              { name: "活米村熱奶油啤酒／園區輕食小站", type: "輕食", budget: "約 JP¥800–JP¥1,600 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場排隊" },
+              { name: "超級任天堂世界 耀西小食／園區簡餐", type: "輕食", budget: "約 JP¥1,000–JP¥2,000 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "需持園區門票及整理券／入場資格，現場點餐" }
+            ],
+            dinner: [
+              { name: "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，不吃蟹）", type: "晚餐推介", budget: "約 JP¥4,500–JP¥6,000 / 人", queueTime: "預約可減排；晚間熱門時段約 15–35 分鐘", bookingMethod: "官方網站／EPARK 線上預約（不吃蟹）" },
+              { name: "梅田周邊其他精選燒肉／和食推介（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–25 分鐘", bookingMethod: "官網或訂位平台預約／現場候位" },
+              { name: "西梅田一帶晚市推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場候位或線上預約" }
+            ]
+          },
+          items: [
+            {
+              time: "07:15 - 08:15",
+              title: "西梅田出發 ➔ 抵達 USJ 大門排隊 ➔ 搶超級任天堂世界整理券",
+              traffic: "07:15 西梅田出發，07:30–08:00 抵 USJ 大門排隊準備入閘（週五常提早 30–60 分開閘）；過閘首 5 分鐘 App 搶任天堂整理券（鎖定 16:00 亮燈場）。",
+              tip: "不買 Express Pass 落實「一頭一尾」攻防；體感可低至 3–6°C，採洋蔥式保暖穿法（發熱衣＋防風羽絨＋頸巾手套暖包＋即棄雨衣防濕）。",
+              detail: "• 早餐：便利店熱飲、飯糰、三文治（排隊入園前吃完）。\n• 全程刷手機 Suica。",
+              ticketInfo: "• 日本環球影城 (USJ) 1 日門票：約 JP¥25,800–32,700（3位成人計，視乎當日浮動票價）\n• 購票建議：提前於官網或 Klook / KKday 購買電子 QR 門票並預先掃描入 USJ 官方 App。",
+              mapQuery: "日本環球影城"
+            },
+            {
+              time: "08:15 - 11:15",
+              title: "頭段進攻：哈利波特禁忌之旅＋活米村熱奶油啤酒 ➔ 侏羅紀飛天翼龍/大白鯊",
+              traffic: "入園後趁排隊時間最短，頭段直衝哈利波特禁忌之旅＋活米村熱奶油啤酒，順遊侏羅紀飛天翼龍或大白鯊。",
+              tip: "善用 Single Rider 單人優先通道大幅省時（13 歲少年已符合獨立搭乘資格）。",
+              detail: "• 早上體感較冷，注意保暖與補水。",
+              mapQuery: "哈利波特的魔法世界 日本環球影城"
+            },
+            {
+              time: "11:30 - 15:45",
+              title: "11:30 錯峰薄餅午餐 ➔ 柯南 4D 現場秀避寒 ➔ 小小兵/歡樂好聲音",
+              traffic: "11:30 錯峰薄餅午餐（Louie's N.Y. 薄餅 / 活米村熱奶油啤酒 / 耀西小食）；正午避寒看柯南 4D 現場秀，彈性逛小小兵或歡樂好聲音。",
+              tip: "避開正午人潮高峰用餐，下午多安排室內設施保暖。",
+              detail: "• 園內餐飲嚴格避開含蟹配料。",
+              mapQuery: "Louie's N.Y. Pizza Parlor USJ"
+            },
+            {
+              time: "16:00 - 18:45",
+              title: "16:00 亮燈入超級任天堂玩瑪利歐賽車 ➔ 尾段執漏侏羅紀乘船遊 ➔ 退稅出閘",
+              traffic: "16:00 亮燈入超級任天堂玩瑪利歐賽車：庫巴的挑戰書；尾段執漏侏羅紀乘船遊（善用 Single Rider）；18:45 前大門採購免稅退稅出閘。",
+              tip: "園內購物滿額持 3 本實體護照辦退稅；退稅需於離園前完成。",
+              detail: "• 19:00 環球城站乘 JR 夢咲線直通/西九條轉車直達 JR 大阪站返梅田。",
+              mapQuery: "超級任天堂世界 日本環球影城"
+            },
+            {
+              time: "19:15 - 21:30",
+              title: "晚餐：國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店）",
+              traffic: "返回梅田後享用晚餐（時間 OPEN 決定，視出園體力與排隊彈性決定），享用國產牛燒肉食べ放題 あぶりや（梅田店/阪急梅田店，不吃蟹）；梅田散步回酒店。",
+              tip: "全團嚴格不吃蟹；建議提前於官網／EPARK 線上預約。",
+              detail: "• 餐飲預算：< JP¥6,000/人。",
+              mapQuery: "あぶりや 梅田"
+            }
+          ]
+        },
+        {
+          dayNum: 3, day: "Day 3", isoDate: "2026-12-19", date: "12/19 (六)", area: "大阪市內 (海遊館/心齋橋/難波/梅田)",
+          hotel: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "西梅田／梅田站周邊咖啡館或烘焙輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "本町／中央線沿線輕食簡餐", type: "輕食", budget: "約 JP¥800–JP¥1,400 / 人", queueTime: "約 5–10 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "酒店附近便利店／輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "天保山 Marketplace 美食廣場輕食／簡餐（無蟹）", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "週末午餐約 10–20 分鐘", bookingMethod: "免預約，現場找位及點餐" },
+              { name: "大阪港／天保山周邊烏冬或丼物輕食", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 10–15 分鐘", bookingMethod: "免預約，現場排隊" },
+              { name: "心齋橋大丸／PARCO 室內輕食或咖啡簡餐", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "免預約，現場候位" }
+            ],
+            dinner: [
+              { name: "難波／難波 Parks 周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "週六晚間約 15–30 分鐘", bookingMethod: "建議提前線上預約或現場候位" },
+              { name: "心齋橋／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–25 分鐘", bookingMethod: "支援線上訂位者建議提前預約" },
+              { name: "西梅田／梅田推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
+            ]
+          },
+          items: [
+            {
+              time: "09:15 - 13:30",
+              title: "大阪海遊館（鯨鯊、企鵝餵食秀） ➔ 天保山大摩天輪 ➔ 天保山午餐",
+              traffic: "09:15 由西梅田站乘地鐵四橋線至本町轉中央線往大阪海遊館；參觀鯨鯊、企鵝餵食秀及天保山大摩天輪，隨後於天保山 Marketplace 享用午餐。",
+              tip: "刷手機 Suica；海遊館門票建議提早預約；館內全暖氣適合冬日親子。",
+              detail: "• 午餐順路以輕食為主，避開含蟹料理。",
+              ticketInfo: "• 大阪海遊館電子門票：約 JP¥2,700–3,500／成人（3人約 JP¥8,100–10,500，視乎平日/假日浮動）\n• 購票建議：出發前數日於海遊館官網預約指定入場時段（e-ticket）。",
+              mapQuery: "大阪海遊館"
+            },
+            {
+              time: "13:45 - 18:00",
+              title: "心齋橋大丸/PARCO 室內購物 ➔ 傍晚御堂筋彩燈、難波 Parks",
+              traffic: "乘地鐵往心齋橋大丸/PARCO 室內購物，傍晚欣賞御堂筋彩燈並前往難波 Parks。",
+              tip: "心齋橋大丸 4-A 出口直達升降機；退稅需出示 3 本實體護照。",
+              detail: "• 室內商場有暖氣，適合冬日親子逛街。",
+              mapQuery: "大丸心齋橋店"
+            },
+            {
+              time: "18:30 - 21:30",
+              title: "難波晚餐 ➔ 四橋線直達西梅田站回酒店 ➔ 梅田地下街逛街",
+              traffic: "晚餐時間 OPEN 決定，於難波享用晚餐；晚上乘地鐵四橋線直達西梅田站（約 8 分鐘）回酒店放戰利品，可順逛梅田地下街。",
+              tip: "晚餐後難波搭四橋線直達西梅田，免南北折返；全團不吃蟹。",
+              detail: "• 晚餐預算：< JP¥6,000/人。",
+              mapQuery: "難波 Parks"
+            }
+          ]
+        },
+        {
+          dayNum: 4, day: "Day 4", isoDate: "2026-12-20", date: "12/20 (日)", area: "奈良古都 ➔ 大阪梅田",
+          hotel: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "西梅田／難波轉乘站周邊輕食咖啡館", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "難波站周邊烘焙店／輕食外帶", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，現場購買" },
+              { name: "酒店附近便利店／輕食早餐", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "奈良東向商店街有蓋街道輕食／麵食簡餐", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "週日午市約 10–25 分鐘", bookingMethod: "免預約，現場排隊候位" },
+              { name: "近鐵奈良站周邊茶漬飯／烏冬／丼物輕食", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "奈良町老街町家咖啡館輕食簡餐", type: "輕食", budget: "約 JP¥1,300–JP¥2,400 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "部分町家店支援電話／官網預約或現場候位" }
+            ],
+            dinner: [
+              { name: "難波／道頓堀周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "週日晚間約 15–30 分鐘", bookingMethod: "建議線上預約或提早入座" },
+              { name: "近鐵難波／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" },
+              { name: "西梅田／梅田周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場候位或線上預約" }
+            ]
+          },
+          items: [
+            {
+              time: "08:55 - 12:00",
+              title: "西梅田 ➔ 難波轉近鐵快速急行直達近鐵奈良站 ➔ 奈良公園餵鹿、東大寺",
+              traffic: "08:55 西梅田站乘地鐵四橋線至難波轉近鐵快速急行直達近鐵奈良站；10:15 奈良公園餵鹿、參觀東大寺大佛殿。",
+              tip: "刷 Apple Pay Suica / ICOCA；餵鹿餅時小心鹿群圍攏，冬日注意保暖。",
+              detail: "• 東大寺參道平坦，適合一家大小慢慢參觀。",
+              ticketInfo: "• 近鐵奈良線「快速急行」：刷 Apple Pay Suica / ICOCA 拍卡入閘（約 JP¥680／程／人，無需買特急券）\n• 東大寺大佛殿門票：JP¥800／成人（3人合共 JP¥2,400，現場售票處購買）",
+              mapQuery: "東大寺"
+            },
+            {
+              time: "12:00 - 16:00",
+              title: "東向商店街午餐 ➔ 漫步奈良町老街 ➔ 16:00 近鐵快速急行返難波",
+              traffic: "於東向商店街享用午餐，下午漫步奈良町老街傳統工藝店與町家咖啡店；16:00 乘近鐵快速急行返回難波/道頓堀。",
+              tip: "東向商店街全程有蓋避風雨，冬日覓食與休息方便。",
+              detail: "• 午餐以順路輕食為主。",
+              mapQuery: "東向商店街 奈良"
+            },
+            {
+              time: "16:30 - 21:30",
+              title: "晚餐（OPEN 決定） ➔ 返哈頓西梅田飯店辦理黑貓寄行李往京都",
+              traffic: "晚餐時間 OPEN 決定，享用晚餐（不吃蟹）；返回哈頓西梅田飯店辦理黑貓宅急便寄行李往京都。",
+              tip: "【重要任務】晚間於哈頓酒店前台交寄黑貓宅急便 3 件大行李往「京都蒙特利酒店」（指定 12/22 送達）；嚴禁放行動電源於寄艙行李。",
+              detail: "• 晚餐預算：< JP¥6,000/人。",
+              mapQuery: "哈頓西梅田飯店"
+            }
+          ]
+        },
+        {
+          dayNum: 5, day: "Day 5", isoDate: "2026-12-21", date: "12/21 (一)", area: "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
+          hotel: "神戶有馬御苑旅館 (Arima Gyoen)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "大阪梅田／JR大阪站周邊咖啡館或烘焙輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "阪神梅田站周邊輕食外帶", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，現場購買" },
+              { name: "西梅田便利店／輕食早餐", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "神戶三宮中心街／大丸周邊輕食簡餐（無蟹）", type: "輕食", budget: "約 JP¥1,300–JP¥2,500 / 人", queueTime: "平日午市約 10–20 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "三宮站前烏冬／丼物／洋食輕食（無蟹）", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–15 分鐘", bookingMethod: "免預約，現場候位" },
+              { name: "三宮巴士總站附近輕食外帶或簡餐", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場點餐" }
+            ],
+            dinner: [
+              { name: "神戶有馬御苑旅館 晚餐安排（嚴格不吃蟹）", type: "晚餐推介", budget: "視住宿方案／JP¥6,000 預算內", queueTime: "入住時協調用餐時段", bookingMethod: "15:00 辦理入住時與旅館協調時段並再次確認不吃蟹" },
+              { name: "有馬溫泉街周邊和食／定食推介（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場候位或提前查詢營業時間" },
+              { name: "有馬溫泉街輕盈晚市料理（無蟹）", type: "晚餐推介", budget: "約 JP¥2,500–JP¥5,000 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場候位" }
+            ]
+          },
+          items: [
+            {
+              time: "09:30 - 13:30",
+              title: "09:30 輕裝退房 ➔ 阪神直通特急/JR新快速往神戶三宮 ➔ 三宮午餐",
+              traffic: "09:30 退房（只背輕便背包），步行至阪神大阪梅田站乘直通特急（約 30 分）或 JR 大阪站乘新快速（約 21 分）直達神戶三宮站；三宮中心街/大丸逛街並享用午餐。",
+              tip: "大行李已寄京都，今日輕裝出行；午餐以輕食為主並嚴格避開含蟹料理。",
+              detail: "• 刷手機 Suica。",
+              mapQuery: "神戶三宮站"
+            },
+            {
+              time: "14:00 - 15:30",
+              title: "三宮巴士總站高速巴士直達有馬溫泉 ➔ 15:00 入住神戶有馬御苑旅館",
+              traffic: "於三宮巴士總站搭神姬巴士/JR 高速巴士直達有馬溫泉；有馬溫泉站步行 2 分平路抵旅館，15:00 入住神戶有馬御苑旅館。",
+              tip: "辦理入住時協調晚餐時段並再次確認「嚴格不吃蟹（カニ不可）」；可預約翌日 12:30 往纜車站接駁車。",
+              detail: "• 住宿旅館：神戶有馬御苑旅館 (Arima Gyoen)。",
+              mapQuery: "神戶有馬御苑旅館"
+            },
+            {
+              time: "15:30 - 21:30",
+              title: "漫步溫泉街 ➔ 金之湯/銀之湯泡湯 ➔ 晚餐（OPEN 決定，不吃蟹）",
+              traffic: "漫步有馬溫泉街，享受金之湯/銀之湯；晚餐時間 OPEN 決定，辦理入住時協調時段，享用晚餐（不吃蟹）。",
+              tip: "金泉富含鐵質呈紅褐色，銀泉為無色碳酸泉，注意適時補水。",
+              detail: "• 晚餐預算：< JP¥6,000/人。",
+              mapQuery: "有馬溫泉"
+            }
+          ]
+        },
+        {
+          dayNum: 6, day: "Day 6", isoDate: "2026-12-22", date: "12/22 (二)", area: "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都",
+          hotel: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "神戶有馬御苑旅館 早餐安排（無蟹）", type: "輕食", budget: "視住宿方案安排", queueTime: "按旅館安排時段", bookingMethod: "住宿已安排，按時前往用餐" },
+              { name: "有馬溫泉街早開咖啡／輕食店", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "有馬溫泉街便利店／輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "有馬溫泉街輕食簡餐（11:45 順路用餐，無蟹）", type: "輕食", budget: "約 JP¥1,100–JP¥2,000 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "有馬溫泉街烏冬／蕎麥麵／丼物輕食", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "六甲山／滑雪場輕食簡餐（備選）", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場點餐" }
+            ],
+            dinner: [
+              { name: "京都站／烏丸御池周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前於官網／訂位平台預約" },
+              { name: "京都站 Porta / 地下街周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "現場候位或線上訂位" },
+              { name: "烏丸御池／三條一帶晚市推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "線上預約或現場候位" }
+            ]
+          },
+          items: [
+            {
+              time: "08:00 - 12:20",
+              title: "旅館晨浴及早餐 ➔ 10:00 退房寄存背包 ➔ 逛溫泉街、金之湯足湯 ➔ 11:45 午餐",
+              traffic: "旅館晨浴及享用早餐；10:00 退房寄存背包，漫步有馬溫泉街、金之湯足湯；11:45 溫泉街享用輕食午餐。",
+              tip: "12:30 旅館接駁車至空中纜車有馬溫泉站。",
+              detail: "• 輕便背包暫存旅館前台，12:30 準時取回出發。",
+              mapQuery: "湯本坂 有馬溫泉"
+            },
+            {
+              time: "12:30 - 16:30",
+              title: "12:30 空中纜車登六甲山 ➔ 13:15–16:30 六甲山滑雪場玩雪滑雪",
+              traffic: "12:30 旅館接駁車至空中纜車有馬溫泉站，乘纜車登六甲山轉巴士；13:15–16:30 六甲山滑雪場玩雪滑雪（租借雪衣雪具）。",
+              tip: "六甲有馬空中纜車約 12 分抵山頂轉巴士；滑雪場租借雪具保暖，山上注意防滑。",
+              detail: "• 16:30 離開滑雪場，山上巴士至山上站 ➔ 六甲纜車下山。",
+              ticketInfo: "• 六甲有馬空中纜車（單程）：JP¥1,050／成人（3人 JP¥3,150）\n• 六甲山滑雪場 (Rokko Snow Park) 入園門票：約 JP¥2,500–3,000／人（玩雪盆、租借雪衣雪褲及雪靴另計）",
+              mapQuery: "六甲山滑雪場"
+            },
+            {
+              time: "16:30 - 23:00",
+              title: "下山轉 JR 新快速往京都站 ➔ 入住京都蒙特利酒店領行李 ➔ 晚餐 ➔ 21:00 天然溫泉 Spa",
+              traffic: "六甲纜車下山 ➔ 巴士接駁至 JR 站轉新快速往京都站；轉地鐵烏丸線至烏丸御池站（設升降機），於京都蒙特利酒店前台領取 3 件大行李；享用晚餐（不吃蟹）；21:00 返酒店享用天然溫泉 Spa（開放至 23:00）。",
+              tip: "六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；晚餐預算 < JP¥6,000/人。",
+              detail: "• 住宿酒店：京都蒙特利酒店 (Hotel Monterey Kyoto)。",
+              mapQuery: "京都蒙特利酒店"
+            }
+          ]
+        },
+        {
+          dayNum: 7, day: "Day 7", isoDate: "2026-12-23", date: "12/23 (三)", area: "京都 (京都站/清水寺/祇園/四條河原町)",
+          hotel: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "京都站 Porta 地下街咖啡館／烘焙輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "京都站前周邊輕食簡餐", type: "輕食", budget: "約 JP¥800–JP¥1,400 / 人", queueTime: "約 5–10 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "烏丸御池／酒店周邊便利店或輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "京都站 Porta 地下街輕食簡餐／麵食／定食（無蟹）", type: "輕食", budget: "約 JP¥1,100–JP¥2,100 / 人", queueTime: "平日午市約 10–20 分鐘", bookingMethod: "免預約，現場排隊候位" },
+              { name: "京都站前周邊輕食／丼物／烏冬（無蟹）", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 10–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "清水道／二三年坂沿途輕食小點（備選，無蟹）", type: "輕食", budget: "約 JP¥800–JP¥1,600 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場購買" }
+            ],
+            dinner: [
+              { name: "四條河原町／新京極周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約或現場候位" },
+              { name: "祇園／八坂神社周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–25 分鐘", bookingMethod: "支援訂位者建議提前預約" },
+              { name: "烏丸御池／地鐵烏丸線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "線上預約或現場候位" }
+            ]
+          },
+          items: [
+            {
+              time: "09:30 - 13:15",
+              title: "09:30 京都站前/Porta 地下街悠閒早餐與室內逛街 ➔ Porta 午餐",
+              traffic: "乘地鐵烏丸線至京都站；因鐵道博物館週三休館，上午安排京都站前/Porta 地下街悠閒早餐與室內逛街避寒，隨後於 Porta 地下街享用午餐。",
+              tip: "Porta 地下街全室內有暖氣，冬日早晨及午市用餐都方便；刷手機 Suica。",
+              detail: "• 午餐以順路輕食為主。",
+              mapQuery: "京都Porta地下街"
+            },
+            {
+              time: "13:30 - 17:30",
+              title: "13:30 市巴士往清水道 ➔ 清水寺本堂舞台、音羽之瀑 ➔ 漫步二三年坂",
+              traffic: "13:30 搭市巴士往清水道，參觀清水寺本堂舞台、音羽之瀑，隨後一路下坡漫步二三年坂。",
+              tip: "清水寺斜坡宜穿防滑好走鞋；刷手機 Suica。",
+              detail: "• 沿途注意保暖與防滑。",
+              ticketInfo: "• 清水寺參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場購買）\n• 京都市巴士：單程 JP¥230／成人（刷 Suica / ICOCA 拍卡）",
+              mapQuery: "清水寺"
+            },
+            {
+              time: "17:30 - 21:30",
+              title: "祇園花見小路、八坂神社 ➔ 四條通/新京極通有蓋商店街 ➔ 晚餐 ➔ 返酒店泡湯",
+              traffic: "傍晚遊祇園花見小路、八坂神社，逛四條通/新京極通有蓋商店街；享用晚餐（不吃蟹），散步鴨川夜景；約 20:30–21:00 返回京都蒙特利酒店享用頂樓天然溫泉 Spa（開放至 23:00）。",
+              tip: "新京極有蓋雨雪無阻；晚餐預算 < JP¥6,000/人；23:00 閉館前返酒店泡湯。",
+              detail: "• 續住京都蒙特利酒店。",
+              mapQuery: "新京極商店街"
+            }
+          ]
+        },
+        {
+          dayNum: 8, day: "Day 8", isoDate: "2026-12-24", date: "12/24 (四)", area: "京都 (嵐山，平安夜)",
+          hotel: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "京都站／烏丸御池周邊咖啡館或烘焙輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "JR 嵯峨野線沿線輕食外帶", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，現場購買" },
+              { name: "酒店附近便利店／輕食早餐", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "嵐山渡月橋一帶輕食簡餐／麵食（12:20–13:15，無蟹）", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘（注意 14:02 小火車時間）", bookingMethod: "免預約，現場入座" },
+              { name: "JR 嵯峨嵐山／小火車嵯峨站周邊輕食", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "嵐山大街輕食外帶／茶點（備選）", type: "輕食", budget: "約 JP¥900–JP¥1,700 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場購買" }
+            ],
+            dinner: [
+              { name: "烏丸御池・三條周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/24 晚間旺季約 15–35 分鐘", bookingMethod: "強烈建議提前線上預約" },
+              { name: "京都市區／四條周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "京都站周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" }
+            ]
+          },
+          items: [
+            {
+              time: "10:15 - 13:20",
+              title: "約 10:30 抵 JR 嵯峨嵐山站 ➔ 嵐山竹林小徑 ➔ 天龍寺曹源池庭園 ➔ 渡月橋午餐",
+              traffic: "乘 JR 嵯峨野線約 10:30 抵 JR 嵯峨嵐山站；10:30–11:30 遊嵐山竹林小徑，11:30–12:20 參觀天龍寺曹源池庭園，12:20–13:15 渡月橋一帶享用午餐及休整。",
+              tip: "全程刷 Suica；13:20–13:30 抵小火車嵯峨站；金閣寺改至明日 12/25 下午參觀。",
+              detail: "• 午餐注意時間銜接，確保準時前往小火車嵯峨站。",
+              mapQuery: "渡月橋 嵐山"
+            },
+            {
+              time: "13:30 - 16:15",
+              title: "14:02 嵯峨野觀光小火車往龜岡（有窗車廂） ➔ 步行至 JR 馬堀站搭 JR 返京都",
+              traffic: "14:02 搭乘嵯峨野觀光小火車往龜岡（約 25 分，有窗車廂保暖，右手邊保津川溪谷景觀）；抵龜岡後步行約 8–10 分至 JR 馬堀站搭 JR 嵯峨野線返回京都。",
+              tip: "14:02 小火車提早 1 個月訂 1–4 號有窗車廂保暖（右側河景最佳）。",
+              detail: "• 抵龜岡站後按指示步行往 JR 馬堀站。",
+              ticketInfo: "• 嵯峨野觀光小火車車票：JP¥880／成人（3人合共 JP¥2,640）\n• 購票提醒：乘車日前 1 個月於官網開賣，務必預訂 1–4 號有窗車廂（避開 5 號無窗富貴號）。",
+              mapQuery: "小火車嵯峨站"
+            },
+            {
+              time: "17:00 - 21:30",
+              title: "返回京都市區/烏丸御池・三條 ➔ 平安夜晚餐（不吃蟹） ➔ 酒店天然溫泉 Spa",
+              traffic: "返回京都市區／烏丸御池・三條；享用晚餐（嚴格不吃蟹）；約 20:30–21:00 返回京都蒙特利酒店，享用頂樓天然溫泉 Spa 暖身放鬆（開放至 23:00）。",
+              tip: "12/24 平安夜餐廳人流較多，建議提前預約；晚餐預算 < JP¥6,000/人。",
+              detail: "• 續住京都蒙特利酒店。",
+              mapQuery: "京都蒙特利酒店"
+            }
+          ]
+        },
+        {
+          dayNum: 9, day: "Day 9", isoDate: "2026-12-25", date: "12/25 (五)", area: "京都 (鐵道博物館/金閣寺/市區購物，聖誕日)",
+          hotel: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "京都站前／Porta 地下街咖啡館或烘焙輕食", type: "輕食", budget: "約 JP¥800–JP¥1,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "烏丸御池／酒店周邊輕食簡餐", type: "輕食", budget: "約 JP¥800–JP¥1,400 / 人", queueTime: "約 5–10 分鐘", bookingMethod: "免預約，現場入座" },
+              { name: "便利店／輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" }
+            ],
+            lunch: [
+              { name: "京都站 Porta／伊勢丹周邊輕食簡餐（無蟹）", type: "輕食", budget: "約 JP¥1,100–JP¥2,100 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "免預約，現場候位" },
+              { name: "京都站前／梅小路周邊輕食麵食或定食（無蟹）", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 10–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "京都站周邊輕食外帶／簡餐", type: "輕食", budget: "約 JP¥900–JP¥1,700 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場購買" }
+            ],
+            dinner: [
+              { name: "京都站周邊／京都站大階梯附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/25 聖誕晚市約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
+            ]
+          },
+          items: [
+            {
+              time: "09:30 - 13:30",
+              title: "09:30 京都鐵道博物館（全室內展館避寒） ➔ 返京都站 Porta/伊勢丹午餐",
+              traffic: "09:30 京都站前搭巴士至京都鐵道博物館（體驗蒸汽火車與新幹線）；隨後返回京都站 Porta/伊勢丹享用午餐。",
+              tip: "京都鐵道博物館全室內避寒，適合冬日親子；午餐以輕食為主。",
+              detail: "• 週五正常開館。",
+              ticketInfo: "• 京都鐵道博物館門票：JP¥1,500／成人（3人合共 JP¥4,500）\n• 購票方式：現場售票機或便利店預售電子票均可。",
+              mapQuery: "京都鐵道博物館"
+            },
+            {
+              time: "14:00 - 17:30",
+              title: "搭市巴士 205 號至金閣寺（16:00 前入場） ➔ 傍晚 AEON Mall/四條百貨退稅",
+              traffic: "搭市巴士 205 號至世界文化遺產「金閣寺」（留意 16:30 閉園 / 16:00 前入場）；傍晚前往 AEON Mall 或四條百貨室內採購退稅。",
+              tip: "下午金閣寺參觀需 16:00 前入場，現場日圓現金購票；百貨退稅需持 3 本實體護照。",
+              detail: "• 室內百貨購物注意保暖與行李空間。",
+              ticketInfo: "• 金閣寺（鹿苑寺）參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場入口購買）",
+              mapQuery: "金閣寺"
+            },
+            {
+              time: "17:30 - 22:00",
+              title: "京都站大階梯聖誕燈飾 ➔ 聖誕晚餐（不吃蟹） ➔ 21:00 前返酒店泡湯及打包",
+              traffic: "欣賞京都站大階梯聖誕燈飾；享用晚餐（不吃蟹）；約 21:00 前返回京都蒙特利酒店，把握最後一晚享受天然溫泉放鬆（至 23:00）並整理打包行李。",
+              tip: "聖誕大餐建議提前預約；晚餐預算 < JP¥6,000/人；行動電源放隨身背包，液體放寄艙行李。",
+              detail: "• 續住京都蒙特利酒店。",
+              mapQuery: "京都站大樓"
+            }
+          ]
+        },
+        {
+          dayNum: 10, day: "Day 10", isoDate: "2026-12-26", date: "12/26 (六)", area: "京都 ➔ 關西機場 ➔ 香港",
+          hotel: "溫暖的家",
+          breakfast: "早餐", lunch: "午餐", dinner: "晚餐",
+          diningOptions: {
+            breakfast: [
+              { name: "京都站／烏丸御池周邊輕食外帶（08:00–08:30）", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，即買即走" },
+              { name: "京都站內烘焙／咖啡輕食", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "5–10 分鐘", bookingMethod: "免預約，現場購買" },
+              { name: "便利店飲品及輕食", type: "輕食", budget: "約 JP¥500–JP¥1,000 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約" }
+            ],
+            lunch: [
+              { name: "關西機場第1航廈（T1）輕食／日式簡餐（無蟹）", type: "輕食", budget: "約 JP¥1,100–JP¥2,000 / 人", queueTime: "約 10–15 分鐘（注意 14:00 航班）", bookingMethod: "免預約，現場入座" },
+              { name: "關西機場 T1 出發大堂／禁區周邊輕食", type: "輕食", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 10–15 分鐘", bookingMethod: "免預約，現場點餐" },
+              { name: "機場輕食外帶／便利店簡餐", type: "輕食", budget: "約 JP¥700–JP¥1,300 / 人", queueTime: "0–10 分鐘", bookingMethod: "免預約，即買即食" }
+            ],
+            dinner: [
+              { name: "香港溫暖的家／返港後家常晚餐", type: "晚餐推介", budget: "視乎家中安排 / 預算內", queueTime: "無需排隊", bookingMethod: "免預約" },
+              { name: "機場快綫／港鐵沿線簡餐（備選）", type: "晚餐推介", budget: "約 HK$50–$120 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約" },
+              { name: "返港後家中輕食／熱湯", type: "晚餐推介", budget: "視乎家中安排", queueTime: "無需排隊", bookingMethod: "免預約" }
+            ]
+          },
+          items: [
+            {
+              time: "08:00 - 10:50",
+              title: "08:00–08:30 早餐 ➔ 08:45 前退房自攜行李 ➔ 地鐵往京都站 ➔ 特急 Haruka 往關西機場",
+              traffic: "08:00–08:30 享用早餐；08:45 前退房（不寄黑貓，全家直接自攜行李出發），烏丸御池站乘地鐵烏丸線（全程設升降機，約 5 分）直達京都站；於 JR 京都站 30 號月台搭乘 JR 特急 Haruka 直達關西機場（建議搭 08:45 Haruka 13 號或 09:30 Haruka 15 號，車程約 75–85 分）。",
+              tip: "回程不寄黑貓；Haruka 預訂指定席，車廂設專屬大型行李架；刷 Suica/實體票。",
+              detail: "• 預計 10:00–10:50 抵關西機場站。",
+              ticketInfo: "• JR 特急 Haruka（京都 ➔ 關西機場）指定席：約 JP¥2,200–3,600／人（視乎購買外國人優惠票或正價指定席，3人約 JP¥6,600–10,800）\n• 購票建議：提前於 JR West 官網或旅遊平台預購外國人優惠指定席車票並於京都站綠色售票機取票。",
+              mapQuery: "JR京都站"
+            },
+            {
+              time: "11:00 - 14:00",
+              title: "關西機場 T1 4樓海關退稅核銷 ➔ UO687 寄艙 ➔ 午餐與免稅店 ➔ 14:00 起飛",
+              traffic: "經 2 樓天橋直達第 1 航廈 (T1) 4 樓出發大堂；11:00–11:30 前辦理海關退稅核銷與 HK Express UO687 櫃檯寄艙（起飛前 60 分關櫃）；享用午餐與免稅店最後衝刺；14:00 搭乘 UO687 起飛返港。",
+              tip: "起飛前 60 分鐘關櫃；退稅需持護照完成核銷。",
+              detail: "• 航班編號：HK Express UO687（14:00 起飛）。",
+              mapQuery: "關西國際機場第1航廈"
+            },
+            {
+              time: "14:00 - 18:00",
+              title: "UO687 飛返香港國際機場 ➔ 約 18:00 抵港 ➔ 乘機場快綫平安歸家",
+              traffic: "約 18:00 順利抵達香港國際機場，辦理入境及領取行李後搭乘機場快綫平安歸家，圓滿結束關西聖誕之旅！",
+              tip: "平安圓滿完成 2026 關西 10 日 9 夜聖誕親子之旅！",
+              detail: "• 抵達香港後記得分發隨身物品與檢查行李件數。",
+              mapQuery: "香港國際機場"
+            }
+          ]
+        }
+      ],
+      hotels: [
+        {
+          id: "hotel_osaka_hearton",
+          dayNum: 1,
+          dayLabel: "Day 1 (12/17 住宿)",
+          dates: "12/17 (四) – 12/21 (一) • 4晚",
+          name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+          addr: "〒530-0001 大阪府大阪市北區梅田3-3-55",
+          tel: "+81-6-6342-1111",
+          time: "Check-in 15:00 / Check-out 12:00",
+          note: "距地鐵四橋線西梅田站步行約 3 分鐘平路；12/20 晚於前台寄黑貓宅急便 3 件大行李往京都蒙特利酒店（指定 12/22 送達）。"
+        },
+        {
+          id: "hotel_arima_gyoen",
+          dayNum: 5,
+          dayLabel: "Day 5 (12/21 住宿)",
+          dates: "12/21 (一) – 12/22 (二) • 1晚",
+          name: "神戶有馬御苑旅館 (Arima Gyoen)",
+          addr: "〒651-1401 兵庫縣神戶市北區有馬町1296",
+          tel: "+81-78-904-3737",
+          time: "Check-in 15:00 / Check-out 10:00",
+          note: "距有馬溫泉站及高速巴士站步行 2–3 分平路；設金泉與銀泉大浴場；嚴格不吃蟹；12/22 12:30 設免費接駁車往空中纜車站。"
+        },
+        {
+          id: "hotel_kyoto_monterey",
+          dayNum: 6,
+          dayLabel: "Day 6 (12/22 住宿)",
+          dates: "12/22 (二) – 12/26 (六) • 4晚",
+          name: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+          addr: "〒604-8161 京都府京都市中京區烏丸通三條下ル饅頭屋町604",
+          tel: "+81-75-251-7111",
+          time: "Check-in 15:00 / Check-out 11:00",
+          note: "烏丸御池站 6 號出口（設升降機）步行約 2 分；頂樓設天然溫泉 Spa（開放至 23:00）；12/22 入住領取 3 件大行李；12/26 退房自攜行李搭 Haruka 往機場。"
+        }
+      ],
+      food: [
+        { day: "Day 1 晚餐", name: "神座拉麵（LUCUA 大阪店）", dish: "白菜醬油叉燒拉麵、溫泉蛋、煎餃子", price: "JP¥1,000–1,800/人", note: "免預約，售票機點餐，避開含蟹配料" },
+        { day: "Day 2 午餐", name: "Louie's N.Y. Pizza Parlor (USJ)", dish: "1/4 大薄餅套餐、熱奶油啤酒", price: "JP¥1,750–1,850/人", note: "11:30 錯峰入座，可用手機點餐" },
+        { day: "Day 2 晚餐", name: "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店）", dish: "國產牛燒肉放題", price: "< JP¥6,000/人", note: "嚴格不吃蟹，時間 OPEN 決定" },
+        { day: "Day 3 晚餐", name: "豚匠 難波邸（黑豚涮涮鍋竹籠蒸）", dish: "黑豚涮涮鍋、竹籠蒸料理", price: "< JP¥6,000/人", note: "難波站近四橋線返西梅田，不吃蟹" },
+        { day: "Day 4 晚餐", name: "千房（道頓堀大廈店 / 梅田分店）", dish: "道頓堀燒、廣島燒、炒麵", price: "JP¥1,500–2,500/人", note: "晚間返酒店寄黑貓行李，不吃蟹" },
+        { day: "Day 5 午/晚", name: "神戶三宮輕食午餐 ＆ 有馬御苑晚餐", dish: "三宮輕食 / 有馬御苑日式料理", price: "< JP¥6,000/人", note: "嚴格不吃蟹" },
+        { day: "Day 6 晚餐", name: "京的燒肉處 弘（京都站前店）", dish: "京都和牛燒肉拼盤", price: "< JP¥6,000/人", note: "建議提前預約，嚴格不吃蟹" },
+        { day: "Day 8–9 晚餐", name: "京都精選和牛燒肉 ＆ 黑毛和牛壽喜燒", dish: "平安夜和牛燒肉 / 聖誕壽喜燒大餐", price: "< JP¥6,000/人", note: "聖誕期間提前預約，嚴格不吃蟹" }
+      ],
+      tickets: [
+        { cat: "入境申報", name: "Visit Japan Web（入境及海關）", cost: "免費 (JP¥0)", note: "出發前 48 小時填寫 3 人資料並截圖保存離線 QR Code" },
+        { cat: "香港交通", name: "機場快綫（香港/九龍站 ➔ 機場）", cost: "約 HK$315–$345 (3人)", note: "太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合" },
+        { cat: "關西交通", name: "南海特急 Rapi:t ＋ 地鐵四橋線", cost: "JP¥4,950 (3人)", note: "南海官網數位 QR 票直接掃碼入閘，免換實體票" },
+        { cat: "主題樂園", name: "日本環球影城 (USJ) 1 日門票", cost: "約 JP¥25,800–32,700 (3人)", note: "不買 Fast Pass；入園首 5 分鐘 App 搶任天堂整理券" },
+        { cat: "日常交通", name: "Apple Pay 手機 Suica / ICOCA", cost: "按程扣款", note: "關西地鐵、JR、近鐵、市巴士全程拍卡" },
+        { cat: "已記開支", name: "機票 ＆ 有馬溫泉旅館預付", cost: "機票 HK$13,073｜有馬 HK$3,582.63", note: "大阪及京都酒店按訂單明細結算" }
+      ]
     };
 
     function enrichTripDataWithDefaults(data) {
@@ -2722,45 +1547,55 @@
       let mutated = false;
       const defaultDays = DEFAULT_TRIP_DATA.days || [];
 
+      if (!data.dietaryRules) {
+        data.dietaryRules = DEFAULT_TRIP_DATA.dietaryRules;
+        mutated = true;
+      }
+
       data.days.forEach((d, dIdx) => {
         const refDay = defaultDays[dIdx] || defaultDays.find(rd => rd.isoDate === d.isoDate || rd.dayNum === d.dayNum);
-        if (!Array.isArray(d.items)) return;
-
-        d.items.forEach((it, iIdx) => {
-          if (!it.ticketInfo && refDay && Array.isArray(refDay.items)) {
-            const matchByTitle = refDay.items.find(ri => ri.title === it.title && ri.ticketInfo);
-            const matchByIdx = refDay.items[iIdx] && refDay.items[iIdx].ticketInfo ? refDay.items[iIdx] : null;
-            const picked = matchByTitle || matchByIdx;
-            if (picked && picked.ticketInfo) {
-              it.ticketInfo = picked.ticketInfo;
-              mutated = true;
+        if (refDay) {
+          if (!d.breakfast && refDay.breakfast) { d.breakfast = refDay.breakfast; mutated = true; }
+          if (!d.lunch && refDay.lunch) { d.lunch = refDay.lunch; mutated = true; }
+          if (!d.dinner && refDay.dinner) { d.dinner = refDay.dinner; mutated = true; }
+          if (!d.diningOptions && refDay.diningOptions) { d.diningOptions = refDay.diningOptions; mutated = true; }
+        }
+        if (Array.isArray(d.items)) {
+          d.items.forEach((it, iIdx) => {
+            if (!it.ticketInfo && refDay && Array.isArray(refDay.items)) {
+              const matchByTitle = refDay.items.find(ri => ri.title === it.title && ri.ticketInfo);
+              const matchByIdx = refDay.items[iIdx] && refDay.items[iIdx].ticketInfo ? refDay.items[iIdx] : null;
+              const picked = matchByTitle || matchByIdx;
+              if (picked && picked.ticketInfo) {
+                it.ticketInfo = picked.ticketInfo;
+                mutated = true;
+              }
             }
-          }
-        });
+          });
+        }
       });
 
       const defaultHotels = DEFAULT_TRIP_DATA.hotels || [];
-      data.hotels.forEach((h, hIdx) => {
-        const refH = defaultHotels[hIdx] || defaultHotels.find(rh => rh.name === h.name);
-        if (!h.id && refH && refH.id) {
-          h.id = refH.id;
-          mutated = true;
-        }
-        if (!h.dayNum && refH && refH.dayNum) {
-          h.dayNum = refH.dayNum;
-          mutated = true;
-        }
-        if (!h.dayLabel && refH && refH.dayLabel) {
-          h.dayLabel = refH.dayLabel;
-          mutated = true;
-        }
-      });
+      if (Array.isArray(data.hotels)) {
+        data.hotels.forEach((h, hIdx) => {
+          const refH = defaultHotels[hIdx] || defaultHotels.find(rh => rh.name === h.name);
+          if (!h.id && refH && refH.id) { h.id = refH.id; mutated = true; }
+          if (!h.dayNum && refH && refH.dayNum) { h.dayNum = refH.dayNum; mutated = true; }
+          if (!h.dayLabel && refH && refH.dayLabel) { h.dayLabel = refH.dayLabel; mutated = true; }
+        });
+      }
 
       return { data, mutated };
     }
 
     function isValidTripData(data) {
-      return Boolean(normalizeTripSchema(data));
+      return Boolean(
+        data &&
+        Array.isArray(data.days) &&
+        data.days.length > 0 &&
+        Array.isArray(data.hotels) &&
+        Array.isArray(data.food)
+      );
     }
 
     function getSavedJpyRate() {
@@ -2815,6 +1650,7 @@
     let tripData = loadCachedTripData() || DEFAULT_TRIP_DATA;
     let currentTab = "itinerary";
     let selectedDay = 0;
+    let diningMealFilter = "all"; // all | breakfast | lunch | dinner
     let activeExpenseTarget = null;
     let expandedEvents = new Set();
     let activeMapQuery = "";
@@ -2920,9 +1756,8 @@
           if (typeof data.itineraryJson === "string" && data.itineraryJson.trim()) {
             try {
               const parsedTrip = JSON.parse(data.itineraryJson);
-              const normTrip = normalizeTripSchema(parsedTrip);
-              if (normTrip) {
-                const { data: enriched, mutated } = enrichTripDataWithDefaults(normTrip);
+              if (isValidTripData(parsedTrip)) {
+                const { data: enriched, mutated } = enrichTripDataWithDefaults(parsedTrip);
                 tripData = enriched;
                 saveCachedTripData(enriched);
                 if (selectedDay >= tripData.days.length) selectedDay = 0;
@@ -3001,21 +1836,20 @@
     async function importItineraryJsonText(rawText) {
       try {
         const parsed = JSON.parse(String(rawText || "").trim());
-        const normalized = normalizeTripSchema(parsed);
-        if (!normalized) {
-          showToast("❌ JSON 格式不符：必須包含 days 陣列");
+        if (!isValidTripData(parsed)) {
+          showToast("❌ JSON 格式不符：必須包含 days、hotels 及 food 陣列");
           return false;
         }
-        const { data: enriched } = enrichTripDataWithDefaults(normalized);
+        const { data: enriched } = enrichTripDataWithDefaults(parsed);
         tripData = enriched;
         saveCachedTripData(enriched);
         selectedDay = 0;
         renderAll();
         const synced = await pushStateToCloud({ includeItinerary: true });
         if (synced) {
-          showToast("✅ 已匯入新行程並同步至 Firestore！");
+          showToast("✅ 已匯入新行程與餐飲資料並同步至 Firestore！");
         } else {
-          showToast("✅ 已更新本機行程（連線 Firestore 後將自動同步）");
+          showToast("✅ 已更新本機行程與餐飲資料（連線 Firestore 後將自動同步）");
         }
         return true;
       } catch (e) {
@@ -3119,13 +1953,13 @@
     }
 
     window.openItineraryImportModal = function() {
-      document.getElementById("modalTime").textContent = "📥 Firestore 行程匯入器";
-      document.getElementById("modalTitle").textContent = "匯入更新版行程 JSON 至 Firebase";
+      document.getElementById("modalTime").textContent = "📥 Firestore 行程與餐飲 JSON 匯入器";
+      document.getElementById("modalTitle").textContent = "匯入更新版行程 / 餐飲 JSON";
       document.getElementById("modalBody").innerHTML = `
         <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">💡 匯入方式（免重寫 index.html，亦唔使靠 trip.json）</div>
-          <div class="sheet-sec-body">1. 將更新好嘅行程 JSON 貼入下方輸入框，或直接揀選電腦／手機內嘅 .json 檔案。
-2. 按「📤 上載並同步至 Firestore」，所有已連線裝置即刻更新行程，同時保留書籤與支出記錄。</div>
+          <div class="sheet-sec-label">💡 匯入方式</div>
+          <div class="sheet-sec-body">1. 將更新好嘅行程／餐飲 JSON 貼入下方輸入框，或直接揀選 .json 檔案。
+2. 按「📤 上載並同步至 Firestore」，所有已連線裝置即刻更新，同時保留書籤與支出記錄。</div>
         </div>
         <div class="sheet-sec">
           <div class="exp-field" style="margin-bottom:8px;">
@@ -3139,7 +1973,7 @@
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-map" onclick="copyCurrentTripJson()">📋 複製現有 JSON 範本</button>
+        <button type="button" class="btn-action btn-map" onclick="copyCurrentTripJson()">📋 複製現有 JSON</button>
         <button type="button" class="btn-action btn-exp" onclick="submitItineraryImport()">📤 上載並同步至 Firestore</button>
         <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
@@ -3179,7 +2013,7 @@
 
     window.openRoomSettingsModal = function() {
       const statusText = cloudStatus === "online"
-        ? `🟢 已連線至 Firestore 房間「${familyRoomId}」（行程、書籤、開支即時雙向同步中）`
+        ? `🟢 已連線至 Firestore 房間「${familyRoomId}」（行程、餐飲、書籤、開支即時雙向同步中）`
         : (cloudStatus === "unconfigured"
           ? "🟠 尚未填入 OsakaWeb 嘅 firebaseConfig（目前僅存於本機瀏覽器）"
           : "🟡 離線或連線中（更改會先暫存本機）");
@@ -3196,7 +2030,7 @@
           <div class="exp-field" style="margin-top:6px;">
             <input id="roomCodeInput" class="exp-input" type="text" value="${escapeAttr(familyRoomId)}" placeholder="例如：family-osaka-2026" />
           </div>
-          <div class="info-meta" style="margin-top:6px;">你同太太兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、書籤同開支。</div>
+          <div class="info-meta" style="margin-top:6px;">你同太太兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、餐飲、書籤同開支。</div>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
@@ -3406,6 +2240,11 @@
       if (btnEl) btnEl.classList.add("active");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setDiningFilter(filterKey) {
+      diningMealFilter = filterKey;
+      renderAll();
     }
 
     function openPopupMap(query, label, zoom = 17) {
@@ -3824,23 +2663,6 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function openDiningOptionsModal(dayIdx, slotKey, slotLabel) {
-      const d = tripData.days[dayIdx];
-      const list = (d && d.diningOptions && d.diningOptions[slotKey]) || [];
-      document.getElementById("modalTime").textContent = `${d.day} (${d.date}) ・ ${slotLabel}`;
-      document.getElementById("modalTitle").textContent = `${d.area} — ${slotLabel}`;
-      document.getElementById("modalBody").innerHTML = list.length ? list.map(opt => `
-        <div class="sheet-sec ${opt.type === "晚餐推介" ? "tip" : "traffic"}">
-          <div class="sheet-sec-label">${escapeHtml(opt.type || slotLabel)} ・ ${escapeHtml(opt.budget || "")}</div>
-          <div class="sheet-sec-body"><strong>${escapeHtml(opt.name)}</strong>\n⏱️ 排隊參考：${escapeHtml(opt.queueTime || "-")}\n📅 預約方式：${escapeHtml(opt.bookingMethod || "-")}</div>
-        </div>
-      `).join("") : `<div class="info-meta">此餐段暫無推介資料</div>`;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
     function closeModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -4000,6 +2822,78 @@
       `;
     }
 
+    function renderDiningPage() {
+      const rules = tripData.dietaryRules || DEFAULT_TRIP_DATA.dietaryRules;
+      const limitText = rules.dinnerBudgetLimitPerPersonJPY || 6000;
+
+      const filterBarHtml = `
+        <div class="status-bar">
+          <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP¥${limitText}/人</span>
+          <span class="info-meta" style="margin:0;">早午順路輕食為主</span>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="filter-chip ${diningMealFilter === "all" ? "active" : ""}" onclick="setDiningFilter('all')">🍽️ 全部時段</button>
+          <button type="button" class="filter-chip ${diningMealFilter === "breakfast" ? "active" : ""}" onclick="setDiningFilter('breakfast')">🌅 早餐輕食</button>
+          <button type="button" class="filter-chip ${diningMealFilter === "lunch" ? "active" : ""}" onclick="setDiningFilter('lunch')">🥪 午餐輕食</button>
+          <button type="button" class="filter-chip ${diningMealFilter === "dinner" ? "active" : ""}" onclick="setDiningFilter('dinner')">🥩 晚餐推介</button>
+        </div>
+      `;
+
+      const slotMeta = [
+        { key: "breakfast", icon: "🌅", label: "早餐選擇（順路輕食）" },
+        { key: "lunch", icon: "🥪", label: "午餐選擇（順路輕食）" },
+        { key: "dinner", icon: "🥩", label: "晚餐推介（無蟹・預算參考）" }
+      ];
+
+      const daysHtml = tripData.days.map((d, dIdx) => {
+        const opts = d.diningOptions || {};
+        const slotsToRender = slotMeta.filter(s => diningMealFilter === "all" || diningMealFilter === s.key);
+
+        const slotsHtml = slotsToRender.map(slot => {
+          const list = Array.isArray(opts[slot.key]) ? opts[slot.key] : [];
+          if (list.length === 0) return "";
+
+          const cardsHtml = list.map(opt => `
+            <div class="dining-opt-card">
+              <div class="dining-opt-top">
+                <span class="dining-opt-name">${escapeHtml(opt.name)}</span>
+                <span class="tag ${slot.key === "dinner" ? "crimson" : "green"}">${escapeHtml(opt.type || slot.label)}</span>
+              </div>
+              <div class="dining-meta-grid">
+                <div>💴 <strong>預算：</strong>${escapeHtml(opt.budget || "-")}</div>
+                <div>⏳ <strong>排隊時間：</strong>${escapeHtml(opt.queueTime || "-")}</div>
+                <div>📅 <strong>預約方法：</strong>${escapeHtml(opt.bookingMethod || "-")}</div>
+              </div>
+            </div>
+          `).join("");
+
+          return `
+            <div class="meal-slot-block">
+              <div class="meal-slot-title">
+                <span>${slot.icon} ${slot.label}</span>
+                <span class="info-meta" style="margin:0;font-size:11px;">${list.length} 間選擇</span>
+              </div>
+              ${cardsHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="info-card" style="cursor:default;">
+            <div class="info-head">
+              <span class="tag">${d.day} ・ ${d.date} (${escapeHtml(d.weekday || "")})</span>
+              <button type="button" class="bm-jump-chip" onclick="selectDay(${dIdx})">查看當日行程 ›</button>
+            </div>
+            <div class="info-title">${escapeHtml(d.area)}</div>
+            <div class="info-meta">🏨 ${escapeHtml(d.hotel)}</div>
+            ${slotsHtml}
+          </div>
+        `;
+      }).join("");
+
+      return filterBarHtml + daysHtml;
+    }
+
     function render() {
       const container = document.getElementById("appContent");
       if (currentTab === "bookmarks") {
@@ -4025,22 +2919,6 @@
 
         const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
 
-        const rulesObj = tripData.dietaryRules || {};
-        const rulesLine = [
-          rulesObj.noCrab ? "嚴格不吃蟹" : "",
-          rulesObj.lunchStyle || "",
-          rulesObj.dinnerBudgetLimitPerPersonJPY ? `晚餐上限 ¥${rulesObj.dinnerBudgetLimitPerPersonJPY}/人` : "",
-          Array.isArray(rulesObj.excludedChains) && rulesObj.excludedChains.length ? `排除：${rulesObj.excludedChains.join("、")}` : ""
-        ].filter(Boolean).join(" ・ ");
-
-        const diningBtnsHtml = d.diningOptions ? `
-          <div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;">
-            ${d.diningOptions.breakfast ? `<button type="button" class="bm-jump-chip" onclick="openDiningOptionsModal(${selectedDay}, 'breakfast', '早餐推介')">🥐 早餐推介 (${d.diningOptions.breakfast.length})</button>` : ""}
-            ${d.diningOptions.lunch ? `<button type="button" class="bm-jump-chip" onclick="openDiningOptionsModal(${selectedDay}, 'lunch', '午餐推介')">🍱 午餐推介 (${d.diningOptions.lunch.length})</button>` : ""}
-            ${d.diningOptions.dinner ? `<button type="button" class="bm-jump-chip" onclick="openDiningOptionsModal(${selectedDay}, 'dinner', '晚餐推介')">🍽️ 晚餐推介 (${d.diningOptions.dinner.length})</button>` : ""}
-          </div>
-        ` : "";
-
         container.innerHTML = `
           <div class="status-bar">
             ${stHtml}
@@ -4052,12 +2930,11 @@
               <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
             </div>
             <div class="hero-title">${escapeHtml(d.area)}</div>
-            ${rulesLine ? `<div class="info-meta" style="margin-bottom:8px;">🥗 ${escapeHtml(rulesLine)}</div>` : ""}
             <div class="hero-meals">
-              <div class="meal-box"><strong>🍱 午餐安排</strong>${escapeHtml(d.lunch)}</div>
-              <div class="meal-box"><strong>🍽️ 晚餐安排</strong>${escapeHtml(d.dinner)}</div>
+              <div class="meal-box"><strong>🌅 早餐</strong>${escapeHtml(d.breakfast || "早餐")}</div>
+              <div class="meal-box"><strong>🥪 午餐</strong>${escapeHtml(d.lunch || "午餐")}</div>
+              <div class="meal-box"><strong>🥩 晚餐</strong>${escapeHtml(d.dinner || "晚餐")}</div>
             </div>
-            ${diningBtnsHtml}
           </div>
           <div class="timeline">${timelineHtml}</div>
         `;
@@ -4087,20 +2964,7 @@
           `;
         }).join("");
       } else if (currentTab === "food") {
-        container.innerHTML = tripData.food.map(f => `
-          <div class="info-card" onclick="openInfoModal('${escapeAttr(f.day)}', '${escapeAttr(f.name)}', [
-            {label:'🍽️ 主打菜式與預算', text:'主打：${escapeAttr(f.dish)}\\n預算：${escapeAttr(f.price)}'},
-            {label:'💡 餐飲備註', text:'${escapeAttr(f.note)}', type:'tip'}
-          ], '${escapeAttr(f.name)}')">
-            <div class="info-head">
-              <span class="tag">${escapeHtml(f.day)}</span>
-              <span class="tag warn">${escapeHtml(f.price)}</span>
-            </div>
-            <div class="info-title">${escapeHtml(f.name)}</div>
-            <div class="info-meta">🍽️ <strong>主打：</strong>${escapeHtml(f.dish)}</div>
-            <div class="info-box">${escapeHtml(f.note)}</div>
-          </div>
-        `).join("");
+        container.innerHTML = renderDiningPage();
       } else if (currentTab === "tickets") {
         const allExpObj = getAllExpenses();
         let allRecords = [];
@@ -4218,18 +3082,7 @@
       }
     }
 
-    function updateHeaderTripInfo() {
-      const h1 = document.querySelector(".header-title h1");
-      const sub = document.querySelector(".header-title span");
-      if (h1 && tripData.tripTitle) h1.textContent = `🇯🇵 ${tripData.tripTitle}`;
-      if (sub) {
-        const trNote = (tripData.travelers && tripData.travelers.note) || "2成人+1少年";
-        sub.textContent = `${tripData.dateRange || "2026-12-17 至 2026-12-26"} ・ ${trNote}`;
-      }
-    }
-
     function renderAll() {
-      updateHeaderTripInfo();
       updateHeaderBadge();
       initDayScroller();
       render();
@@ -4277,6 +3130,7 @@
       selectDay,
       returnToItinerary,
       switchTab,
+      setDiningFilter,
       openPopupMap,
       setMapZoom,
       toggleExpandEvent,
