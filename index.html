@@ -1,2860 +1,1482 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Osaka2026" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <title>2026 日本大阪・京都聖誕親子之旅</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>2026 日本大阪關西10日9夜之旅</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --card-sub: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --crimson: #be123c;
-      --gold: #d97706;
-      --gold-soft: #fffbeb;
-      --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --green: #059669;
-      --green-soft: #ecfdf5;
       --border: #e2e8f0;
-      --tl-line: #cbd5e1;
-      --safe-top: max(env(safe-area-inset-top, 44px), 44px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --card-sub: #0f172a;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --primary: #60a5fa;
-        --primary-soft: rgba(59, 130, 246, 0.18);
-        --crimson: #fb7185;
-        --gold: #fbbf24;
-        --gold-soft: rgba(245, 158, 11, 0.16);
-        --teal: #2dd4bf;
-        --teal-soft: rgba(45, 212, 191, 0.15);
-        --green: #34d399;
-        --green-soft: rgba(16, 185, 129, 0.16);
-        --border: #334155;
-        --tl-line: #475569;
-      }
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: calc(var(--safe-top) + 114px);
-      padding-bottom: calc(var(--safe-bottom) + 74px);
-      line-height: 1.5;
+      line-height: 1.55;
+      padding-bottom: 48px;
     }
-    body.no-day-strip {
-      padding-top: calc(var(--safe-top) + 66px);
-    }
-
-    /* Sticky Top Header + Day Strip (Safe clearance below iPhone Dynamic Island) */
-    .top-chrome {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding-top: calc(var(--safe-top) + 6px);
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #7f1d1d 100%);
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
       color: #fff;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
     }
-    .header-row {
-      min-height: 54px;
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 14px;
-      gap: 8px;
-    }
-    .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
-    .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
-    .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
-    .hdr-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
-      border-radius: 999px;
-      padding: 7px 12px;
-      min-height: 36px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .hdr-btn.active-view {
-      background: #fbbf24;
-      color: #0f172a;
-      border-color: #fbbf24;
-    }
-    .hdr-btn:active { transform: scale(0.96); }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .sync-pill.online {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(5, 150, 105, 0.3);
-    }
-    .sync-pill.offline {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-color: rgba(217, 119, 6, 0.3);
-    }
-
-    .day-scroller {
-      display: flex;
-      overflow-x: auto;
-      gap: 7px;
-      padding: 6px 14px 10px;
-      scrollbar-width: none;
-    }
-    .day-scroller::-webkit-scrollbar { display: none; }
-    .day-pill {
-      flex: 0 0 auto;
-      min-width: 66px;
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.1);
-      color: #e2e8f0;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .day-pill.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-    }
-    .day-pill.past:not(.active) { opacity: 0.52; }
-    .day-pill.today:not(.active) {
-      border-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.24);
-      color: #fef3c7;
-    }
-    .day-pill-sub { font-size: 10px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
-
-    .container { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
-
-    /* Status & Summary Bar */
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .meta-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .sync-bar {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
+      flex-wrap: wrap;
     }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .st-past { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
-    .st-today { background: var(--gold-soft); color: var(--gold); }
-    .st-upcoming { background: var(--primary-soft); color: var(--primary); }
-    .bm-jump-chip {
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      color: var(--text);
-      border-radius: 999px;
+      font-size: 0.75rem;
       padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Day Hero Card */
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--crimson);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .hero-card.is-past { border-left-color: #94a3b8; }
-    .hero-card.is-today { border-left-color: #f59e0b; }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
-    .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
-    .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
-    .hero-meals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
-    @media (max-width: 480px) { .hero-meals { grid-template-columns: 1fr; } }
-    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
-    .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
-
-    /* LEFT TIMELINE ARCHITECTURE */
-    .timeline {
-      position: relative;
-      padding-left: 28px;
-      margin-top: 6px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 10px;
-      top: 14px;
-      bottom: 14px;
-      width: 3px;
-      background: var(--tl-line);
-      border-radius: 3px;
-    }
-    .tl-item {
-      position: relative;
-      margin-bottom: 14px;
-      transition: opacity 0.2s ease;
-    }
-    .tl-dot {
-      position: absolute;
-      left: -24px;
-      top: 16px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--primary);
-      z-index: 2;
-    }
-    .tl-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .tl-card:active { transform: scale(0.99); }
-
-    /* Real-time Past Dimming State */
-    .tl-item.is-past .tl-dot {
-      background: #94a3b8;
-      box-shadow: 0 0 0 2px #94a3b8;
-    }
-    .tl-item.is-past .tl-card {
-      opacity: 0.52;
-      filter: grayscale(0.45);
-      background: var(--card-sub);
-    }
-    .tl-item.is-past .tl-card:hover,
-    .tl-item.is-past .tl-card:active {
-      opacity: 0.88;
-      filter: grayscale(0.1);
-    }
-
-    /* Current Active Event Highlight */
-    .tl-item.is-current .tl-dot {
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
-      transform: scale(1.15);
-    }
-    .tl-item.is-current .tl-card {
-      border: 1.5px solid #10b981;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
-    }
-
-    /* Bookmarked Event Highlight */
-    .tl-item.is-bookmarked .tl-dot {
-      background: #f59e0b;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
-      transform: scale(1.18);
-    }
-    .tl-item.is-bookmarked .tl-card {
-      border: 1.5px solid #f59e0b;
-      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--card) 45%);
-    }
-
-    .tl-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-    .time-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .tl-item.is-past .time-badge {
-      background: rgba(148, 163, 184, 0.2);
-      color: var(--muted);
-    }
-    .tl-item.is-current .time-badge {
-      background: rgba(16, 185, 129, 0.16);
-      color: #059669;
-    }
-
-    .card-tools {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .expense-btn {
-      border: 1px solid rgba(5, 150, 105, 0.35);
-      background: var(--green-soft);
-      color: var(--green);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
-      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    button {
       cursor: pointer;
-    }
-    .expense-btn.has-exp {
-      background: #059669;
-      color: #fff;
-      border-color: #059669;
-    }
-    .ticket-badge-btn {
-      border: 1px solid rgba(190, 18, 60, 0.35);
-      background: rgba(190, 18, 60, 0.1);
-      color: var(--crimson);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .ticket-badge-btn.purchased {
-      border-color: rgba(5, 150, 105, 0.45);
-      background: var(--green-soft);
-      color: var(--green);
-    }
-    .bm-btn {
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .bm-btn.checked {
-      background: #f59e0b;
-      color: #fff;
-      border-color: #f59e0b;
-    }
-
-    .tl-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin: 4px 0 6px;
-      color: var(--text);
-    }
-    .tl-preview {
-      font-size: 13px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .tl-exp-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-    }
-    .exp-mini-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-    }
-    .tl-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-    }
-    .open-detail-hint {
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .mini-map-btn {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border: 1px solid rgba(15, 118, 110, 0.25);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Inline Accordion Expand Drawer inside Timeline Card */
-    .tl-expand-panel {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      cursor: default;
-    }
-    .tl-item.is-expanded .tl-expand-panel {
-      display: block;
-    }
-    .inline-sec {
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
-    }
-    .inline-sec.traffic { border-left: 3.5px solid var(--teal); }
-    .inline-sec.tip { border-left: 3.5px solid var(--gold); }
-    .inline-sec-lbl {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-    .inline-sec.traffic .inline-sec-lbl { color: var(--teal); }
-    .inline-sec.tip .inline-sec-lbl { color: var(--gold); }
-    .inline-sec-txt { white-space: pre-line; line-height: 1.48; }
-    .inline-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .inline-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .inline-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .inline-btn.green { background: var(--green); color: #fff; border-color: var(--green); }
-    .inline-btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
-
-    /* Map Zoom Bar */
-    .map-zoom-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .map-zoom-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .map-zoom-btns {
-      display: flex;
-      gap: 5px;
-    }
-    .zoom-chip {
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .zoom-chip.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-
-    /* Generic Cards (Hotels / Food / Tickets / Bookmarks) */
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-    .info-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
-    .tag.warn { background: var(--gold-soft); color: var(--gold); }
-    .tag.green { background: var(--green-soft); color: var(--green); }
-    .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
-    .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
-    .info-box {
-      font-size: 13px;
-      background: var(--card-sub);
-      padding: 9px 11px;
-      border-radius: 10px;
-      margin-top: 8px;
-      border-left: 3px solid var(--primary);
-      white-space: pre-line;
-    }
-
-    /* Bottom Navigation */
-    nav.bottom-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      padding-bottom: var(--safe-bottom);
-      height: calc(var(--safe-bottom) + 60px);
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 100;
-    }
-    .nav-btn {
-      flex: 1;
-      background: none;
       border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-sync {
+      background: #ffffff;
+      color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    main {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-    .nav-btn.active { color: var(--crimson); }
-    .nav-icon { font-size: 19px; }
-
-    /* Bottom Sheet Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 20px; }
-    }
-    .modal-sheet {
-      background: var(--card);
-      width: 100%;
-      max-width: 660px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 14px 18px calc(22px + var(--safe-bottom));
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
-      animation: sheetUp 0.2s ease-out;
-    }
-    @media (min-width: 640px) {
-      .modal-sheet { border-radius: 22px; padding: 20px 24px; }
-    }
-    @keyframes sheetUp {
-      from { transform: translateY(28px); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .sheet-handle {
-      width: 38px; height: 4px;
-      background: var(--tl-line);
-      border-radius: 999px;
-      margin: 0 auto 12px;
-    }
-    .sheet-top {
-      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      gap: 8px;
+    }
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .day-tab {
+      flex: 0 0 auto;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-tab small {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .slot {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .slot-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .meal-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
-    .sheet-title { font-size: 18px; font-weight: 800; margin: 4px 0 0; }
-    .sheet-close {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--card-sub);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+    .meal-box {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
     }
-    .sheet-sec {
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
+    .meal-box strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--primary);
+      margin-bottom: 2px;
     }
-    .sheet-sec.traffic { border-left: 4px solid var(--teal); }
-    .sheet-sec.tip { border-left: 4px solid var(--gold); }
-    .sheet-sec-label { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
-    .sheet-sec.traffic .sheet-sec-label { color: var(--teal); }
-    .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
-    .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
-
-    /* Popup Map Frame */
-    .map-box {
-      width: 100%;
-      height: 340px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      margin-bottom: 10px;
-    }
-    .map-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Expense & Import Forms inside Modal */
-    .exp-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .dining-tabs {
+      display: flex;
       gap: 8px;
       margin-bottom: 10px;
-    }
-    @media (max-width: 480px) { .exp-form-grid { grid-template-columns: 1fr; } }
-    .exp-field { display: flex; flex-direction: column; gap: 4px; }
-    .exp-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .exp-input, .exp-select, .json-textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13.5px;
-      font-family: inherit;
-    }
-    .json-textarea {
-      min-height: 170px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .exp-list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      margin-bottom: 7px;
-      font-size: 13px;
-    }
-    .exp-del-btn {
-      background: none;
-      border: 1px solid rgba(190, 18, 60, 0.3);
-      color: var(--crimson);
-      border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sheet-actions {
-      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+    }
+    .dining-tab {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .dining-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .food-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .food-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .food-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      margin-bottom: 6px;
+    }
+    .food-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .note-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+    details {
       margin-top: 14px;
     }
-    .btn-action {
-      flex: 1;
-      min-width: 120px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
+    summary {
       cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      font-weight: 600;
+      color: var(--primary);
     }
-    .btn-map { background: #047857; color: #fff; }
-    .btn-bm { background: #d97706; color: #fff; }
-    .btn-exp { background: #059669; color: #fff; }
-    .btn-ticket { background: #be123c; color: #fff; }
-    .btn-close { background: var(--primary); color: #fff; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: calc(var(--safe-top) + 64px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 300;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="top-chrome">
-    <div class="header-row">
-      <div class="header-title">
-        <h1>🇯🇵 2026 關西10日9夜之旅</h1>
-        <span>2026/12/17 – 12/26 ・ 2成人+1少年</span>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 id="tripTitle">2026 日本大阪關西10日9夜之旅</h1>
+        <div class="meta-sub" id="tripMeta">載入中...</div>
       </div>
-      <div class="header-btns">
-        <button type="button" class="hdr-btn" id="btnMyBookmarks">🔖 我的書籤 (<span id="bmCountBadge">0</span>)</button>
-        <button type="button" class="hdr-btn" id="btnGoNow">⏱️ 現在</button>
-      </div>
-    </div>
-    <div id="dayScroller" class="day-scroller"></div>
-  </div>
-
-  <main class="container" id="appContent"></main>
-
-  <nav class="bottom-bar">
-    <button type="button" class="nav-btn active" data-nav="itinerary" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
-    <button type="button" class="nav-btn" data-nav="hotels" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
-    <button type="button" class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
-    <button type="button" class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
-  </nav>
-
-  <!-- Event Detail Bottom Sheet Modal -->
-  <div class="modal-backdrop" id="detailModal" onclick="closeModal('detailModal')">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <div class="sheet-top">
-        <div>
-          <span class="tag" id="modalTime"></span>
-          <h2 class="sheet-title" id="modalTitle"></h2>
-        </div>
-        <button type="button" class="sheet-close" onclick="closeModal('detailModal')">✕</button>
-      </div>
-      <div id="modalBody"></div>
-      <div class="sheet-actions" id="modalActions"></div>
-    </div>
-  </div>
-
-  <!-- Popup Map Modal -->
-  <div class="modal-backdrop" id="mapModal" onclick="closeModal('mapModal')">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <div class="sheet-top">
-        <div>
-          <span class="tag green">📍 彈出式地圖</span>
-          <h2 class="sheet-title" id="mapModalTitle">地點地圖</h2>
-        </div>
-        <button type="button" class="sheet-close" onclick="closeModal('mapModal')">✕</button>
-      </div>
-      <div class="map-zoom-bar">
-        <span class="map-zoom-label" id="mapZoomStatus">🔍 縮放級別：近距街道 (17x)</span>
-        <div class="map-zoom-btns">
-          <button type="button" class="zoom-chip" data-z="15" onclick="setMapZoom(15)">15x 區域</button>
-          <button type="button" class="zoom-chip active" data-z="17" onclick="setMapZoom(17)">17x 街道</button>
-          <button type="button" class="zoom-chip" data-z="18" onclick="setMapZoom(18)">18x 貼近</button>
-        </div>
-      </div>
-      <div class="map-box">
-        <iframe id="mapIframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
-      </div>
-      <div class="sheet-actions">
-        <a class="btn-action btn-map" id="mapExternalBtn" href="#" target="_blank" rel="noopener">🧭 於外部 Google Maps 開啟</a>
-        <button type="button" class="btn-action btn-close" onclick="closeModal('mapModal')">關閉地圖</button>
+      <div class="sync-bar">
+        <span class="status-pill" id="syncStatus">初始化中...</span>
+        <button class="btn-sync" id="btnManualSync" type="button">🔄 同步 Firebase JSON</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Event Expense Modal -->
-  <div class="modal-backdrop" id="expenseModal" onclick="closeModal('expenseModal')">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <div class="sheet-top">
-        <div>
-          <span class="tag green">💲 Event 支出記錄</span>
-          <h2 class="sheet-title" id="expModalTitle">新增支出</h2>
-        </div>
-        <button type="button" class="sheet-close" onclick="closeModal('expenseModal')">✕</button>
-      </div>
-      <div id="expModalContent"></div>
+  <main>
+    <div class="banner" id="dietaryBanner">
+      <span id="dietaryText">飲食規則載入中...</span>
+      <span id="lastUpdatedText" style="color: var(--muted);"></span>
     </div>
-  </div>
 
-  <div class="toast" id="toast"></div>
+    <nav class="day-tabs" id="dayTabs" aria-label="行程日期分頁"></nav>
+
+    <section id="dayDetail"></section>
+
+    <details class="card">
+      <summary>🛠️ JSON 匯入／除錯（可直接貼上「2026日本大阪之旅_最新PWA同步JSON」並推送至 Firebase）</summary>
+      <textarea id="jsonEditor" placeholder="貼上最新 JSON..."></textarea>
+      <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-secondary" id="btnApplyLocal" type="button">套用至畫面與本機快取</button>
+        <button class="btn-sync" style="background: var(--primary); color: #fff;" id="btnPushFirebase" type="button">☁️ 覆寫更新至 Firebase</button>
+      </div>
+    </details>
+  </main>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v1";
-    const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
-    const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
-    const EXPENSES_KEY = "osaka2026_event_expenses_v1";
-    const JPY_RATE_KEY = "osaka2026_jpy_to_hkd_rate_v1";
-    const EXPENSE_CATEGORIES = ["餐飲", "交通", "門票", "購物", "住宿/行李", "其他"];
-    const DEFAULT_JPY_RATE = 0.052;
-
-    const USER_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCvEzMqYjuRirERbWfK0bVvdXOMmbicbWk",
-      authDomain: "osaka20261217.firebaseapp.com",
-      projectId: "osaka20261217",
-      storageBucket: "osaka20261217.firebasestorage.app",
-      messagingSenderId: "718404380003",
-      appId: "1:718404380003:web:3cdb0c31b3bc9d93471f56",
-      measurementId: "G-ZZP8P81N5Q"
+    // =========================================================================
+    // 1. Firebase 設定區（請替換為你 Firebase Console 的實際設定）
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      enabled: true,
+      mode: "firestore", // "firestore" 或 "rtdb"
+      // Firestore 路徑設定（專案：Osaka20261217）：
+      firestore: {
+        apiKey: "AIzaSyCvEzMqYjuRirERbWfK0bVvdXOMmbicbWk",
+        authDomain: "osaka20261217.firebaseapp.com",
+        projectId: "osaka20261217",
+        storageBucket: "osaka20261217.firebasestorage.app",
+        messagingSenderId: "718404380003",
+        appId: "1:718404380003:web:3cdb0c31b3bc9d93471f56",
+        measurementId: "G-ZZP8P81N5Q",
+        collection: "trips",
+        docId: "osaka-2026"
+      },
+      // Realtime Database 路徑設定（如選用 rtdb）：
+      rtdb: {
+        databaseURL: "https://osaka20261217-default-rtdb.firebaseio.com",
+        path: "/trips/osaka2026"
+      }
     };
 
-    const activeFirebaseConfig = (typeof __firebase_config !== "undefined")
-      ? JSON.parse(__firebase_config)
-      : USER_FIREBASE_CONFIG;
+    const STORAGE_KEY = "osaka_2026_pwa_json_v1";
 
-    const appId = typeof __app_id !== "undefined" ? __app_id : "Osaka20261217";
-    let familyRoomId = localStorage.getItem(ROOM_STORAGE_KEY) || "family-osaka-2026";
-
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeCloud = null;
-    let cloudStatus = "connecting";
-
+    // 內建初始範本（節錄並對齊「2026日本大阪之旅_最新PWA同步JSON」結構；連線 Firebase 後會自動以雲端資料覆蓋）
     const DEFAULT_TRIP_DATA = {
-      days: [
-        {
-          dayNum: 1, day: "Day 1", isoDate: "2026-12-17", date: "12/17 (四)", area: "香港 ➔ 大阪梅田",
-          hotel: "哈頓西梅田飯店", lunch: "機場快綫 / 機場禁區輕食", dinner: "神座拉麵（LUCUA 大阪店）",
-          items: [
-            {
-              time: "11:45 - 12:54",
-              title: "香港出發 ➔ 機場快綫會合前往香港國際機場",
-              traffic: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 同班列車會合，約 12:54 抵達機場。",
-              tip: "刷八達通或預訂二維碼乘車；出發前 48 小時填妥 Visit Japan Web 並截圖保存 3 人 QR Code。",
-              detail: "• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
-              ticketInfo: "• 機場快綫（香港/九龍站 ➔ 機場）：約 HK$315–$345（3人）\n• 備註：太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合；可用八達通或預訂二維碼車票。",
-              mapQuery: "香港國際機場"
-            },
-            {
-              time: "12:54 - 14:45",
-              title: "香港國際機場 (HKG) 辦理登機與寄艙 ➔ UO688 起飛",
-              traffic: "前往 HK Express UO688 櫃檯辦理登機與行李寄艙（起飛前 60 分鐘關櫃），隨後辦理出境及安檢前往登機閘口，14:45 起飛。",
-              tip: "鋰電池、行動電源（尿袋）必須手提上機，嚴禁放入寄艙行李。",
-              detail: "• 航班編號：HK Express UO688\n• 起飛時間：14:45 香港國際機場 (HKG)\n• 預計抵達：19:20 關西國際機場第 1 航廈 (KIX T1)",
-              ticketInfo: "• 去程機票（HK Express UO688）：已預付（來回機票合共 HK$13,073）\n• Visit Japan Web 入境及海關申報：免費 (JP¥0)，出發前 48 小時填妥並截圖 3 人 QR Code。",
-              mapQuery: "香港國際機場一號客運大樓"
-            },
-            {
-              time: "19:20 - 20:35",
-              title: "抵達關西機場 T1 ➔ 入境審查 ➔ 乘 20:35 南海特急 Rapi:t",
-              traffic: "下機後跟隨指示辦理入境審查及海關申報（出示 Visit Japan Web QR Code），取行李後乘升降機上 2 樓經天橋步行往關西機場站，掃南海數位 QR 票入閘搭 20:35 特急 Rapi:t 指定席。",
-              tip: "南海官網數位 QR 票可直接掃碼入閘，免排隊兌換實體票；車廂設大型行李專用架與密碼鎖。",
-              detail: "• 車程約 38 分鐘直達南海難波站。\n• 若入境較預期早，可於網上改簽更早一班 Rapi:t 座位。",
-              ticketInfo: "• 南海特急 Rapi:t ＋ 地鐵四橋線套票：JP¥4,950（3人）\n• 購票方式：南海電鐵官網預購數位 QR 票，手機直接掃碼入閘，免排隊兌換實體票。",
-              mapQuery: "關西國際機場站"
-            },
-            {
-              time: "21:15 - 21:45",
-              title: "南海難波站 ➔ 地鐵四橋線 ➔ 哈頓西梅田飯店 Check-in",
-              traffic: "21:15 抵達南海難波站後，依指示步行往大阪地鐵四橋線難波站（Y15），刷 Apple Pay Suica / ICOCA 乘往西梅田方向列車（4 站約 8 分鐘）直達終點西梅田站（Y11），出站平路步行約 3 分鐘抵酒店。",
-              tip: "四橋線人流較御堂筋線少，且西梅田為終點站，拖大型行李最輕鬆。",
-              detail: "• 住宿酒店：哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)\n• 地址：〒530-0001 大阪府大阪市北區梅田3-3-55\n• 入住需出示全體 3 位住客實體護照正本。",
-              mapQuery: "哈頓西梅田飯店"
-            },
-            {
-              time: "21:45 - 23:00",
-              title: "晚餐宵夜：神座拉麵（LUCUA 大阪店 / 梅田周邊）",
-              traffic: "由哈頓西梅田飯店步行約 3–5 分鐘至梅田周邊或 LUCUA 商場享用晚餐。",
-              tip: "時間視當日體力與排隊情況彈性決定；點餐時注意避開含蟹成分配料。",
-              detail: "• 推薦菜式：白菜醬油叉燒拉麵、溫泉蛋、日式煎餃子。\n• 餐後可於酒店附近便利店補給翌日早餐及飲品。",
-              mapQuery: "神座拉麵 LUCUA 大阪店"
-            }
+          "tripTitle": "2026 日本大阪關西10日9夜之旅",
+          "dateRange": "2026-12-17 至 2026-12-26",
+          "travelers": {
+                "adults": 2,
+                "teens": 1,
+                "totalCount": 3,
+                "note": "2位成人＋1位13歲少年（按3成人計）"
+          },
+          "dietaryRules": {
+                "noCrab": true,
+                "excludedChains": [
+                      "溫野菜",
+                      "壽司郎"
+                ],
+                "lunchStyle": "順路輕食為主",
+                "dinnerBudgetLimitPerPersonJPY": 6000
+          },
+          "days": [
+                {
+                      "day": 1,
+                      "date": "2026-12-17",
+                      "weekday": "星期四",
+                      "area": "香港 ➔ 大阪梅田",
+                      "morning": "11:45太古出發 / 12:00南昌出發至九龍站，搭乘機場快綫",
+                      "afternoon": "12:54抵香港機場辦理HK Express UO688寄艙；14:45起飛，19:20抵達關西機場第1航廈 (T1)",
+                      "evening": "20:35搭乘南海特急Rapi:t直達難波（21:15抵達）；難波站無障礙轉乘地鐵四橋線（4站約8分）直達西梅田站；21:45辦理哈頓西梅田飯店入住；晚餐宵夜時間 OPEN 決定，享用晚餐",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+                      "transportAndNotes": "出發前48小時填妥Visit Japan Web；T1出關後2樓天橋直達關西機場站，持南海官網數位QR票直接掃碼入閘；搭20:35南海特急Rapi:t直達難波（38分）；難波站轉地鐵四橋線（刷Suica/IC卡，4站約8分）直達西梅田站，步行3分抵哈頓西梅田飯店。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "香港出發前輕食／機場快綫沿線簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 HK$40–$80 / 人",
+                                        "queueTime": "0–10 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  },
+                                  {
+                                        "name": "香港國際機場禁區外輕食咖啡／烘焙店",
+                                        "type": "輕食",
+                                        "budget": "約 HK$50–$90 / 人",
+                                        "queueTime": "5–15 分鐘",
+                                        "bookingMethod": "免預約，現場點餐"
+                                  },
+                                  {
+                                        "name": "隨身輕食／便利店飲品",
+                                        "type": "輕食",
+                                        "budget": "約 HK$20–$50 / 人",
+                                        "queueTime": "免排隊",
+                                        "bookingMethod": "自備或現場購買"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "關西機場第1航廈輕食／日式簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,000–JP¥1,800 / 人",
+                                        "queueTime": "5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "南海特急 Rapi:t 車內／難波站前輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "0–10 分鐘",
+                                        "bookingMethod": "免預約，即買即食"
+                                  },
+                                  {
+                                        "name": "西梅田／酒店周邊便利店或輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，現場選購"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "西梅田／梅田周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "視晚間時段約 10–25 分鐘",
+                                        "bookingMethod": "視店家支援 Tabelog / 官網預約或現場候位"
+                                  },
+                                  {
+                                        "name": "難波／四橋線沿線推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–25 分鐘",
+                                        "bookingMethod": "現場候位或線上訂位"
+                                  },
+                                  {
+                                        "name": "西梅田酒店附近晚市輕盈和食／定食",
+                                        "type": "晚餐推介",
+                                        "budget": "約 JP¥2,000–JP¥4,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 2,
+                      "date": "2026-12-18",
+                      "weekday": "星期五",
+                      "area": "大阪此花區 (USJ) ➔ 梅田",
+                      "morning": "07:15西梅田出發，07:30–08:00抵USJ大門排隊準備入閘（週五常提早30–60分開閘）；過閘首5分鐘App搶任天堂整理券（鎖定16:00亮燈場）；①頭段直衝哈利波特禁忌之旅＋活米村熱奶油啤酒；②順遊侏羅紀飛天翼龍/大白鯊",
+                      "afternoon": "11:30錯峰薄餅午餐；③正午避寒柯南4D現場秀；彈性逛小小兵/歡樂好聲音；④16:00亮燈入超級任天堂玩瑪利歐賽車：庫巴的挑戰書；⑤尾段執漏侏羅紀乘船遊（善用Single Rider）",
+                      "evening": "18:45前大門採購免稅退稅出閘，19:00環球城站乘JR夢咲線直通/西九條轉車直達JR大阪站返梅田；晚餐時間 OPEN 決定（視出園體力與排隊彈性決定），享用國產牛燒肉食べ放題 あぶりや（梅田店/阪急梅田店，不吃蟹）；梅田散步回酒店",
+                      "meals": {
+                            "breakfast": "便利店熱飲、飯糰、三文治（排隊入園前吃完）",
+                            "lunch": "Louie's N.Y. 薄餅 (11:30錯峰午餐) / 活米村熱奶油啤酒 / 耀西小食",
+                            "dinner": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，時間 OPEN 決定，不吃蟹）"
+                      },
+                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+                      "transportAndNotes": "07:30–08:00抵門口搶頭啖湯；不買Express Pass落實「一頭一尾」攻防；體感可低至3–6°C，採洋蔥式保暖穿法；園內購物滿額持3本護照辦退稅；全程刷手機Suica。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "西梅田／環球城站前便利店輕食（飯糰、三文治、熱飲）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，入園排隊前吃完"
+                                  },
+                                  {
+                                        "name": "大阪站／西梅田烘焙輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥700–JP¥1,300 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，現場購買"
+                                  },
+                                  {
+                                        "name": "酒店附近輕食飲品外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,100 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "Louie's N.Y. Pizza Parlor（路易斯紐約披薩餐廳，11:30錯峰）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,500–JP¥2,500 / 人",
+                                        "queueTime": "錯峰約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場排隊入座"
+                                  },
+                                  {
+                                        "name": "活米村熱奶油啤酒／園區輕食小站",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,600 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場排隊"
+                                  },
+                                  {
+                                        "name": "超級任天堂世界 耀西小食／園區簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,000–JP¥2,000 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "需持園區門票及整理券／入場資格，現場點餐"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "國產牛燒肉食べ放題 あぶりや（梅田店 / 阪急梅田店，不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "約 JP¥4,500–JP¥6,000 / 人",
+                                        "queueTime": "預約可減排；晚間熱門時段約 15–35 分鐘",
+                                        "bookingMethod": "官方網站／EPARK 線上預約（不吃蟹）"
+                                  },
+                                  {
+                                        "name": "梅田周邊其他精選燒肉／和食推介（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "官網或訂位平台預約／現場候位"
+                                  },
+                                  {
+                                        "name": "西梅田一帶晚市推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "現場候位或線上預約"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 3,
+                      "date": "2026-12-19",
+                      "weekday": "星期六",
+                      "area": "大阪市內 (海遊館/心齋橋/難波/梅田)",
+                      "morning": "09:15由西梅田站乘地鐵四橋線至本町轉中央線往大阪海遊館（鯨鯊、企鵝餵食秀）；天保山大摩天輪",
+                      "afternoon": "天保山Marketplace享用午餐；地鐵往心齋橋大丸/PARCO室內購物；傍晚御堂筋彩燈、難波Parks",
+                      "evening": "晚餐時間 OPEN 決定，於難波享用晚餐；晚上乘地鐵四橋線直達西梅田站回酒店放戰利品；梅田地下街逛街",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+                      "transportAndNotes": "刷手機Suica；海遊館門票建議提早預約；心齋橋大丸4-A出口直達升降機；晚餐後難波搭四橋線直達西梅田（約8分鐘），免南北折返。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "西梅田／梅田站周邊咖啡館或烘焙輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "本町／中央線沿線輕食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,400 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "酒店附近便利店／輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "天保山 Marketplace 美食廣場輕食／簡餐（無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "週末午餐約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場找位及點餐"
+                                  },
+                                  {
+                                        "name": "大阪港／天保山周邊烏冬或丼物輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,000–JP¥1,800 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場排隊"
+                                  },
+                                  {
+                                        "name": "心齋橋大丸／PARCO 室內輕食或咖啡簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場候位"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "難波／難波 Parks 周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "週六晚間約 15–30 分鐘",
+                                        "bookingMethod": "建議提前線上預約或現場候位"
+                                  },
+                                  {
+                                        "name": "心齋橋／四橋線沿線推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "支援線上訂位者建議提前預約"
+                                  },
+                                  {
+                                        "name": "西梅田／梅田推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–25 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 4,
+                      "date": "2026-12-20",
+                      "weekday": "星期日",
+                      "area": "奈良古都 ➔ 大阪梅田",
+                      "morning": "08:55西梅田站乘地鐵四橋線至難波轉近鐵快速急行直達近鐵奈良站；10:15奈良公園餵鹿、東大寺大佛殿",
+                      "afternoon": "東向商店街享用午餐；下午漫步奈良町老街傳統工藝店與町家咖啡店，16:00近鐵快速急行返難波/道頓堀",
+                      "evening": "晚餐時間 OPEN 決定，享用晚餐；返回哈頓西梅田飯店辦理黑貓寄行李往京都",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
+                      "transportAndNotes": "西梅田提早出發至難波轉近鐵；東向商店街全程有蓋避風雨；晚間於哈頓酒店前台交寄黑貓宅急便3件大行李往「京都蒙特利酒店」（指定12/22送達）。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "西梅田／難波轉乘站周邊輕食咖啡館",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "難波站周邊烘焙店／輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥700–JP¥1,300 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，現場購買"
+                                  },
+                                  {
+                                        "name": "酒店附近便利店／輕食早餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "奈良東向商店街有蓋街道輕食／麵食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "週日午市約 10–25 分鐘",
+                                        "bookingMethod": "免預約，現場排隊候位"
+                                  },
+                                  {
+                                        "name": "近鐵奈良站周邊茶漬飯／烏冬／丼物輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "奈良町老街町家咖啡館輕食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,300–JP¥2,400 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "部分町家店支援電話／官網預約或現場候位"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "難波／道頓堀周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "週日晚間約 15–30 分鐘",
+                                        "bookingMethod": "建議線上預約或提早入座"
+                                  },
+                                  {
+                                        "name": "近鐵難波／四橋線沿線推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–25 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  },
+                                  {
+                                        "name": "西梅田／梅田周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "現場候位或線上預約"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 5,
+                      "date": "2026-12-21",
+                      "weekday": "星期一",
+                      "area": "大阪梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
+                      "morning": "09:30退房（只背輕便背包），步行至阪神大阪梅田站乘直通特急（約30分）或JR大阪站乘新快速（約21分）直達神戶三宮站",
+                      "afternoon": "三宮中心街/大丸逛街並享用午餐；三宮巴士總站搭神姬巴士/JR高速巴士直達有馬溫泉，15:00入住神戶有馬御苑旅館；漫步溫泉街，享受金之湯/銀之湯",
+                      "evening": "晚餐時間 OPEN 決定，辦理入住時協調時段，享用晚餐（不吃蟹）",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "神戶有馬御苑旅館 (Arima Gyoen)",
+                      "transportAndNotes": "輕裝出行大行李已寄京都；梅田出發阪神直通特急或JR新快速極快抵三宮；轉乘直達高速巴士抵有馬；有馬溫泉站步行2分平路抵旅館。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "大阪梅田／JR大阪站周邊咖啡館或烘焙輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "阪神梅田站周邊輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥700–JP¥1,300 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，現場購買"
+                                  },
+                                  {
+                                        "name": "西梅田便利店／輕食早餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "神戶三宮中心街／大丸周邊輕食簡餐（無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,300–JP¥2,400 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "三宮站周邊洋食／咖喱／麵食輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場排隊"
+                                  },
+                                  {
+                                        "name": "三宮巴士總站前輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥900–JP¥1,600 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，現場購買"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "神戶有馬御苑旅館 館內晚餐（嚴格不吃蟹，入住時協調時段）",
+                                        "type": "晚餐推介",
+                                        "budget": "依住宿方案計（若單點／另計控制在 JP¥6,000 以內 / 人）",
+                                        "queueTime": "免排隊，指定或協調時段入座",
+                                        "bookingMethod": "預訂住宿時備註不吃蟹，Check-in 時確認時段"
+                                  },
+                                  {
+                                        "name": "有馬溫泉街推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "建議提前電話或官網預約／現場確認營業時間"
+                                  },
+                                  {
+                                        "name": "三宮／神戶市區返回途中推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 6,
+                      "date": "2026-12-22",
+                      "weekday": "星期二",
+                      "area": "有馬溫泉 ➔ 六甲山滑雪場 ➔ 京都",
+                      "morning": "旅館晨浴及享用早餐；10:00退房寄存背包，漫步有馬溫泉街、金之湯足湯",
+                      "afternoon": "11:45溫泉街享用午餐，12:30旅館接駁車至空中纜車有馬溫泉站，乘纜車登六甲山轉巴士；13:15–16:30六甲山滑雪場玩雪滑雪（租借雪衣雪具），16:30離開滑雪場，山上巴士至山上站➔六甲纜車下山➔巴士接駁至JR站轉新快速往京都站；入住京都蒙特利酒店領取3件行李",
+                      "evening": "享用晚餐；21:00返酒店享用天然溫泉Spa放鬆（開放至23:00）",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+                      "transportAndNotes": "六甲有馬空中纜車約12分抵山頂轉巴士；滑雪場租借雪具保暖；六甲道非新快速停靠站，需於合適車站轉乘新快速直達京都站；轉地鐵烏丸線至烏丸御池站領取3件行李；頂樓天然溫泉Spa開放至23:00。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "有馬溫泉街／旅館早餐或周邊輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,000–JP¥2,000 / 人",
+                                        "queueTime": "約 0–10 分鐘",
+                                        "bookingMethod": "依旅館安排或免預約現場入座"
+                                  },
+                                  {
+                                        "name": "有馬溫泉站前輕食咖啡館",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "有馬便利店／烘焙輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "有馬溫泉街蕎麥麵／烏冬／定食輕食（11:45，無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場候位"
+                                  },
+                                  {
+                                        "name": "有馬溫泉街輕食咖喱／丼物小店",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,100–JP¥2,000 / 人",
+                                        "queueTime": "約 10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "六甲山滑雪場／山上輕食簡餐（備用）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,000 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場點餐"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "京都站前／烏丸御池周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–25 分鐘",
+                                        "bookingMethod": "建議線上預約或現場候位"
+                                  },
+                                  {
+                                        "name": "京都蒙特利酒店周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "支援訂位者提前預約，方便21:00前返酒店泡湯"
+                                  },
+                                  {
+                                        "name": "京都站 Porta／周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 7,
+                      "date": "2026-12-23",
+                      "weekday": "星期三",
+                      "area": "京都 (京都站/清水寺/祇園/四條河原町)",
+                      "morning": "09:30京都站前/Porta地下街悠閒早餐與室內逛街（避開鐵道博物館週三休館）",
+                      "afternoon": "Porta地下街享用午餐；13:30市巴士往清水道，參觀清水寺本堂舞台、音羽之瀑、漫步二三年坂",
+                      "evening": "傍晚遊祇園花見小路、八坂神社，逛四條通/新京極通有蓋商店街；享用晚餐；散步鴨川夜景；約20:30–21:00返回京都蒙特利酒店，享受頂樓天然溫泉Spa（開放至23:00）",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+                      "transportAndNotes": "鐵道博物館週三休館改期；市巴士往清水道；清水寺斜坡宜穿防滑好走鞋；新京極有蓋雨雪無阻；刷手機Suica；晚餐後提早返回京都蒙特利酒店享受天然溫泉（23:00閉館前）；續住京都蒙特利酒店。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "京都站前／Porta 地下街咖啡館或烘焙輕食（09:30）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "京都站周邊日式輕食／飯糰簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,400 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "酒店附近／烏丸御池烘焙輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "京都站 Porta 地下街輕食／烏冬／丼物簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,100–JP¥2,000 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場候位"
+                                  },
+                                  {
+                                        "name": "京都站周邊室內商場輕食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "清水道／二三年坂沿線輕食簡餐（備用）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,300–JP¥2,300 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "免預約，現場排隊"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "四條河原町／新京極周邊推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–30 分鐘",
+                                        "bookingMethod": "建議線上預約或現場候位"
+                                  },
+                                  {
+                                        "name": "祇園／鴨川沿線推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–30 分鐘",
+                                        "bookingMethod": "熱門店建議提前於 Tabelog / 官網預約"
+                                  },
+                                  {
+                                        "name": "烏丸御池／酒店返回路線推介餐廳（無蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 8,
+                      "date": "2026-12-24",
+                      "weekday": "星期四",
+                      "area": "京都 (嵐山，平安夜)",
+                      "morning": "約10:30抵達JR嵯峨嵐山站；10:30–11:30嵐山竹林小徑；11:30–12:20天龍寺曹源池庭園",
+                      "afternoon": "12:20–13:15渡月橋一帶享用午餐及休整；13:20–13:30抵小火車嵯峨站；14:02搭乘嵯峨野觀光小火車往龜岡（約25分，有窗車廂保暖，右手邊保津川溪谷景觀）；抵龜岡後步行約8–10分至JR馬堀站搭JR嵯峨野線返回京都",
+                      "evening": "返回京都市區／烏丸御池・三條；享用晚餐（嚴格不吃蟹）；約20:30–21:00返回京都蒙特利酒店，享用頂樓天然溫泉Spa暖身放鬆（開放至23:00）；續住京都蒙特利酒店",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+                      "transportAndNotes": "14:02小火車提早1個月訂1-4號有窗車廂保暖（右側河景最佳）；抵龜岡步行約8-10分至JR馬堀站搭JR返京都；金閣寺改至12/25下午參觀；全程刷Suica；平安夜晚餐後回酒店享受天然溫泉（開放至23:00）；續住京都蒙特利酒店。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "京都站／JR嵯峨野線沿線咖啡館或烘焙輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "烏丸御池／酒店周邊輕食早餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "車站便利店／輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "嵐山渡月橋周邊烏冬／蕎麥麵／輕食簡餐（12:20–13:15，無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場候位（需準時銜接13:20抵小火車嵯峨站）"
+                                  },
+                                  {
+                                        "name": "天龍寺／嵐山大街輕食咖啡或丼物",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "小火車嵯峨站周邊快速輕食／外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，即買即食"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "烏丸御池／三條周邊平安夜推介餐廳（嚴格不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "平安夜熱門時段約 20–35 分鐘",
+                                        "bookingMethod": "強烈建議提前線上預約"
+                                  },
+                                  {
+                                        "name": "京都市區／四條周邊推介餐廳（嚴格不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–30 分鐘",
+                                        "bookingMethod": "建議提前線上訂位"
+                                  },
+                                  {
+                                        "name": "京都站周邊推介餐廳（嚴格不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 9,
+                      "date": "2026-12-25",
+                      "weekday": "星期五",
+                      "area": "京都 (鐵道博物館/金閣寺/市區購物，聖誕日)",
+                      "morning": "09:30京都站前搭巴士至京都鐵道博物館（全室內展館避寒，體驗蒸汽火車與新幹線）",
+                      "afternoon": "返京都站Porta/伊勢丹享用午餐；搭市巴士205號至世界文化遺產「金閣寺」（舍利殿倒映鏡湖池冬日絕景，留意16:30閉園/16:00前入場）；傍晚AEON Mall/四條百貨室內採購退稅，欣賞京都站大階梯聖誕燈飾",
+                      "evening": "享用晚餐（不吃蟹）；約21:00前返回京都蒙特利酒店，把握最後一晚享受天然溫泉放鬆（至23:00）並整理打包行李；續住京都蒙特利酒店",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "京都蒙特利酒店 (Hotel Monterey Kyoto)",
+                      "transportAndNotes": "京都鐵道博物館全室內避寒；下午金閣寺參觀（16:00前入場，現場日圓現金購票）；四條或京都站前百貨購物退稅；聖誕大餐提前預約；21:00前返酒店享用天然溫泉（開放至23:00）及打包行李；續住京都蒙特利酒店。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "京都站周邊咖啡館或烘焙輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "烏丸御池／酒店周邊輕食早餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,500 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "京都站便利店／輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "京都站 Porta／伊勢丹輕食簡餐（無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "聖誕午市約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場候位"
+                                  },
+                                  {
+                                        "name": "京都鐵道博物館內／周邊輕食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,100–JP¥1,900 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場點餐"
+                                  },
+                                  {
+                                        "name": "金閣寺／市巴士205號沿線輕食簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,100 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "京都站前／四條周邊聖誕推介餐廳（不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "聖誕晚間熱門時段約 20–35 分鐘",
+                                        "bookingMethod": "建議提前線上預約"
+                                  },
+                                  {
+                                        "name": "AEON Mall／京都站周邊推介餐廳（不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 15–25 分鐘",
+                                        "bookingMethod": "線上預約或現場候位"
+                                  },
+                                  {
+                                        "name": "烏丸御池／酒店附近推介餐廳（不吃蟹）",
+                                        "type": "晚餐推介",
+                                        "budget": "JP¥6,000 以內 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "支援訂位者提前預約，方便21:00前返酒店"
+                                  }
+                            ]
+                      }
+                },
+                {
+                      "day": 10,
+                      "date": "2026-12-26",
+                      "weekday": "星期六",
+                      "area": "京都 ➔ 關西機場 ➔ 香港",
+                      "morning": "08:00–08:30享用早餐；08:45前退房（不寄黑貓，全家直接自攜行李出發），烏丸御池站乘地鐵烏丸線（全程設升降機）直達京都站；搭乘JR特急Haruka直達關西機場（建議搭08:45 Haruka 13號或09:30 Haruka 15號，預訂指定席，車廂設大型行李架）",
+                      "afternoon": "10:00–10:50抵關西機場站，經2樓天橋直達第1航廈(T1) 4樓出發大堂；11:00–11:30前辦理海關退稅核銷與HK Express UO687櫃檯寄艙（起飛前60分關櫃）；享用午餐與免稅店最後衝刺；14:00搭乘UO687起飛返港",
+                      "evening": "約18:00順利抵達香港國際機場，搭乘機場快綫平安歸家，圓滿結束關西聖誕之旅！",
+                      "meals": {
+                            "breakfast": "早餐",
+                            "lunch": "午餐",
+                            "dinner": "晚餐"
+                      },
+                      "hotel": "溫暖的家",
+                      "transportAndNotes": "回程不寄黑貓，全家退房後直接攜帶行李搭地鐵烏丸線至京都站；於JR京都站30號月台搭特急Haruka直達關西機場（約75–85分，預訂指定席）；11:00–11:30前完成海關退稅核銷並至HK Express櫃檯托運3件大行李（配合14:00 UO687航班）；刷Suica/實體票。",
+                      "diningOptions": {
+                            "breakfast": [
+                                  {
+                                        "name": "京都站／烏丸御池周邊快速早餐輕食（08:00–08:30）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥700–JP¥1,400 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，快速出餐或外帶"
+                                  },
+                                  {
+                                        "name": "京都站內烘焙店／咖啡輕食",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥700–JP¥1,300 / 人",
+                                        "queueTime": "約 5–10 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  },
+                                  {
+                                        "name": "便利店輕食外帶至 Haruka 車上享用",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥600–JP¥1,200 / 人",
+                                        "queueTime": "0–5 分鐘",
+                                        "bookingMethod": "免預約，現場購買"
+                                  }
+                            ],
+                            "lunch": [
+                                  {
+                                        "name": "關西機場第1航廈(T1) 4樓出發大堂／禁區輕食簡餐（無蟹）",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,200–JP¥2,200 / 人",
+                                        "queueTime": "約 10–20 分鐘",
+                                        "bookingMethod": "免預約，現場入座（留意14:00 UO687登機時間）"
+                                  },
+                                  {
+                                        "name": "關西機場麵食／烏冬／丼物快速簡餐",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥1,100–JP¥1,900 / 人",
+                                        "queueTime": "約 10–15 分鐘",
+                                        "bookingMethod": "免預約，現場點餐"
+                                  },
+                                  {
+                                        "name": "機場便利店／輕食外帶",
+                                        "type": "輕食",
+                                        "budget": "約 JP¥800–JP¥1,400 / 人",
+                                        "queueTime": "5–10 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ],
+                            "dinner": [
+                                  {
+                                        "name": "香港家中晚餐／居所周邊輕食簡餐",
+                                        "type": "晚餐推介",
+                                        "budget": "約 HK$50–$120 / 人",
+                                        "queueTime": "0–10 分鐘",
+                                        "bookingMethod": "免預約"
+                                  },
+                                  {
+                                        "name": "香港國際機場抵港後輕食／茶餐廳簡餐",
+                                        "type": "晚餐推介",
+                                        "budget": "約 HK$60–$120 / 人",
+                                        "queueTime": "約 5–15 分鐘",
+                                        "bookingMethod": "免預約，現場入座"
+                                  },
+                                  {
+                                        "name": "機場快綫沿線站點輕食／外帶",
+                                        "type": "輕食",
+                                        "budget": "約 HK$50–$100 / 人",
+                                        "queueTime": "0–10 分鐘",
+                                        "bookingMethod": "免預約，即買即走"
+                                  }
+                            ]
+                      }
+                }
           ]
-        },
-        {
-          dayNum: 2, day: "Day 2", isoDate: "2026-12-18", date: "12/18 (五)", area: "USJ 環球影城 ➔ 梅田",
-          hotel: "哈頓西梅田飯店", lunch: "Louie's N.Y. Pizza Parlor (USJ)", dinner: "國產牛燒肉食べ放題 あぶりや（梅田）",
-          items: [
-            {
-              time: "07:15 - 08:15",
-              title: "西梅田出發 ➔ 抵達 USJ 大門排隊 ➔ 搶超級任天堂世界整理券",
-              traffic: "07:15 由西梅田步行至 JR 大阪站，搭 JR 環狀線至西九條站轉乘 JR 夢咲線（或直通列車）至環球城站（Universal City），步行約 5 分鐘抵 USJ 大門。",
-              tip: "不買 Express Pass 採「一頭一尾」攻防！過閘後首 5 分鐘內務必開啟 USJ 官方 App 抽取「超級任天堂世界」區域入場整理券（優先鎖定 16:00 亮燈時段）。",
-              detail: "• 建議 07:30–07:45 抵達大門排隊，通常會較官方表定時間提早開園。\n• 出門前確認已在 USJ App 預先掃描綁定 3 張門票 QR Code。",
-              ticketInfo: "• 日本環球影城 (USJ) 1 日門票：約 JP¥25,800–32,700（3位成人計，視乎當日浮動票價）\n• 購票建議：提前於官網或 Klook / KKday 購買電子 QR 門票並預先掃描入 USJ 官方 App；不買 Express Pass，入園後即時用 App 免費搶「超級任天堂世界」入場整理券。",
-              mapQuery: "日本環球影城"
-            },
-            {
-              time: "08:15 - 11:15",
-              title: "頭段進攻：哈利波特魔法世界 ➔ 禁忌之旅 ➔ 活米村熱奶油啤酒",
-              traffic: "入園後趁排隊時間最短，直衝哈利波特園區玩「哈利波特禁忌之旅」及「鷹馬的飛行」。",
-              tip: "冬日早晨氣溫較低，玩完室內設施後可於活米村購買熱奶油啤酒（Hot Butterbeer）暖身。",
-              detail: "• 禁忌之旅為室內暖氣設施，刺激度高。\n• 若有空檔可順道觀看魔杖魔法秀。",
-              mapQuery: "哈利波特的魔法世界 日本環球影城"
-            },
-            {
-              time: "11:15 - 15:45",
-              title: "11:15 錯峰薄餅午餐 ➔ 室內劇場避寒 ➔ 善用 Single Rider",
-              traffic: "11:15 提早前往紐約區 Louie's N.Y. Pizza Parlor 錯峰用餐；下午安排名偵探柯南 4-D 現場表演秀、小小兵乘車遊或好萊塢美夢等項目。",
-              tip: "善用 USJ 官方 App 手機點餐免排長龍；熱門過山車如「飛天翼龍」、「好萊塢美夢」可使用 Single Rider 單人優先通道大幅縮短輪候時間（13 歲少年已符合獨立搭乘資格）。",
-              detail: "• 午餐預算：約 JP¥1,750–1,850/人（1/4 大薄餅套餐）。\n• 避寒策略：下午最凍時段多安排室內 4D 劇場及商店逛街。",
-              mapQuery: "Louie's N.Y. Pizza Parlor USJ"
-            },
-            {
-              time: "16:00 - 18:45",
-              title: "16:00 超級任天堂世界 ➔ 瑪利歐賽車 ➔ 18:45 退稅出閘",
-              traffic: "依整理券時間進入超級任天堂世界，玩「瑪利歐賽車～庫巴的挑戰書～」及「耀西冒險」，欣賞傍晚亮燈夜景；18:15 前往大門旁退稅櫃檯辦理退稅。",
-              tip: "USJ 退稅必須於當日離園前在園內指定櫃檯辦理，並出示購買者實體護照正本與收據。",
-              detail: "• 園內餐飲避開含蟹類小食。\n• 18:45 出閘步行至環球城站搭 JR 返回大阪站。",
-              mapQuery: "超級任天堂世界 日本環球影城"
-            },
-            {
-              time: "19:15 - 21:30",
-              title: "晚餐：國產牛燒肉食べ放題 あぶりや（梅田）",
-              traffic: "由 JR 大阪站步行至梅田分店享用晚餐，餐後步行返回哈頓西梅田飯店休息。",
-              tip: "嚴格避開任何含蟹料理；建議提前於官網預約晚市時段。",
-              detail: "• 餐飲預算：< JP¥6,000/人\n• 主打：國產牛燒肉放題、石鍋拌飯、冷麵。",
-              mapQuery: "あぶりや 梅田"
-            }
-          ]
-        },
-        {
-          dayNum: 3, day: "Day 3", isoDate: "2026-12-19", date: "12/19 (六)", area: "海遊館 / 心齋橋 / 難波",
-          hotel: "哈頓西梅田飯店", lunch: "天保山浪花美食橫丁（北極星／自由軒）", dinner: "豚匠 難波邸（黑豚涮涮鍋竹籠蒸）",
-          items: [
-            {
-              time: "09:15 - 13:30",
-              title: "大阪海遊館（全室內暖氣避寒） ➔ 天保山 Marketplace 午餐",
-              traffic: "西梅田站搭地鐵四橋線至本町站，轉乘中央線至大阪港站（1 號出口步行約 5 分鐘）抵海遊館。",
-              tip: "建議提前網上購買指定入場時段門票免排隊；館內全暖氣非常適合冬日親子。",
-              detail: "• 午餐於隔壁天保山 Marketplace「浪花美食橫丁」享用（推薦北極星蛋包飯、自由軒咖哩，避開蟹類）。\n• 餐後可視天氣決定是否搭乘天保山大摩天輪。",
-              ticketInfo: "• 大阪海遊館電子門票：約 JP¥2,700–3,500／成人（3人約 JP¥8,100–10,500，視乎平日/假日浮動）\n• 購票建議：出發前數日於海遊館官網預約指定入場時段（e-ticket），到場直接掃 QR Code 入場。",
-              mapQuery: "大阪海遊館"
-            },
-            {
-              time: "13:45 - 18:00",
-              title: "心齋橋大丸百貨 / PARCO 室內購物 ➔ 御堂筋冬季彩燈",
-              traffic: "大阪港站搭中央線至本町站轉御堂筋線至心齋橋站（大丸百貨 4-A 出口設有直達升降機）。",
-              tip: "心齋橋筋商店街有全天候頂蓋遮風避雨；大丸百貨本館 7 樓設有退稅櫃檯（需帶實體護照）。",
-              detail: "• PARCO 6 樓設有吉卜力、哥吉拉、寶可夢等動漫主題商店，適合親子逛街。\n• 17:00 後亮燈可沿御堂筋步行往難波欣賞冬季彩燈。",
-              mapQuery: "大丸心齋橋店"
-            },
-            {
-              time: "18:30 - 21:00",
-              title: "晚餐：豚匠 難波邸（黑豚涮涮鍋） ➔ 四橋線直達返西梅田",
-              traffic: "步行至難波享用晚餐；餐後由地鐵四橋線難波站（Y15）乘列車 4 站（約 8 分鐘）直達西梅田站返酒店。",
-              tip: "熱騰騰黑豚涮涮鍋與竹籠蒸非常暖胃，且完全避開蟹類。",
-              detail: "• 餐飲預算：< JP¥6,000/人\n• 交通提示：從難波返西梅田務必認準藍色標誌的「四橋線 (Yotsubashi Line)」，無需轉車。",
-              mapQuery: "豚匠 難波邸"
-            }
-          ]
-        },
-        {
-          dayNum: 4, day: "Day 4", isoDate: "2026-12-20", date: "12/20 (日)", area: "奈良古都 ➔ 梅田寄行李",
-          hotel: "哈頓西梅田飯店", lunch: "東向商店街（志津香釜飯 / 麵闘庵烏冬）", dinner: "千房大阪燒（道頓堀 / 梅田）",
-          items: [
-            {
-              time: "08:55 - 12:00",
-              title: "近鐵快速急行 ➔ 奈良公園餵鹿 ➔ 東大寺大佛殿",
-              traffic: "西梅田站搭地鐵四橋線至難波站，轉乘 09:20 近鐵奈良線「快速急行」直達近鐵奈良站（2 號出口設升降機），步行或乘市巴士往奈良公園與東大寺。",
-              tip: "餵鹿餅時先把紙條撕掉，餵完攤開雙手示意沒有食物；冬日奈良較市區低 2–3 度，注意保暖。",
-              detail: "• 近鐵快速急行無需額外特急券，直接刷 Apple Pay Suica / ICOCA 即可搭乘。\n• 東大寺參道平坦好走，適合一家大小慢慢參觀。",
-              ticketInfo: "• 近鐵奈良線「快速急行」：刷 Apple Pay Suica / ICOCA 拍卡入閘（約 JP¥680／程／人，無需買特急券）\n• 東大寺大佛殿門票：JP¥800／成人（3人合共 JP¥2,400，現場售票處購買）",
-              mapQuery: "東大寺"
-            },
-            {
-              time: "12:00 - 16:00",
-              title: "東向商店街有蓋避寒午餐 ➔ 奈良町古街散步",
-              traffic: "由東大寺步行返回近鐵奈良站旁的東向商店街（Higashimuki Shopping Street）用餐，下午漫步奈良町。",
-              tip: "東向商店街全程有頂蓋遮風，冬日休息覓食最舒適（推薦熱騰騰釜飯或烏冬）。",
-              detail: "• 奈良町有許多江戶時代町家改建的雜貨店與和菓子鋪（如中谷堂艾草麻糬）。",
-              mapQuery: "東向商店街 奈良"
-            },
-            {
-              time: "16:00 - 21:00",
-              title: "近鐵返難波 ➔ 千房大阪燒晚餐 ➔ 酒店辦理黑貓宅急便寄行李",
-              traffic: "16:00 由近鐵奈良站乘快速急行返回大阪難波，享用千房大阪燒晚餐後搭四橋線返哈頓西梅田飯店。",
-              tip: "【重要任務】晚間於哈頓西梅田飯店前台填寫「黑貓宅急便」託運單，將 3 件大行李直接寄往後日的「京都蒙特利酒店」（指定 12/22 送達）。",
-              detail: "• 託運單填寫重點：收件酒店名稱「ホテルモントレ京都 (Hotel Monterey Kyoto)」、入住日期「12月22日」、預訂人英文全名。\n• 嚴禁在託運行李內放置行動電源（尿袋）或備用鋰電池。",
-              mapQuery: "哈頓西梅田飯店"
-            }
-          ]
-        },
-        {
-          dayNum: 5, day: "Day 5", isoDate: "2026-12-21", date: "12/21 (一)", area: "梅田 ➔ 神戶三宮 ➔ 有馬溫泉",
-          hotel: "神戶有馬御苑旅館", lunch: "神戶三宮神戶牛鐵板燒 / 定食", dinner: "有馬御苑特撰會席料理（嚴格不吃蟹）",
-          items: [
-            {
-              time: "09:30 - 13:30",
-              title: "輕裝退房 ➔ 前往神戶三宮中心街 ➔ 享用神戶牛午餐",
-              traffic: "只背 1 晚換洗衣物輕便背包退房；步行至阪神大阪梅田站搭「直通特急」（約 30 分鐘）或 JR 大阪站搭「新快速」（約 21 分鐘）直達神戶三宮。",
-              tip: "三宮中心街有高挑玻璃頂蓋，冬日逛街暖和舒適；午餐享用神戶牛排／鐵板燒，嚴格避開含蟹前菜。",
-              detail: "• 大行李已於昨晚寄往京都，今日上下樓梯與轉乘高速巴士完全零負擔。",
-              mapQuery: "神戶三宮站"
-            },
-            {
-              time: "14:00 - 15:15",
-              title: "三宮高速巴士直達有馬溫泉 ➔ 入住神戶有馬御苑旅館",
-              traffic: "前往三宮巴士總站（Mint Kobe 1 樓）乘搭神姬巴士／JR 高速巴士直達「有馬溫泉」站（車程約 30–40 分鐘），下車步行 2–3 分鐘平路即抵旅館。",
-              tip: "15:00 辦理入住時，於前台再次確認晚餐及早餐「嚴格不吃蟹（カニ不可）」備註，並預約翌日 12:30 往纜車站免費接駁車。",
-              detail: "• 住宿旅館：神戶有馬御苑旅館 (Arima Gyoen)\n• 地址：〒651-1401 兵庫縣神戶市北區有馬町1296\n• 電話：+81-78-904-3737",
-              mapQuery: "神戶有馬御苑旅館"
-            },
-            {
-              time: "15:30 - 21:30",
-              title: "金泉・銀泉雙名湯泡湯體驗 ➔ 旅館一泊二食會席料理",
-              traffic: "旅館內及有馬溫泉街步行範圍。",
-              tip: "有馬御苑同時擁有富含鐵質的紅褐色「金泉」與無色碳酸「銀泉」，建議晚餐前先泡一次，睡前再泡一次。",
-              detail: "• 晚餐於旅館內享用特撰會席料理（已備註全團不吃蟹）。",
-              mapQuery: "有馬溫泉"
-            }
-          ]
-        },
-        {
-          dayNum: 6, day: "Day 6", isoDate: "2026-12-22", date: "12/22 (二)", area: "有馬溫泉 ➔ 六甲山滑雪 ➔ 京都",
-          hotel: "京都蒙特利酒店", lunch: "有馬溫泉街（明石燒 / 釜飯）", dinner: "京的燒肉處 弘（京都站前店）",
-          items: [
-            {
-              time: "08:00 - 12:20",
-              title: "旅館晨浴 ➔ 日式朝食 ➔ 10:00 退房寄背包逛湯本坂溫泉街",
-              traffic: "08:00 享用旅館日式早餐，10:00 退房後將輕便背包暫存旅館前台，步行逛湯本坂老街、炭酸煎餅鋪及金之湯免費足湯。",
-              tip: "11:15 於溫泉街享用明石燒或熱騰騰釜飯午餐，12:15 返回有馬御苑大堂集合。",
-              detail: "• 12:30 搭乘旅館免費接駁車前往「六甲有馬空中纜車 有馬溫泉站」。",
-              mapQuery: "湯本坂 有馬溫泉"
-            },
-            {
-              time: "12:30 - 16:45",
-              title: "六甲有馬空中纜車 ➔ 六甲山滑雪場玩雪體驗",
-              traffic: "12:30 搭接駁車至纜車站，乘空中纜車登上六甲山頂站，轉乘六甲山上巴士直達「六甲山滑雪場 (Rokko Snow Park)」。",
-              tip: "場內設有專為親子設計的「雪樂園 (Snow Land)」玩雪區（可玩雪盆、堆雪人），並可現場租借防寒雪衣、雪褲與雪靴。",
-              detail: "• 山上氣溫接近 0°C 或以下，務必戴好冷帽、手套及圍巾。\n• 16:30 結束玩雪，搭山上巴士轉六甲纜車下山至六甲纜車下站。",
-              ticketInfo: "• 六甲有馬空中纜車（單程）：JP¥1,050／成人（3人 JP¥3,150）\n• 六甲山滑雪場 (Rokko Snow Park) 入園門票：約 JP¥2,500–3,000／人（玩雪盆、租借雪衣雪褲及雪靴另計）",
-              mapQuery: "六甲山滑雪場"
-            },
-            {
-              time: "16:45 - 23:00",
-              title: "下山轉 JR 新快速直達京都 ➔ 入住領取行李 ➔ 燒肉弘 ＆ 頂樓溫泉",
-              traffic: "六甲纜車下站乘神戶市巴士 16 系統至 JR 六甲道站，搭 JR 新快速直達京都站，轉地鐵烏丸線至烏丸御池站（6 號出口設升降機步行 2 分鐘）抵京都蒙特利酒店。",
-              tip: "辦理入住時於前台領取 12/20 寄出的 3 件大行李；晚餐享用「京的燒肉處 弘」（不吃蟹）；21:00 後可免費使用酒店頂樓天然溫泉 Spa（開放至 23:00）。",
-              detail: "• 住宿酒店：京都蒙特利酒店 (Hotel Monterey Kyoto)\n• 地址：〒604-8161 京都市中京區烏丸通三條下ル饅頭屋町604",
-              mapQuery: "京都蒙特利酒店"
-            }
-          ]
-        },
-        {
-          dayNum: 7, day: "Day 7", isoDate: "2026-12-23", date: "12/23 (三)", area: "京都 (Porta / 清水寺 / 祇園 / 河原町)",
-          hotel: "京都蒙特利酒店", lunch: "京都站 Porta 地下街（名代豬排 / 杵屋烏冬）", dinner: "四條河原町 / 先斗町晚餐",
-          items: [
-            {
-              time: "08:30 - 13:15",
-              title: "京都站前早餐 ➔ Porta 地下街全室內暖氣逛街與午餐",
-              traffic: "烏丸御池站搭地鐵烏丸線至京都站；因京都鐵道博物館逢週三休館，今日上午安排京都站 Porta 地下街與伊勢丹室內逛街避寒。",
-              tip: "早餐推薦「進進堂」現烤麵包；午餐推薦 Porta 內的「名代豬排 かつくら」或「杵屋烏冬」。",
-              detail: "• Porta 地下街全區有暖氣且連通各大百貨，冬日早晨非常舒適。",
-              mapQuery: "京都Porta地下街"
-            },
-            {
-              time: "13:30 - 17:30",
-              title: "清水寺 ➔ 二三年坂 ➔ 八坂神社 ➔ 祇園花見小路",
-              traffic: "京都站前巴士站乘市巴士 206 號至「清水道」站下車，沿緩坡步行上清水寺參拜，隨後經三年坂、二年坂一路下坡漫步至八坂神社與祇園。",
-              tip: "先搭車上清水寺再沿二三年坂一路「下坡」行往祇園，比逆向爬坡省力得多；石板路較滑，建議穿防滑鞋。",
-              detail: "• 沿途可品嚐抹茶雪糕、八橋甜點及購買京都限定伴手禮。",
-              ticketInfo: "• 清水寺參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場購買）\n• 京都市巴士：單程 JP¥230／成人（刷 Suica / ICOCA 拍卡）",
-              mapQuery: "清水寺"
-            },
-            {
-              time: "17:30 - 21:30",
-              title: "新京極 / 寺町京極有蓋商店街 ➔ 河原町晚餐 ➔ 返酒店泡天然溫泉",
-              traffic: "由祇園步行過四條大橋即達河原町及新京極有蓋商店街；晚餐後乘地鐵烏丸線（四條站 ➔ 烏丸御池站 1 站）返酒店。",
-              tip: "新京極商店街全程有頂蓋遮風；約 20:30 返抵京都蒙特利酒店，可上頂樓天然溫泉 Spa 消除步行疲勞。",
-              detail: "• 晚餐選擇燒肉、壽喜燒、炸豬排或拉麵（避開蟹類）。",
-              mapQuery: "新京極商店街"
-            }
-          ]
-        },
-        {
-          dayNum: 8, day: "Day 8", isoDate: "2026-12-24", date: "12/24 (四)", area: "京都嵐山 ➔ 平安夜和牛大餐",
-          hotel: "京都蒙特利酒店", lunch: "嵐山大街（湯豆腐鍋 / 手打蕎麥麵）", dinner: "京都平安夜精選和牛燒肉大餐",
-          items: [
-            {
-              time: "09:00 - 13:30",
-              title: "JR 嵯峨野線往嵐山 ➔ 竹林小徑 ➔ 天龍寺 ➔ 渡月橋午餐",
-              traffic: "烏丸御池站乘地鐵至京都站（或二條站）轉乘 JR 嵯峨野線，約 10:15 抵達 JR 嵯峨嵐山站，步行遊覽竹林小徑、天龍寺與渡月橋。",
-              tip: "嵐山河畔風較大，需穿防風羽絨；午餐推薦熱騰騰的「嵐山湯豆腐鍋」或「手打蕎麥麵」。",
-              detail: "• 13:30 步行返回「小火車嵯峨站」（緊鄰 JR 嵯峨嵐山站）準備搭乘觀光小火車。",
-              mapQuery: "渡月橋 嵐山"
-            },
-            {
-              time: "14:02 - 16:00",
-              title: "14:02 嵯峨野觀光小火車（有窗暖氣車廂） ➔ JR 馬堀站返京都市區",
-              traffic: "搭乘 14:02 嵯峨野觀光小火車由嵯峨站往龜岡站（約 25 分鐘），抵達後出站步行約 8–10 分鐘平路至 JR 馬堀站，搭 JR 嵯峨野線返回京都市區。",
-              tip: "冬季強烈建議預訂 1–4 號「有玻璃窗車廂」（避開無窗富貴號冷風）；單數號 A/B 座位靠近保津川峽谷景觀。",
-              detail: "• JR 馬堀站往京都方向班次頻密，約 25 分鐘即返抵京都站。",
-              ticketInfo: "• 嵯峨野觀光小火車車票：JP¥880／成人（3人合共 JP¥2,640）\n• 購票提醒：乘車日前 1 個月於官網開賣，務必預訂 1–4 號有窗車廂（避開 5 號無窗富貴號）。",
-              mapQuery: "小火車嵯峨站"
-            },
-            {
-              time: "17:30 - 21:30",
-              title: "平安夜京都和牛燒肉大餐 ➔ 京都站聖誕燈飾 ➔ 酒店 Spa",
-              traffic: "返回京都站或烏丸御池周邊享用平安夜晚餐，餐後欣賞京都站大樓階梯聖誕燈光秀。",
-              tip: "12/24 平安夜餐廳極為爆滿，務必提前訂位，並重申全團不吃蟹。",
-              detail: "• 餐飲預算：< JP¥6,000/人\n• 21:00 返酒店頂樓天然溫泉 Spa 泡湯。",
-              mapQuery: "京都站大樓"
-            }
-          ]
-        },
-        {
-          dayNum: 9, day: "Day 9", isoDate: "2026-12-25", date: "12/25 (五)", area: "京都鐵道博物館 / 金閣寺 (聖誕日)",
-          hotel: "京都蒙特利酒店", lunch: "京都站 Porta / 伊勢丹午餐", dinner: "黑毛和牛壽喜燒聖誕大餐（不吃蟹）",
-          items: [
-            {
-              time: "09:30 - 13:30",
-              title: "京都鐵道博物館（全室內暖氣展館） ➔ 京都站午餐",
-              traffic: "京都站前巴士站乘市巴士（205 / 208 號）或 JR 嵯峨野線 1 站至「梅小路京都西站」步行 2 分鐘即達博物館。",
-              tip: "週五正常開館！館內展出 53 輛真實蒸汽火車、新幹線 0 系及模擬駕駛體驗，全室內暖氣舒適好逛。",
-              detail: "• 12:30 返回京都站 Porta 地下街或伊勢丹百貨享用午餐。",
-              ticketInfo: "• 京都鐵道博物館門票：JP¥1,500／成人（3人合共 JP¥4,500）\n• 購票方式：現場售票機或便利店預售電子票均可。",
-              mapQuery: "京都鐵道博物館"
-            },
-            {
-              time: "14:00 - 16:30",
-              title: "金閣寺（鹿苑寺）冬季午後陽光巡禮",
-              traffic: "京都站前 B3 乘車處搭市巴士 205 號直達「金閣寺道」站（車程約 40 分鐘），步行 3 分鐘入園。",
-              tip: "金閣寺 17:00 閉園（最後入場約 16:30），務必於 15:30 前抵達，午後陽光照射金閣倒影最清晰。",
-              detail: "• 參觀完畢可乘巴士返四條烏丸或京都站。",
-              ticketInfo: "• 金閣寺（鹿苑寺）參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場入口購買）",
-              mapQuery: "金閣寺"
-            },
-            {
-              time: "17:00 - 22:00",
-              title: "百貨最後退稅衝刺 ➔ 聖誕黑毛和牛壽喜燒大餐 ➔ 打包行李",
-              traffic: "四條烏丸／京都站周邊室內百貨購物及用餐，餐後返回京都蒙特利酒店。",
-              tip: "購物退稅需持 3 本實體護照正本；晚餐享用黑毛和牛壽喜燒慶祝聖誕節（嚴格不吃蟹）。",
-              detail: "• 21:00 前返酒店泡最後一次天然溫泉，並將所有免稅品與戰利品裝箱（液體類務必放入寄艙大行李，行動電源放隨身背包）。",
-              mapQuery: "京都蒙特利酒店"
-            }
-          ]
-        },
-        {
-          dayNum: 10, day: "Day 10", isoDate: "2026-12-26", date: "12/26 (六)", area: "京都 ➔ 關西機場 ➔ 香港",
-          hotel: "香港溫暖的家", lunch: "關西機場 T1 禁區美食街", dinner: "香港溫暖的家",
-          items: [
-            {
-              time: "08:00 - 10:50",
-              title: "08:45 前退房自攜行李 ➔ 地鐵至京都站 ➔ 特急 Haruka 直達關西機場",
-              traffic: "今日不寄黑貓宅急便！全家自攜 3 件大行李，由烏丸御池站 6 號出口升降機搭地鐵烏丸線至京都站，前往 JR 京都站 30 號月台乘搭 08:45（Haruka 13 號）或 09:30（Haruka 15 號）直達關西機場（約 75–80 分鐘）。",
-              tip: "Haruka 車廂頭尾設有大型行李專用置物架；預先購買指定席確保全家連座。",
-              detail: "• 預計 10:00–10:50 抵達關西機場站。",
-              ticketInfo: "• JR 特急 Haruka（京都 ➔ 關西機場）指定席：約 JP¥2,200–3,600／人（視乎購買外國人優惠票或正價指定席，3人約 JP¥6,600–10,800）\n• 購票建議：提前於 JR West 官網或旅遊平台預購外國人優惠指定席車票並於京都站綠色售票機取票。",
-              mapQuery: "JR京都站"
-            },
-            {
-              time: "11:00 - 14:00",
-              title: "關西機場 T1 海關退稅核銷 ➔ UO687 寄艙 ➔ 禁區免稅購物",
-              traffic: "關西機場站出閘上 2 樓經天橋步行至第 1 航廈（T1）4 樓國際線出發大堂。",
-              tip: "11:30 前完成寄艙手續（HK Express 起飛前 60 分鐘準時關櫃）；通過安檢與海關時出示護照完成退稅電子核銷。",
-              detail: "• 航班編號：HK Express UO687\n• 起飛時間：14:00 關西國際機場 (KIX T1)\n• 禁區內可購買 Royce 生朱古力、白色戀人、Press Butter Sand 等手信並享用午餐。",
-              mapQuery: "關西國際機場第1航廈"
-            },
-            {
-              time: "14:00 - 18:00",
-              title: "UO687 飛返香港國際機場 ➔ 乘機場快綫平安回家",
-              traffic: "預計 17:45–18:00 返抵香港國際機場，辦理入境及領取行李後乘機場快綫及港鐵返家。",
-              tip: "平安圓滿完成 2026 關西 10 日 9 夜聖誕親子之旅！",
-              detail: "• 抵達香港後記得分發隨身物品與檢查行李件數。",
-              mapQuery: "香港國際機場"
-            }
-          ]
-        }
-      ],
-      hotels: [
-        {
-          id: "hotel_osaka_hearton",
-          dayNum: 1,
-          dayLabel: "Day 1 (12/17 住宿)",
-          dates: "12/17 (四) – 12/21 (一) • 4晚",
-          name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
-          addr: "〒530-0001 大阪府大阪市北區梅田3-3-55",
-          tel: "+81-6-6342-1111",
-          time: "Check-in 15:00 / Check-out 12:00",
-          note: "距地鐵四橋線西梅田站步行約 3 分鐘平路；12/20 晚於前台寄黑貓宅急便 3 件大行李往京都蒙特利酒店（指定 12/22 送達）。"
-        },
-        {
-          id: "hotel_arima_gyoen",
-          dayNum: 5,
-          dayLabel: "Day 5 (12/21 住宿)",
-          dates: "12/21 (一) – 12/22 (二) • 1晚",
-          name: "神戶有馬御苑旅館 (Arima Gyoen)",
-          addr: "〒651-1401 兵庫縣神戶市北區有馬町1296",
-          tel: "+81-78-904-3737",
-          time: "Check-in 15:00 / Check-out 10:00",
-          note: "距有馬溫泉站及高速巴士站步行 2–3 分平路；設金泉與銀泉大浴場；含一泊二食會席料理（嚴格不吃蟹）；12/22 12:30 設免費接駁車往空中纜車站。"
-        },
-        {
-          id: "hotel_kyoto_monterey",
-          dayNum: 6,
-          dayLabel: "Day 6 (12/22 住宿)",
-          dates: "12/22 (二) – 12/26 (六) • 4晚",
-          name: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
-          addr: "〒604-8161 京都府京都市中京區烏丸通三條下ル饅頭屋町604",
-          tel: "+81-75-251-7111",
-          time: "Check-in 15:00 / Check-out 11:00",
-          note: "烏丸御池站 6 號出口（設升降機）步行約 2 分；頂樓設天然溫泉 Spa（開放至 23:00）；12/22 入住領取 3 件大行李；12/26 退房自攜行李搭 Haruka 往機場。"
-        }
-      ],
-      food: [
-        { day: "Day 1 晚餐", name: "神座拉麵（LUCUA 大阪店）", dish: "白菜醬油叉燒拉麵、溫泉蛋、煎餃子", price: "JP¥1,000–1,800/人", note: "免預約，售票機點餐，避開含蟹配料" },
-        { day: "Day 2 午餐", name: "Louie's N.Y. Pizza Parlor (USJ)", dish: "1/4 大薄餅套餐、熱奶油啤酒", price: "JP¥1,750–1,850/人", note: "11:15 提早錯峰入座，可用手機點餐" },
-        { day: "Day 2 晚餐", name: "國產牛燒肉食べ放題 あぶりや（梅田）", dish: "國產牛燒肉放題", price: "< JP¥6,000/人", note: "嚴格備註不吃蟹" },
-        { day: "Day 3 晚餐", name: "豚匠 難波邸（黑豚涮涮鍋竹籠蒸）", dish: "黑豚涮涮鍋、竹籠蒸料理", price: "< JP¥6,000/人", note: "難波站近四橋線返西梅田" },
-        { day: "Day 4 晚餐", name: "千房（道頓堀大廈店 / 梅田分店）", dish: "道頓堀燒、廣島燒、炒麵", price: "JP¥1,500–2,500/人", note: "晚間返酒店寄黑貓行李" },
-        { day: "Day 5 午/晚", name: "神戶牛午餐 ＆ 有馬御苑會席料理", dish: "特選神戶牛鐵板燒 / 旅館一泊二食", price: "已含住宿 / 預算內", note: "嚴格備註全團不吃蟹" },
-        { day: "Day 6 晚餐", name: "京的燒肉處 弘（京都站前店）", dish: "京都和牛燒肉拼盤", price: "< JP¥6,000/人", note: "建議提前預約，嚴格不吃蟹" },
-        { day: "Day 8–9 晚餐", name: "京都精選和牛燒肉 ＆ 黑毛和牛壽喜燒", dish: "平安夜和牛燒肉 / 聖誕壽喜燒大餐", price: "< JP¥6,000/人", note: "聖誕期間提前預約，嚴格不吃蟹" }
-      ],
-      tickets: [
-        { cat: "入境申報", name: "Visit Japan Web（入境及海關）", cost: "免費 (JP¥0)", note: "出發前 48 小時填寫 3 人資料並截圖保存離線 QR Code" },
-        { cat: "香港交通", name: "機場快綫（香港/九龍站 ➔ 機場）", cost: "約 HK$315–$345 (3人)", note: "太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合" },
-        { cat: "關西交通", name: "南海特急 Rapi:t ＋ 地鐵四橋線", cost: "JP¥4,950 (3人)", note: "南海官網數位 QR 票直接掃碼入閘，免換實體票" },
-        { cat: "主題樂園", name: "日本環球影城 (USJ) 1 日門票", cost: "約 JP¥25,800–32,700 (3人)", note: "不買 Fast Pass；入園首 5 分鐘 App 搶任天堂整理券" },
-        { cat: "日常交通", name: "Apple Pay 手機 Suica / ICOCA", cost: "按程扣款", note: "關西地鐵、JR、近鐵、市巴士全程拍卡" },
-        { cat: "已記開支", name: "機票 ＆ 有馬溫泉旅館預付", cost: "機票 HK$13,073｜有馬 HK$3,582.63", note: "大阪及京都酒店（Trip.com 預訂）按訂單明細結算" }
-      ]
+    };
+    // =========================================================================
+    // 2. 狀態管理與渲染邏輯
+    // =========================================================================
+    let state = {
+      data: DEFAULT_TRIP_DATA,
+      selectedDayIndex: 0,
+      selectedMealSlot: "breakfast"
     };
 
-    function enrichTripDataWithDefaults(data) {
-      if (!isValidTripData(data)) return { data, mutated: false };
-      let mutated = false;
-      const defaultDays = DEFAULT_TRIP_DATA.days || [];
-
-      data.days.forEach((d, dIdx) => {
-        const refDay = defaultDays[dIdx] || defaultDays.find(rd => rd.isoDate === d.isoDate || rd.dayNum === d.dayNum);
-        if (!Array.isArray(d.items)) return;
-
-        d.items.forEach((it, iIdx) => {
-          if (!it.ticketInfo && refDay && Array.isArray(refDay.items)) {
-            const matchByTitle = refDay.items.find(ri => ri.title === it.title && ri.ticketInfo);
-            const matchByIdx = refDay.items[iIdx] && refDay.items[iIdx].ticketInfo ? refDay.items[iIdx] : null;
-            const picked = matchByTitle || matchByIdx;
-            if (picked && picked.ticketInfo) {
-              it.ticketInfo = picked.ticketInfo;
-              mutated = true;
-            }
-          }
-        });
-      });
-
-      const defaultHotels = DEFAULT_TRIP_DATA.hotels || [];
-      data.hotels.forEach((h, hIdx) => {
-        const refH = defaultHotels[hIdx] || defaultHotels.find(rh => rh.name === h.name);
-        if (!h.id && refH && refH.id) {
-          h.id = refH.id;
-          mutated = true;
-        }
-        if (!h.dayNum && refH && refH.dayNum) {
-          h.dayNum = refH.dayNum;
-          mutated = true;
-        }
-        if (!h.dayLabel && refH && refH.dayLabel) {
-          h.dayLabel = refH.dayLabel;
-          mutated = true;
-        }
-      });
-
-      return { data, mutated };
+    function setSyncStatus(text) {
+      document.getElementById("syncStatus").textContent = text;
     }
 
-    function isValidTripData(data) {
-      return Boolean(
-        data &&
-        Array.isArray(data.days) &&
-        data.days.length > 0 &&
-        Array.isArray(data.hotels) &&
-        Array.isArray(data.food)
-      );
+    function saveLocalCache(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        payload: data
+      }));
     }
 
-    function getSavedJpyRate() {
-      const v = parseFloat(localStorage.getItem(JPY_RATE_KEY) || "");
-      return !isNaN(v) && v > 0 ? v : DEFAULT_JPY_RATE;
-    }
-
-    function saveJpyRate(rate) {
-      const num = parseFloat(rate);
-      if (!isNaN(num) && num > 0) {
-        try { localStorage.setItem(JPY_RATE_KEY, String(num)); } catch (e) {}
-      }
-    }
-
-    function computeHkdAmount(record) {
-      const amt = Number(record && record.amount) || 0;
-      const cur = (record && record.currency) || "HKD";
-      if (cur === "JPY") {
-        const rate = Number(record && record.rate) > 0 ? Number(record && record.rate) : getSavedJpyRate();
-        return amt * rate;
-      }
-      return amt;
-    }
-
-    function formatOriginalCurrency(record) {
-      const amt = Number(record && record.amount) || 0;
-      const cur = (record && record.currency) || "HKD";
-      if (cur === "JPY") {
-        return `¥${formatMoney(amt)}`;
-      }
-      return `HK$${formatMoney(amt)}`;
-    }
-
-    function loadCachedTripData() {
+    function loadLocalCache() {
       try {
-        const raw = localStorage.getItem(TRIP_CACHE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!isValidTripData(parsed)) return null;
-        return enrichTripDataWithDefaults(parsed).data;
-      } catch (e) {
+        return JSON.parse(raw);
+      } catch {
         return null;
       }
     }
 
-    function saveCachedTripData(data) {
-      try {
-        localStorage.setItem(TRIP_CACHE_KEY, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    let tripData = loadCachedTripData() || DEFAULT_TRIP_DATA;
-    let currentTab = "itinerary";
-    let selectedDay = 0;
-    let activeExpenseTarget = null;
-    let expandedEvents = new Set();
-    let activeMapQuery = "";
-    let activeMapZoom = 17;
-
-    function makeEventKey(dayIdx, itemIdx) {
-      const d = tripData.days[dayIdx];
-      const it = d && d.items && d.items[itemIdx];
-      return `${d ? d.isoDate : "d" + dayIdx}__${it ? it.time : "t" + itemIdx}__${itemIdx}`;
-    }
-
-    function makeHotelKey(hotelIdx) {
-      const h = tripData.hotels && tripData.hotels[hotelIdx];
-      return `hotel__${h && h.id ? h.id : hotelIdx}`;
-    }
-
-    function getTicketExpenses(dayIdx, itemIdx) {
-      return getEventExpenses(dayIdx, itemIdx).filter(r => r.sourceType === "ticket" || r.category === "門票");
-    }
-
-    function getHotelExpenses(hotelIdx) {
-      const all = getAllExpenses();
-      const key = makeHotelKey(hotelIdx);
-      return Array.isArray(all[key]) ? all[key] : [];
-    }
-
-    function getBookmarks() {
-      try {
-        const raw = localStorage.getItem(BOOKMARKS_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(list)) return [];
-        return list.map(b => {
-          if (b && typeof b === "object" && typeof b.dayIdx === "number" && typeof b.itemIdx === "number") {
-            return {
-              ...b,
-              key: b.key || makeEventKey(b.dayIdx, b.itemIdx)
-            };
-          }
-          return null;
-        }).filter(Boolean);
-      } catch (e) {
-        return [];
+    function applyTripData(newData, sourceLabel = "本機") {
+      if (!newData || !Array.isArray(newData.days) || newData.days.length === 0) {
+        throw new Error("JSON 結構缺少有效的 days 陣列");
       }
-    }
-
-    function isFirebaseConfigured() {
-      return Boolean(
-        activeFirebaseConfig &&
-        activeFirebaseConfig.apiKey &&
-        activeFirebaseConfig.apiKey !== "YOUR_API_KEY" &&
-        activeFirebaseConfig.projectId
-      );
-    }
-
-    function getSharedDocRef() {
-      if (!db) return null;
-      return doc(db, "artifacts", appId, "public", "data", "osaka2026_shared_trips", familyRoomId);
-    }
-
-    async function pushStateToCloud(options = {}) {
-      if (!db || !currentUser) return false;
-      const ref = getSharedDocRef();
-      if (!ref) return false;
-
-      const payload = {
-        bookmarksJson: JSON.stringify(getBookmarks()),
-        expensesJson: JSON.stringify(getAllExpenses()),
-        updatedAt: Date.now(),
-        updatedBy: currentUser.uid
-      };
-      if (options.includeItinerary) {
-        payload.itineraryJson = JSON.stringify(tripData);
-        payload.itineraryUpdatedAt = Date.now();
+      state.data = newData;
+      if (state.selectedDayIndex >= newData.days.length) {
+        state.selectedDayIndex = 0;
       }
-
-      try {
-        await setDoc(ref, payload, { merge: true });
-        return true;
-      } catch (err) {
-        console.error("Cloud sync write error:", err);
-        cloudStatus = "offline";
-        renderAll();
-        return false;
-      }
-    }
-
-    function subscribeToCloudRoom() {
-      if (unsubscribeCloud) {
-        unsubscribeCloud();
-        unsubscribeCloud = null;
-      }
-      if (!db || !currentUser) return;
-
-      const ref = getSharedDocRef();
-      if (!ref) return;
-
-      unsubscribeCloud = onSnapshot(ref, (snap) => {
-        cloudStatus = "online";
-        if (snap.exists()) {
-          const data = snap.data() || {};
-          let changed = false;
-
-          if (typeof data.itineraryJson === "string" && data.itineraryJson.trim()) {
-            try {
-              const parsedTrip = JSON.parse(data.itineraryJson);
-              if (isValidTripData(parsedTrip)) {
-                const { data: enriched, mutated } = enrichTripDataWithDefaults(parsedTrip);
-                tripData = enriched;
-                saveCachedTripData(enriched);
-                if (selectedDay >= tripData.days.length) selectedDay = 0;
-                changed = true;
-                if (mutated) {
-                  pushStateToCloud({ includeItinerary: true });
-                }
-              }
-            } catch (e) {}
-          }
-
-          if (typeof data.bookmarksJson === "string") {
-            try {
-              const parsedBm = JSON.parse(data.bookmarksJson);
-              if (Array.isArray(parsedBm)) {
-                localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsedBm));
-                changed = true;
-              }
-            } catch (e) {}
-          }
-
-          if (typeof data.expensesJson === "string") {
-            try {
-              const parsedExp = JSON.parse(data.expensesJson);
-              if (parsedExp && typeof parsedExp === "object") {
-                localStorage.setItem(EXPENSES_KEY, JSON.stringify(parsedExp));
-                changed = true;
-              }
-            } catch (e) {}
-          }
-
-          if (changed && activeExpenseTarget && document.getElementById("expenseModal").classList.contains("open")) {
-            renderExpenseModalContent();
-          }
-        } else {
-          pushStateToCloud({ includeItinerary: true });
-        }
-        renderAll();
-      }, (error) => {
-        console.error("Cloud sync snapshot error:", error);
-        cloudStatus = "offline";
-        renderAll();
-      });
-    }
-
-    async function initCloudSync() {
-      if (!isFirebaseConfigured()) {
-        cloudStatus = "unconfigured";
-        renderAll();
-        return;
-      }
-      try {
-        const fbApp = initializeApp(activeFirebaseConfig);
-        auth = getAuth(fbApp);
-        db = getFirestore(fbApp);
-
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          if (user) {
-            subscribeToCloudRoom();
-          }
-        });
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.error("Firebase init error:", err);
-        cloudStatus = "offline";
-        renderAll();
-      }
-    }
-
-    async function importItineraryJsonText(rawText) {
-      try {
-        const parsed = JSON.parse(String(rawText || "").trim());
-        if (!isValidTripData(parsed)) {
-          showToast("❌ JSON 格式不符：必須包含 days、hotels 及 food 陣列");
-          return false;
-        }
-        const { data: enriched } = enrichTripDataWithDefaults(parsed);
-        tripData = enriched;
-        saveCachedTripData(enriched);
-        selectedDay = 0;
-        renderAll();
-        const synced = await pushStateToCloud({ includeItinerary: true });
-        if (synced) {
-          showToast("✅ 已匯入新行程並同步至 Firestore！");
-        } else {
-          showToast("✅ 已更新本機行程（連線 Firestore 後將自動同步）");
-        }
-        return true;
-      } catch (e) {
-        showToast("❌ JSON 解析失敗，請檢查括號或逗號格式");
-        return false;
-      }
-    }
-
-    function addEventExpense(dayIdx, itemIdx, category, title, currency, amount, rate, sourceType = "general") {
-      const num = parseFloat(amount);
-      if (!title.trim() || isNaN(num) || num <= 0) {
-        showToast("請輸入有效嘅支出標題同大於 0 嘅金額");
-        return false;
-      }
-      const cleanCur = currency === "JPY" ? "JPY" : "HKD";
-      let cleanRate = 1;
-      if (cleanCur === "JPY") {
-        const parsedRate = parseFloat(rate);
-        if (isNaN(parsedRate) || parsedRate <= 0) {
-          showToast("請輸入有效嘅日元兌港元匯率（例如 0.052）");
-          return false;
-        }
-        cleanRate = parsedRate;
-        saveJpyRate(cleanRate);
-      }
-
-      const d = tripData.days[dayIdx];
-      const it = d && d.items && d.items[itemIdx];
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      if (!Array.isArray(all[key])) all[key] = [];
-      all[key].push({
-        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-        sourceType: sourceType || "general",
-        dayNum: d ? d.dayNum : dayIdx + 1,
-        dayLabel: d ? `${d.day} (${d.date})` : `Day ${dayIdx + 1}`,
-        eventTitle: it ? it.title : "",
-        category: category || "其他",
-        title: title.trim(),
-        currency: cleanCur,
-        amount: num,
-        rate: cleanRate,
-        createdAt: Date.now()
-      });
-      saveAllExpenses(all);
-      const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
-      showToast(`💲 已新增支出：${title.trim()} (${disp})`);
-      return true;
-    }
-
-    function addHotelExpense(hotelIdx, title, currency, amount, rate) {
-      const num = parseFloat(amount);
-      if (!title.trim() || isNaN(num) || num <= 0) {
-        showToast("請輸入有效嘅住宿項目名稱同大於 0 嘅金額");
-        return false;
-      }
-      const cleanCur = currency === "JPY" ? "JPY" : "HKD";
-      let cleanRate = 1;
-      if (cleanCur === "JPY") {
-        const parsedRate = parseFloat(rate);
-        if (isNaN(parsedRate) || parsedRate <= 0) {
-          showToast("請輸入有效嘅日元兌港元匯率（例如 0.052）");
-          return false;
-        }
-        cleanRate = parsedRate;
-        saveJpyRate(cleanRate);
-      }
-
-      const h = tripData.hotels[hotelIdx];
-      const all = getAllExpenses();
-      const key = makeHotelKey(hotelIdx);
-      if (!Array.isArray(all[key])) all[key] = [];
-      all[key].push({
-        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-        sourceType: "hotel",
-        dayNum: h && h.dayNum ? h.dayNum : (hotelIdx === 0 ? 1 : (hotelIdx === 1 ? 5 : 6)),
-        dayLabel: h && h.dayLabel ? h.dayLabel : (h ? h.dates : `酒店 ${hotelIdx + 1}`),
-        eventTitle: h ? h.name : "酒店住宿",
-        category: "住宿/行李",
-        title: title.trim(),
-        currency: cleanCur,
-        amount: num,
-        rate: cleanRate,
-        createdAt: Date.now()
-      });
-      saveAllExpenses(all);
-      const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
-      showToast(`🏨 已記錄酒店付款：${disp}`);
-      return true;
-    }
-
-    function deleteHotelExpense(hotelIdx, expId) {
-      const all = getAllExpenses();
-      const key = makeHotelKey(hotelIdx);
-      if (!Array.isArray(all[key])) return;
-      all[key] = all[key].filter(e => e.id !== expId);
-      saveAllExpenses(all);
-      showToast("🗑️ 已刪除酒店付款記錄");
-      openHotelExpenseModal(hotelIdx);
-      renderAll();
-    }
-
-    window.openItineraryImportModal = function() {
-      document.getElementById("modalTime").textContent = "📥 Firestore 行程匯入器";
-      document.getElementById("modalTitle").textContent = "匯入更新版行程 JSON 至 Firebase";
-      document.getElementById("modalBody").innerHTML = `
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">💡 匯入方式（免重寫 index.html，亦唔使靠 trip.json）</div>
-          <div class="sheet-sec-body">1. 將更新好嘅行程 JSON 貼入下方輸入框，或直接揀選電腦／手機內嘅 .json 檔案。
-2. 按「📤 上載並同步至 Firestore」，所有已連線裝置即刻更新行程，同時保留書籤與支出記錄。</div>
-        </div>
-        <div class="sheet-sec">
-          <div class="exp-field" style="margin-bottom:8px;">
-            <label for="itineraryFileInput">或直接選擇 JSON 檔案</label>
-            <input id="itineraryFileInput" type="file" accept=".json,application/json" class="exp-input" onchange="handleItineraryFileSelect(event)" />
-          </div>
-          <div class="exp-field">
-            <label for="itineraryJsonTextarea">貼上行程 JSON 內容</label>
-            <textarea id="itineraryJsonTextarea" class="json-textarea" placeholder='{"days":[...],"hotels":[...],"food":[...],"tickets":[...]}'></textarea>
-          </div>
-        </div>
-      `;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-map" onclick="copyCurrentTripJson()">📋 複製現有 JSON 範本</button>
-        <button type="button" class="btn-action btn-exp" onclick="submitItineraryImport()">📤 上載並同步至 Firestore</button>
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    };
-
-    window.handleItineraryFileSelect = function(ev) {
-      const file = ev.target && ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const ta = document.getElementById("itineraryJsonTextarea");
-        if (ta) ta.value = String(reader.result || "");
-        showToast(`📄 已載入檔案：${file.name}`);
-      };
-      reader.readAsText(file, "utf-8");
-    };
-
-    window.copyCurrentTripJson = async function() {
-      const text = JSON.stringify(tripData, null, 2);
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("📋 已複製現有行程 JSON");
-      } catch (e) {
-        const ta = document.getElementById("itineraryJsonTextarea");
-        if (ta) ta.value = text;
-        showToast("已將現有 JSON 填入輸入框");
-      }
-    };
-
-    window.submitItineraryImport = async function() {
-      const ta = document.getElementById("itineraryJsonTextarea");
-      if (!ta) return;
-      const ok = await importItineraryJsonText(ta.value);
-      if (ok) closeModal("detailModal");
-    };
-
-    window.openRoomSettingsModal = function() {
-      const statusText = cloudStatus === "online"
-        ? `🟢 已連線至 Firestore 房間「${familyRoomId}」（行程、書籤、開支即時雙向同步中）`
-        : (cloudStatus === "unconfigured"
-          ? "🟠 尚未填入 OsakaWeb 嘅 firebaseConfig（目前僅存於本機瀏覽器）"
-          : "🟡 離線或連線中（更改會先暫存本機）");
-
-      document.getElementById("modalTime").textContent = "☁️ Firebase Firestore 同步設定";
-      document.getElementById("modalTitle").textContent = "家庭共享房間與資料管理";
-      document.getElementById("modalBody").innerHTML = `
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">📡 目前狀態</div>
-          <div class="sheet-sec-body">${escapeHtml(statusText)}</div>
-        </div>
-        <div class="sheet-sec">
-          <div class="sheet-sec-label">🔑 家庭房間碼（兩部手機輸入相同代碼即可自動同步）</div>
-          <div class="exp-field" style="margin-top:6px;">
-            <input id="roomCodeInput" class="exp-input" type="text" value="${escapeAttr(familyRoomId)}" placeholder="例如：family-osaka-2026" />
-          </div>
-          <div class="info-meta" style="margin-top:6px;">你同太太兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、書籤同開支。</div>
-        </div>
-      `;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-exp" onclick="saveFamilyRoomCode()">💾 套用房間碼</button>
-        <button type="button" class="btn-action btn-bm" onclick="closeModal('detailModal'); openItineraryImportModal()">📥 匯入新行程 JSON</button>
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    };
-
-    window.saveFamilyRoomCode = function() {
-      const val = (document.getElementById("roomCodeInput")?.value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
-      if (!val) {
-        showToast("請輸入英文字母或數字組成嘅房間碼");
-        return;
-      }
-      familyRoomId = val;
-      localStorage.setItem(ROOM_STORAGE_KEY, val);
-      closeModal("detailModal");
-      showToast(`☁️ 已切換至房間：${val}`);
-      if (currentUser) {
-        subscribeToCloudRoom();
-      }
-      renderAll();
-    };
-
-    function saveBookmarks(list) {
-      try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch (e) {}
-      pushStateToCloud();
-    }
-
-    function isBookmarked(dayIdx, itemIdx) {
-      const key = makeEventKey(dayIdx, itemIdx);
-      return getBookmarks().some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-    }
-
-    function toggleBookmark(dayIdx, itemIdx, label) {
-      const key = makeEventKey(dayIdx, itemIdx);
-      let list = getBookmarks();
-      const exists = list.some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-      if (exists) {
-        list = list.filter(b => b.key !== key && !(b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-        saveBookmarks(list);
-        showToast(`✖️ 已取消書籤：${String(label || "").slice(0, 14)}`);
-      } else {
-        list.push({
-          key,
-          dayIdx,
-          itemIdx,
-          label: String(label || ""),
-          savedAt: Date.now()
-        });
-        saveBookmarks(list);
-        showToast(`🔖 已加入書籤：Day ${dayIdx + 1}・${String(label || "").slice(0, 14)}`);
-      }
-      renderAll();
-    }
-
-    function getAllExpenses() {
-      try {
-        const raw = localStorage.getItem(EXPENSES_KEY);
-        const obj = raw ? JSON.parse(raw) : {};
-        return obj && typeof obj === "object" ? obj : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveAllExpenses(obj) {
-      try { localStorage.setItem(EXPENSES_KEY, JSON.stringify(obj)); } catch (e) {}
-      pushStateToCloud();
-    }
-
-    function getEventExpenses(dayIdx, itemIdx) {
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      const list = all[key];
-      return Array.isArray(list) ? list : [];
-    }
-
-    function deleteEventExpense(dayIdx, itemIdx, expId) {
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      if (!Array.isArray(all[key])) return;
-      all[key] = all[key].filter(e => e.id !== expId);
-      saveAllExpenses(all);
-      showToast("🗑️ 已刪除支出記錄");
-      renderExpenseModalContent();
-      renderAll();
-    }
-
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => el.classList.remove("show"), 2300);
-    }
-
-    function parseTimeRange(timeStr) {
-      const m = String(timeStr || "").match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-      if (!m) return null;
-      const startMin = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-      let endMin = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-      if (endMin < startMin) endMin += 24 * 60;
-      return { startMin, endMin };
-    }
-
-    function getLocalDateStr(d = new Date()) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function getEventTemporalState(dayIsoDate, timeStr) {
-      const now = new Date();
-      const todayStr = getLocalDateStr(now);
-      if (dayIsoDate < todayStr) return "past";
-      if (dayIsoDate > todayStr) return "upcoming";
-
-      const range = parseTimeRange(timeStr);
-      if (!range) return "upcoming";
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      if (nowMin > range.endMin) return "past";
-      if (nowMin >= range.startMin && nowMin <= range.endMin) return "current";
-      return "upcoming";
-    }
-
-    function getDayTemporalState(dayIsoDate) {
-      const todayStr = getLocalDateStr(new Date());
-      if (dayIsoDate < todayStr) return "past";
-      if (dayIsoDate === todayStr) return "today";
-      return "upcoming";
-    }
-
-    function updateHeaderBadge() {
-      const list = getBookmarks();
-      const badge = document.getElementById("bmCountBadge");
-      const btn = document.getElementById("btnMyBookmarks");
-      if (badge) badge.textContent = String(list.length);
-      if (btn) btn.classList.toggle("active-view", currentTab === "bookmarks");
-    }
-
-    function initDayScroller() {
-      const scroller = document.getElementById("dayScroller");
-      const showStrip = currentTab === "itinerary";
-      scroller.classList.toggle("hidden", !showStrip);
-      document.body.classList.toggle("no-day-strip", !showStrip);
-      if (!showStrip) return;
-
-      scroller.innerHTML = tripData.days.map((d, idx) => {
-        const state = getDayTemporalState(d.isoDate);
-        const cls = [
-          "day-pill",
-          idx === selectedDay ? "active" : "",
-          state === "past" ? "past" : "",
-          state === "today" ? "today" : ""
-        ].filter(Boolean).join(" ");
-        return `
-          <button type="button" class="${cls}" onclick="selectDay(${idx})">
-            <div>${d.day}</div>
-            <div class="day-pill-sub">${d.date.split(" ")[0]}</div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectDay(idx, scrollToItemIdx = null) {
-      selectedDay = idx;
-      currentTab = "itinerary";
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const itBtn = document.querySelector('[data-nav="itinerary"]');
-      if (itBtn) itBtn.classList.add("active");
-      renderAll();
-
-      const activePill = document.querySelector("#dayScroller .day-pill.active");
-      if (activePill) activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-
-      if (scrollToItemIdx !== null) {
-        setTimeout(() => {
-          const target = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 80);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function returnToItinerary() {
-      currentTab = "itinerary";
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const itBtn = document.querySelector('[data-nav="itinerary"]');
-      if (itBtn) itBtn.classList.add("active");
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function switchTab(tab, btnEl) {
-      currentTab = tab;
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openPopupMap(query, label, zoom = 17) {
-      const q = String(query || label || "Osaka").trim();
-      const titleEl = document.getElementById("mapModalTitle");
-      const extBtn = document.getElementById("mapExternalBtn");
-
-      activeMapQuery = q;
-      activeMapZoom = zoom;
-      titleEl.textContent = label || q;
-      extBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-      applyMapEmbedZoom(zoom);
-      document.getElementById("mapModal").classList.add("open");
-    }
-
-    function applyMapEmbedZoom(z) {
-      const iframe = document.getElementById("mapIframe");
-      const statusEl = document.getElementById("mapZoomStatus");
-      if (!iframe || !activeMapQuery) return;
-      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(activeMapQuery)}&t=&z=${z}&ie=UTF8&iwloc=&output=embed`;
-      const desc = z >= 18 ? "極近建築" : (z >= 17 ? "近距街道" : "較廣區域");
-      if (statusEl) statusEl.textContent = `🔍 縮放級別：${desc} (${z}x)`;
-      document.querySelectorAll("#mapModal .zoom-chip").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.z) === Number(z));
-      });
-    }
-
-    function setMapZoom(z) {
-      activeMapZoom = z;
-      applyMapEmbedZoom(z);
-    }
-
-    function toggleExpandEvent(dayIdx, itemIdx) {
-      const key = makeEventKey(dayIdx, itemIdx);
-      if (expandedEvents.has(key)) {
-        expandedEvents.delete(key);
-      } else {
-        expandedEvents.add(key);
-      }
-      renderAll();
-    }
-
-    function openExpenseModal(dayIdx, itemIdx) {
-      activeExpenseTarget = { dayIdx, itemIdx };
-      renderExpenseModalContent();
-      document.getElementById("expenseModal").classList.add("open");
-    }
-
-    function toggleExpenseRateField() {
-      const cur = document.getElementById("expCurrencyInput")?.value;
-      const wrap = document.getElementById("expRateFieldWrap");
-      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
-    }
-
-    function renderExpenseModalContent() {
-      if (!activeExpenseTarget) return;
-      const { dayIdx, itemIdx } = activeExpenseTarget;
-      const d = tripData.days[dayIdx];
-      const item = d.items[itemIdx];
-      const list = getEventExpenses(dayIdx, itemIdx);
-      const totalHkd = list.reduce((s, r) => s + computeHkdAmount(r), 0);
-      const currentRate = getSavedJpyRate();
-
-      document.getElementById("expModalTitle").textContent = `${d.day}・${item.title}`;
-
-      const listHtml = list.length > 0
-        ? list.map(r => {
-            const origDisp = formatOriginalCurrency(r);
-            const hkdEq = computeHkdAmount(r);
-            const subRate = r.currency === "JPY"
-              ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ 折合 HK$${formatMoney(hkdEq)}</div>`
-              : "";
-            return `
-              <div class="exp-list-item">
-                <div>
-                  <span class="tag green" style="margin-right:5px;">${escapeHtml(r.category)}</span>
-                  <strong>${escapeHtml(r.title)}</strong>
-                  ${subRate}
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="font-weight:800;color:var(--green);">${origDisp}</span>
-                  <button type="button" class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="info-meta" style="margin-bottom:8px;">此 Event 暫時未有支出記錄。</div>`;
-
-      document.getElementById("expModalContent").innerHTML = `
-        <div class="sheet-sec">
-          <div class="sheet-sec-label">📋 已記錄支出（折合港元小計：HK$${formatMoney(totalHkd)}）</div>
-          ${listHtml}
-        </div>
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">➕ 新增支出項目</div>
-          <div class="exp-form-grid">
-            <div class="exp-field">
-              <label for="expCatInput">類別</label>
-              <select id="expCatInput" class="exp-select">
-                ${EXPENSE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("")}
-              </select>
-            </div>
-            <div class="exp-field">
-              <label for="expTitleInput">支出名稱</label>
-              <input id="expTitleInput" class="exp-input" type="text" placeholder="例如：車票 / 午餐 / 門票" />
-            </div>
-          </div>
-          <div class="exp-form-grid">
-            <div class="exp-field">
-              <label for="expCurrencyInput">貨幣</label>
-              <select id="expCurrencyInput" class="exp-select" onchange="toggleExpenseRateField()">
-                <option value="JPY" selected>日元 (JPY ¥)</option>
-                <option value="HKD">港元 (HKD $)</option>
-              </select>
-            </div>
-            <div class="exp-field">
-              <label for="expAmountInput">金額</label>
-              <input id="expAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 1850 或 320" inputmode="decimal" />
-            </div>
-          </div>
-          <div class="exp-form-grid" id="expRateFieldWrap">
-            <div class="exp-field" style="grid-column: 1 / -1;">
-              <label for="expRateInput">當時匯率 (1 日元 = ? 港元，例如 0.052)</label>
-              <input id="expRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
-            </div>
-          </div>
-          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitExpenseForm()">💾 儲存支出記錄</button>
-        </div>
-        <div class="sheet-actions">
-          <button type="button" class="btn-action btn-close" onclick="closeModal('expenseModal')">完成並關閉</button>
-        </div>
-      `;
-    }
-
-    function submitExpenseForm() {
-      if (!activeExpenseTarget) return;
-      const { dayIdx, itemIdx } = activeExpenseTarget;
-      const cat = document.getElementById("expCatInput").value;
-      const title = document.getElementById("expTitleInput").value;
-      const cur = document.getElementById("expCurrencyInput").value;
-      const amount = document.getElementById("expAmountInput").value;
-      const rate = document.getElementById("expRateInput") ? document.getElementById("expRateInput").value : getSavedJpyRate();
-      if (addEventExpense(dayIdx, itemIdx, cat, title, cur, amount, rate, "general")) {
-        renderExpenseModalContent();
-        renderAll();
-      }
-    }
-
-    function openTicketModal(dayIdx, itemIdx) {
-      const d = tripData.days[dayIdx];
-      const item = d.items[itemIdx];
-      const ticketExps = getTicketExpenses(dayIdx, itemIdx);
-      const isPurchased = ticketExps.length > 0;
-      const totalHkd = ticketExps.reduce((s, r) => s + computeHkdAmount(r), 0);
-      const currentRate = getSavedJpyRate();
-
-      const statusBanner = isPurchased
-        ? `<div class="sheet-sec" style="border-left:4px solid var(--green);background:var(--green-soft);">
-             <div class="sheet-sec-label" style="color:var(--green);">✅ 狀態：已購買（折合 HK$${formatMoney(totalHkd)}，已計入支出總覽）</div>
-             <div style="margin-top:6px;">
-               ${ticketExps.map(r => `
-                 <div class="exp-list-item" style="background:var(--card);">
-                   <div>
-                     <strong>${escapeHtml(r.title)}</strong>
-                     ${r.currency === "JPY" ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}</div>` : ""}
-                   </div>
-                   <div style="display:flex;align-items:center;gap:8px;">
-                     <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
-                     <button type="button" class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}'); openTicketModal(${dayIdx}, ${itemIdx});">刪除</button>
-                   </div>
-                 </div>
-               `).join("")}
-             </div>
-           </div>`
-        : `<div class="sheet-sec" style="border-left:4px solid var(--crimson);">
-             <div class="sheet-sec-label" style="color:var(--crimson);">⏳ 狀態：尚未購買</div>
-             <div class="info-meta">購買後請於下方填寫實際金額並儲存，系統會自動標記為「已購買」並計入「支出總覽」。</div>
-           </div>`;
-
-      document.getElementById("modalTime").textContent = `${isPurchased ? "✅ 已購票" : "🎫 待購票"} ・ ${d.day}`;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalBody").innerHTML = `
-        ${statusBanner}
-        <div class="sheet-sec tip">
-          <div class="sheet-sec-label">📋 需購買票券、參考價錢與預訂提示</div>
-          <div class="sheet-sec-body">${escapeHtml(item.ticketInfo || "此項目無額外購票說明。")}</div>
-        </div>
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">💳 ${isPurchased ? "補記另一筆購票金額" : "登記實際購票金額（轉為已購買）"}</div>
-          <div class="exp-form-grid">
-            <div class="exp-field">
-              <label for="tktCurrencyInput">貨幣</label>
-              <select id="tktCurrencyInput" class="exp-select" onchange="toggleTicketRateField()">
-                <option value="JPY" selected>日元 (JPY ¥)</option>
-                <option value="HKD">港元 (HKD $)</option>
-              </select>
-            </div>
-            <div class="exp-field">
-              <label for="tktAmountInput">實付總金額</label>
-              <input id="tktAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 4950 或 330" inputmode="decimal" />
-            </div>
-          </div>
-          <div class="exp-form-grid">
-            <div class="exp-field" id="tktRateFieldWrap">
-              <label for="tktRateInput">當時匯率 (1 日元 = ? 港元)</label>
-              <input id="tktRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
-            </div>
-            <div class="exp-field">
-              <label for="tktTitleInput">票券名稱 / 備註</label>
-              <input id="tktTitleInput" class="exp-input" type="text" value="${escapeAttr(item.title + " 門票/車票")}" />
-            </div>
-          </div>
-          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitTicketPurchase(${dayIdx}, ${itemIdx})">✅ 確認已購買並計入支出</button>
-        </div>
-      `;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function toggleTicketRateField() {
-      const cur = document.getElementById("tktCurrencyInput")?.value;
-      const wrap = document.getElementById("tktRateFieldWrap");
-      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
-    }
-
-    function submitTicketPurchase(dayIdx, itemIdx) {
-      const cur = document.getElementById("tktCurrencyInput")?.value || "JPY";
-      const amt = document.getElementById("tktAmountInput")?.value;
-      const rate = document.getElementById("tktRateInput")?.value || getSavedJpyRate();
-      const title = document.getElementById("tktTitleInput")?.value || "門票/車票";
-      if (addEventExpense(dayIdx, itemIdx, "門票", title, cur, amt, rate, "ticket")) {
-        openTicketModal(dayIdx, itemIdx);
-        renderAll();
-      }
-    }
-
-    function openHotelExpenseModal(hotelIdx) {
-      const h = tripData.hotels[hotelIdx];
-      if (!h) return;
-      const list = getHotelExpenses(hotelIdx);
-      const isPaid = list.length > 0;
-      const totalHkd = list.reduce((s, r) => s + computeHkdAmount(r), 0);
-      const currentRate = getSavedJpyRate();
-
-      const statusBanner = isPaid
-        ? `<div class="sheet-sec" style="border-left:4px solid var(--green);background:var(--green-soft);">
-             <div class="sheet-sec-label" style="color:var(--green);">✅ 狀態：已付款／已入帳（折合 HK$${formatMoney(totalHkd)}，已計入支出總覽）</div>
-             <div style="margin-top:6px;">
-               ${list.map(r => `
-                 <div class="exp-list-item" style="background:var(--card);">
-                   <div>
-                     <strong>${escapeHtml(r.title)}</strong>
-                     ${r.currency === "JPY" ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}</div>` : ""}
-                   </div>
-                   <div style="display:flex;align-items:center;gap:8px;">
-                     <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
-                     <button type="button" class="exp-del-btn" onclick="deleteHotelExpense(${hotelIdx}, '${escapeAttr(r.id)}')">刪除</button>
-                   </div>
-                 </div>
-               `).join("")}
-             </div>
-           </div>`
-        : `<div class="sheet-sec" style="border-left:4px solid var(--crimson);">
-             <div class="sheet-sec-label" style="color:var(--crimson);">⏳ 狀態：尚未付款 / 未入帳</div>
-             <div class="info-meta">請於下方輸入實際住宿費用（支援港元或日元及匯率），儲存後會標記為「✅ 已付款」並同步計入「支出總覽」。</div>
-           </div>`;
-
-      document.getElementById("modalTime").textContent = `${isPaid ? "✅ 已付款" : "🏨 待付款"} ・ ${h.dates}`;
-      document.getElementById("modalTitle").textContent = h.name;
-      document.getElementById("modalBody").innerHTML = `
-        ${statusBanner}
-        <div class="sheet-sec">
-          <div class="sheet-sec-label">📍 酒店資料與入住備註</div>
-          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}\n電話：${escapeHtml(h.tel)}\n時間：${escapeHtml(h.time)}\n備註：${escapeHtml(h.note)}</div>
-        </div>
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">💳 ${isPaid ? "新增另一筆住宿/稅項支出" : "登記住宿實付金額（轉為已付款）"}</div>
-          <div class="exp-form-grid">
-            <div class="exp-field">
-              <label for="htlCurrencyInput">貨幣</label>
-              <select id="htlCurrencyInput" class="exp-select" onchange="toggleHotelRateField()">
-                <option value="HKD" selected>港元 (HKD $)</option>
-                <option value="JPY">日元 (JPY ¥)</option>
-              </select>
-            </div>
-            <div class="exp-field">
-              <label for="htlAmountInput">實付金額</label>
-              <input id="htlAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 3582.63 或 45000" inputmode="decimal" />
-            </div>
-          </div>
-          <div class="exp-form-grid">
-            <div class="exp-field" id="htlRateFieldWrap" style="display:none;">
-              <label for="htlRateInput">當時匯率 (1 日元 = ? 港元)</label>
-              <input id="htlRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
-            </div>
-            <div class="exp-field">
-              <label for="htlTitleInput">項目名稱</label>
-              <input id="htlTitleInput" class="exp-input" type="text" value="${escapeAttr(h.name + " 房費")}" />
-            </div>
-          </div>
-          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitHotelPurchase(${hotelIdx})">✅ 確認已付款並計入支出總覽</button>
-        </div>
-      `;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function toggleHotelRateField() {
-      const cur = document.getElementById("htlCurrencyInput")?.value;
-      const wrap = document.getElementById("htlRateFieldWrap");
-      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
-    }
-
-    function submitHotelPurchase(hotelIdx) {
-      const cur = document.getElementById("htlCurrencyInput")?.value || "HKD";
-      const amt = document.getElementById("htlAmountInput")?.value;
-      const rate = document.getElementById("htlRateInput")?.value || getSavedJpyRate();
-      const title = document.getElementById("htlTitleInput")?.value || "酒店房費";
-      if (addHotelExpense(hotelIdx, title, cur, amt, rate)) {
-        openHotelExpenseModal(hotelIdx);
-        renderAll();
-      }
-    }
-
-    function openEventModal(dayIdx, itemIdx) {
-      const d = tripData.days[dayIdx];
-      const item = d.items[itemIdx];
-      const checked = isBookmarked(dayIdx, itemIdx);
-      const state = getEventTemporalState(d.isoDate, item.time);
-      const stateLabel = state === "past" ? " ・ 已過時段" : (state === "current" ? " ・ 進行中" : "");
-      const exps = getEventExpenses(dayIdx, itemIdx);
-      const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
-
-      document.getElementById("modalTime").textContent = `${d.day} ${d.date} ・ ${item.time}${stateLabel}`;
-      document.getElementById("modalTitle").textContent = item.title;
-
-      let bodyHtml = "";
-      if (item.ticketInfo) {
-        bodyHtml += `
-          <div class="sheet-sec tip">
-            <div class="sheet-sec-label">🎫 購票詳情與參考價錢</div>
-            <div class="sheet-sec-body">${escapeHtml(item.ticketInfo)}</div>
-          </div>
-        `;
-      }
-      if (item.traffic) {
-        bodyHtml += `
-          <div class="sheet-sec traffic">
-            <div class="sheet-sec-label">🚇 詳細交通動線與出入口指引</div>
-            <div class="sheet-sec-body">${escapeHtml(item.traffic)}</div>
-          </div>
-        `;
-      }
-      if (item.detail) {
-        bodyHtml += `
-          <div class="sheet-sec">
-            <div class="sheet-sec-label">📋 行程細項與備忘</div>
-            <div class="sheet-sec-body">${escapeHtml(item.detail)}</div>
-          </div>
-        `;
-      }
-      if (item.tip) {
-        bodyHtml += `
-          <div class="sheet-sec tip">
-            <div class="sheet-sec-label">💡 攻略 / 餐飲 / 退稅提示</div>
-            <div class="sheet-sec-body">${escapeHtml(item.tip)}</div>
-          </div>
-        `;
-      }
-      if (exps.length > 0) {
-        bodyHtml += `
-          <div class="sheet-sec">
-            <div class="sheet-sec-label">💲 此 Event 支出明細 (${exps.length} 筆・折合 HK$${formatMoney(expTotalHkd)})</div>
-            <div class="sheet-sec-body">${exps.map(r => {
-              const orig = formatOriginalCurrency(r);
-              const extra = r.currency === "JPY" ? `（匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}）` : "";
-              return `• [${r.category}] ${r.title}：${orig}${extra}`;
-            }).join("\n")}</div>
-          </div>
-        `;
-      }
-      document.getElementById("modalBody").innerHTML = bodyHtml;
-
-      const mapQ = item.mapQuery || item.title;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
-        <button type="button" class="btn-action btn-exp" onclick="closeModal('detailModal'); openExpenseModal(${dayIdx}, ${itemIdx})">💲 支出 (${exps.length})</button>
-        <button type="button" class="btn-action btn-bm" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}'); openEventModal(${dayIdx}, ${itemIdx});">
-          ${checked ? "🔖 取消書籤" : "☆ 加入書籤"}
-        </button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function openInfoModal(badge, title, lines, mapQuery = null) {
-      document.getElementById("modalTime").textContent = badge;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = lines.map(l => `
-        <div class="sheet-sec ${l.type || ""}">
-          <div class="sheet-sec-label">${escapeHtml(l.label)}</div>
-          <div class="sheet-sec-body">${escapeHtml(l.text)}</div>
-        </div>
-      `).join("");
-
-      let actions = "";
-      if (mapQuery) {
-        actions += `<button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQuery)}', '${escapeAttr(title)}')">📍 地圖</button>`;
-      }
-      actions += `<button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>`;
-      document.getElementById("modalActions").innerHTML = actions;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove("open");
-      if (id === "mapModal") {
-        document.getElementById("mapIframe").src = "about:blank";
-      }
-    }
-
-    function renderEventCard(dayIdx, itemIdx) {
-      const d = tripData.days[dayIdx];
-      const item = d.items[itemIdx];
-      const evState = getEventTemporalState(d.isoDate, item.time);
-      const checked = isBookmarked(dayIdx, itemIdx);
-      const evKey = makeEventKey(dayIdx, itemIdx);
-      const isExpanded = expandedEvents.has(evKey);
-      const statusTag = evState === "past" ? "（已過）" : (evState === "current" ? "（進行中）" : "");
-      const mapQ = item.mapQuery || item.title;
-      const exps = getEventExpenses(dayIdx, itemIdx);
-      const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
-
-      const ticketExps = getTicketExpenses(dayIdx, itemIdx);
-      const isTicketPurchased = ticketExps.length > 0;
-      const ticketBtnHtml = item.ticketInfo
-        ? `<button type="button" class="ticket-badge-btn ${isTicketPurchased ? "purchased" : ""}" onclick="openTicketModal(${dayIdx}, ${itemIdx})">
-             ${isTicketPurchased ? "✅ 已購票" : "🎫 未購票"}
-           </button>`
-        : "";
-
-      const expChipsHtml = exps.length > 0
-        ? `<div class="tl-exp-chips">${exps.map(r => `<span class="exp-mini-chip">💲 ${escapeHtml(r.category)}・${escapeHtml(r.title)} ${formatOriginalCurrency(r)}</span>`).join("")}</div>`
-        : "";
-
-      let expandSectionsHtml = "";
-      if (item.ticketInfo) {
-        expandSectionsHtml += `
-          <div class="inline-sec tip">
-            <div class="inline-sec-lbl">🎫 購票詳情與參考價錢</div>
-            <div class="inline-sec-txt">${escapeHtml(item.ticketInfo)}</div>
-          </div>
-        `;
-      }
-      if (item.traffic) {
-        expandSectionsHtml += `
-          <div class="inline-sec traffic">
-            <div class="inline-sec-lbl">🚇 詳細交通動線與出入口指引</div>
-            <div class="inline-sec-txt">${escapeHtml(item.traffic)}</div>
-          </div>
-        `;
-      }
-      if (item.detail) {
-        expandSectionsHtml += `
-          <div class="inline-sec">
-            <div class="inline-sec-lbl">📋 行程細項與備忘</div>
-            <div class="inline-sec-txt">${escapeHtml(item.detail)}</div>
-          </div>
-        `;
-      }
-      if (item.tip) {
-        expandSectionsHtml += `
-          <div class="inline-sec tip">
-            <div class="inline-sec-lbl">💡 攻略 / 餐飲 / 退稅提示</div>
-            <div class="inline-sec-txt">${escapeHtml(item.tip)}</div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="tl-item is-${evState} ${checked ? "is-bookmarked" : ""} ${isExpanded ? "is-expanded" : ""}" id="event-${dayIdx}-${itemIdx}">
-          <div class="tl-dot"></div>
-          <div class="tl-card" onclick="toggleExpandEvent(${dayIdx}, ${itemIdx})">
-            <div class="tl-head">
-              <span class="time-badge">🕒 ${escapeHtml(item.time)}${statusTag}</span>
-              <div class="card-tools" onclick="event.stopPropagation()">
-                ${ticketBtnHtml}
-                <button type="button" class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">
-                  ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
-                </button>
-                <button type="button" class="bm-btn ${checked ? "checked" : ""}" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">
-                  ${checked ? "🔖 已書籤" : "☆ 書籤"}
-                </button>
-              </div>
-            </div>
-            <div class="tl-title">${escapeHtml(item.title)}</div>
-            <div class="tl-preview">🚇 ${escapeHtml(item.traffic)}</div>
-            ${expChipsHtml}
-            <div class="tl-foot">
-              <span class="open-detail-hint">${isExpanded ? "▲ 收合交通與攻略詳情" : "▼ 向下展開交通與攻略詳情"}</span>
-              <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}', 17)">📍 地圖</button>
-            </div>
-            <div class="tl-expand-panel" onclick="event.stopPropagation()">
-              ${expandSectionsHtml}
-              <div class="inline-actions">
-                <button type="button" class="inline-btn primary" onclick="openEventModal(${dayIdx}, ${itemIdx})">🔍 全螢幕詳情視窗</button>
-                <button type="button" class="inline-btn green" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">💲 記帳 (${exps.length})</button>
-                <button type="button" class="inline-btn gold" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">${checked ? "🔖 已書籤" : "☆ 加入書籤"}</button>
-                <button type="button" class="inline-btn" onclick="toggleExpandEvent(${dayIdx}, ${itemIdx})">▲ 收合</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderBookmarksPage() {
-      const bmList = getBookmarks();
-      const validItems = bmList.filter(b => tripData.days[b.dayIdx] && tripData.days[b.dayIdx].items[b.itemIdx]);
-
-      if (validItems.length === 0) {
-        return `
-          <div class="status-bar">
-            <span class="status-pill st-upcoming">🔖 我的書籤 (0)</span>
-            <button type="button" class="bm-jump-chip" onclick="returnToItinerary()">← 返回每日時間軸</button>
-          </div>
-          <div class="info-card" style="text-align:center;padding:24px 16px;">
-            <div class="info-title">暫時未有書籤 Event</div>
-            <div class="info-meta">喺每日時間軸任何 Event 卡片撳「☆ 書籤」就可以加入，之後返嚟呢度一睇就搵到。</div>
-          </div>
-        `;
-      }
-
-      const cardsHtml = validItems.map(b => {
-        const d = tripData.days[b.dayIdx];
-        const item = d.items[b.itemIdx];
-        const exps = getEventExpenses(b.dayIdx, b.itemIdx);
-        const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
-        const mapQ = item.mapQuery || item.title;
-        return `
-          <div class="info-card" style="border-color:#f59e0b;" onclick="openEventModal(${b.dayIdx}, ${b.itemIdx})">
-            <div class="info-head">
-              <span class="tag warn">🔖 ${d.day} ${d.date} ・ ${escapeHtml(item.time)}</span>
-              <div class="card-tools" onclick="event.stopPropagation()">
-                <button type="button" class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${b.dayIdx}, ${b.itemIdx})">
-                  ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
-                </button>
-                <button type="button" class="bm-btn checked" onclick="toggleBookmark(${b.dayIdx}, ${b.itemIdx}, '${escapeAttr(item.title)}')">
-                  取消書籤
-                </button>
-              </div>
-            </div>
-            <div class="info-title">${escapeHtml(item.title)}</div>
-            <div class="info-meta">🚇 ${escapeHtml(item.traffic)}</div>
-            <div class="tl-foot">
-              <span class="open-detail-hint" onclick="event.stopPropagation(); selectDay(${b.dayIdx}, ${b.itemIdx})">定位到該日時間軸 ›</span>
-              <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      return `
-        <div class="status-bar">
-          <span class="status-pill st-today">🔖 我的書籤 (${validItems.length} 個 Event)</span>
-          <button type="button" class="bm-jump-chip" onclick="returnToItinerary()">← 返回每日時間軸</button>
-        </div>
-        ${cardsHtml}
-      `;
-    }
-
-    function render() {
-      const container = document.getElementById("appContent");
-      if (currentTab === "bookmarks") {
-        container.innerHTML = renderBookmarksPage();
-        return;
-      }
-
-      if (currentTab === "itinerary") {
-        const d = tripData.days[selectedDay];
-        const dayState = getDayTemporalState(d.isoDate);
-
-        const stHtml = dayState === "past"
-          ? `<span class="status-pill st-past">⏳ 已過期日期 (${d.isoDate})</span>`
-          : (dayState === "today"
-            ? `<span class="status-pill st-today">✨ 今日行程 (${d.isoDate})</span>`
-            : `<span class="status-pill st-upcoming">📅 即將出發 (${d.isoDate})</span>`);
-
-        const syncBadgeHtml = cloudStatus === "online"
-          ? `<button type="button" class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
-          : (cloudStatus === "unconfigured"
-            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填 OsakaWeb 設定</button>`
-            : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
-
-        const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
-
-        container.innerHTML = `
-          <div class="status-bar">
-            ${stHtml}
-            ${syncBadgeHtml}
-          </div>
-          <div class="hero-card is-${dayState}">
-            <div class="hero-top">
-              <span class="hero-day">${d.day} ・ ${d.date}</span>
-              <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
-            </div>
-            <div class="hero-title">${escapeHtml(d.area)}</div>
-            <div class="hero-meals">
-              <div class="meal-box"><strong>🍱 午餐安排</strong>${escapeHtml(d.lunch)}</div>
-              <div class="meal-box"><strong>🍽️ 晚餐安排</strong>${escapeHtml(d.dinner)}</div>
-            </div>
-          </div>
-          <div class="timeline">${timelineHtml}</div>
-        `;
-      } else if (currentTab === "hotels") {
-        container.innerHTML = tripData.hotels.map((h, hIdx) => {
-          const hExps = getHotelExpenses(hIdx);
-          const isPaid = hExps.length > 0;
-          const paidHkd = hExps.reduce((s, r) => s + computeHkdAmount(r), 0);
-          const paidOrigStr = hExps.map(r => formatOriginalCurrency(r)).join(" ＋ ");
-          return `
-            <div class="info-card" style="${isPaid ? "border-color:rgba(5,150,105,0.45);" : ""}" onclick="openHotelExpenseModal(${hIdx})">
-              <div class="info-head">
-                <span class="tag">${escapeHtml(h.dates)}</span>
-                <div style="display:flex;gap:6px;align-items:center;" onclick="event.stopPropagation()">
-                  <button type="button" class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
-                    ${isPaid ? `✅ 已付款 (HK$${formatMoney(paidHkd)})` : "💳 未付款・登記金額"}
-                  </button>
-                  <button type="button" class="mini-map-btn" onclick="openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
-                </div>
-              </div>
-              <div class="info-title">${escapeHtml(h.name)}</div>
-              <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
-              <div class="info-meta">📞 ${escapeHtml(h.tel)} ｜ 🕒 ${escapeHtml(h.time)}</div>
-              ${isPaid ? `<div class="tl-exp-chips"><span class="exp-mini-chip">✅ 已計入支出總覽：${escapeHtml(paidOrigStr)}（折合 HK$${formatMoney(paidHkd)}）</span></div>` : ""}
-              <div class="info-box">${escapeHtml(h.note)}</div>
-            </div>
-          `;
-        }).join("");
-      } else if (currentTab === "food") {
-        container.innerHTML = tripData.food.map(f => `
-          <div class="info-card" onclick="openInfoModal('${escapeAttr(f.day)}', '${escapeAttr(f.name)}', [
-            {label:'🍽️ 主打菜式與預算', text:'主打：${escapeAttr(f.dish)}\\n預算：${escapeAttr(f.price)}'},
-            {label:'💡 餐飲備註', text:'${escapeAttr(f.note)}', type:'tip'}
-          ], '${escapeAttr(f.name)}')">
-            <div class="info-head">
-              <span class="tag">${escapeHtml(f.day)}</span>
-              <span class="tag warn">${escapeHtml(f.price)}</span>
-            </div>
-            <div class="info-title">${escapeHtml(f.name)}</div>
-            <div class="info-meta">🍽️ <strong>主打：</strong>${escapeHtml(f.dish)}</div>
-            <div class="info-box">${escapeHtml(f.note)}</div>
-          </div>
-        `).join("");
-      } else if (currentTab === "tickets") {
-        const allExpObj = getAllExpenses();
-        let allRecords = [];
-        Object.keys(allExpObj).forEach(k => {
-          const arr = Array.isArray(allExpObj[k]) ? allExpObj[k] : [];
-          arr.forEach(r => {
-            let dayNum = r.dayNum;
-            let dayLabel = r.dayLabel;
-            let eventTitle = r.eventTitle;
-            if (!dayNum || !dayLabel) {
-              const parts = String(k).split("__");
-              const foundDayIdx = tripData.days.findIndex(d => d.isoDate === parts[0]);
-              const foundItemIdx = parseInt(parts[2], 10);
-              if (foundDayIdx !== -1) {
-                const dObj = tripData.days[foundDayIdx];
-                dayNum = dObj.dayNum;
-                dayLabel = `${dObj.day} (${dObj.date})`;
-                if (!eventTitle && dObj.items && dObj.items[foundItemIdx]) {
-                  eventTitle = dObj.items[foundItemIdx].title;
-                }
-              } else {
-                dayNum = 99;
-                dayLabel = "其他日期";
-              }
-            }
-            allRecords.push({
-              ...r,
-              key: k,
-              dayNum,
-              dayLabel,
-              eventTitle: eventTitle || ""
-            });
-          });
-        });
-
-        const totalHkdSum = allRecords.reduce((s, r) => s + computeHkdAmount(r), 0);
-        const totalJpyOrig = allRecords.filter(r => r.currency === "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
-        const totalHkdOrig = allRecords.filter(r => (r.currency || "HKD") === "HKD").reduce((s, r) => s + (Number(r.amount) || 0), 0);
-
-        const groupedMap = new Map();
-        allRecords.forEach(r => {
-          const gKey = `${r.dayNum}__${r.dayLabel}`;
-          if (!groupedMap.has(gKey)) {
-            groupedMap.set(gKey, { dayNum: r.dayNum, dayLabel: r.dayLabel, items: [] });
-          }
-          groupedMap.get(gKey).items.push(r);
-        });
-        const groupedDays = Array.from(groupedMap.values()).sort((a, b) => a.dayNum - b.dayNum);
-
-        const heroSummaryHtml = `
-          <div class="hero-card is-today" style="border-left-color:var(--green);">
-            <div class="hero-top">
-              <span class="hero-day" style="color:var(--green);">💰 全行程支出總覽（按輸入時匯率換算）</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入行程 JSON</button>
-                <button type="button" class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="openRoomSettingsModal()">
-                  ${cloudStatus === "online" ? `☁️ 房間：${escapeHtml(familyRoomId)}` : "⚙️ 雲端設定"}
-                </button>
-              </div>
-            </div>
-            <div class="hero-title" style="font-size:22px;color:var(--green);margin:8px 0 4px;">
-              支出總額 (港元)：HK$${formatMoney(totalHkdSum)}
-            </div>
-            <div class="info-meta">
-              共 ${allRecords.length} 筆支出明細（原幣累計：日元 ¥${formatMoney(totalJpyOrig)} ＋ 港元 HK$${formatMoney(totalHkdOrig)}）
-            </div>
-          </div>
-        `;
-
-        const dayGroupsHtml = groupedDays.length > 0
-          ? groupedDays.map(g => {
-              const daySubHkd = g.items.reduce((s, r) => s + computeHkdAmount(r), 0);
-              const linesHtml = g.items.map(r => {
-                const origDisp = formatOriginalCurrency(r);
-                const hkdEq = computeHkdAmount(r);
-                const rateNote = r.currency === "JPY"
-                  ? `<span style="font-size:11px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
-                  : "";
-                const evHint = r.eventTitle ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
-                return `
-                  <div class="exp-list-item" style="align-items:flex-start;">
-                    <div>
-                      <div>
-                        <span class="tag green" style="margin-right:5px;">${escapeHtml(r.category)}</span>
-                        <strong>${escapeHtml(r.title)}</strong>
-                      </div>
-                      ${evHint}
-                    </div>
-                    <div style="text-align:right;flex-shrink:0;">
-                      <div style="font-weight:800;color:var(--text);">${origDisp}</div>
-                      ${rateNote}
-                    </div>
-                  </div>
-                `;
-              }).join("");
-
-              return `
-                <div class="info-card" style="cursor:default;">
-                  <div class="info-head">
-                    <span class="tag">${escapeHtml(g.dayLabel)}</span>
-                    <span class="tag green">當日折合：HK$${formatMoney(daySubHkd)}</span>
-                  </div>
-                  <div style="margin-top:8px;">${linesHtml}</div>
-                </div>
-              `;
-            }).join("")
-          : `
-            <div class="info-card" style="text-align:center;padding:24px 16px;cursor:default;">
-              <div class="info-title">暫時未有任何支出記錄</div>
-              <div class="info-meta">喺「每日時間軸」任何 Event 卡片頂部撳「💲」，揀選日元或港元並輸入金額即可記帳，呢度會自動按匯率合計成港元總額。</div>
-            </div>
-          `;
-
-        container.innerHTML = heroSummaryHtml + dayGroupsHtml;
-      }
-    }
-
-    function renderAll() {
-      updateHeaderBadge();
-      initDayScroller();
+      saveLocalCache(newData);
+      document.getElementById("jsonEditor").value = JSON.stringify(newData, null, 2);
+      document.getElementById("lastUpdatedText").textContent = `資料來源：${sourceLabel}（${new Date().toLocaleTimeString("zh-HK")}）`;
       render();
     }
 
-    document.getElementById("btnMyBookmarks").addEventListener("click", () => {
-      if (currentTab === "bookmarks") {
-        switchTab("itinerary", document.querySelector('[data-nav="itinerary"]'));
-      } else {
-        switchTab("bookmarks", null);
-      }
-    });
+    function render() {
+      const d = state.data;
+      document.title = d.tripTitle || "2026 日本大阪之旅";
+      document.getElementById("tripTitle").textContent = d.tripTitle || "2026 日本大阪之旅";
+      const travelerNote = d.travelers?.note ? `｜${d.travelers.note}` : "";
+      document.getElementById("tripMeta").textContent = `${d.dateRange || ""} ${travelerNote}`;
 
-    document.getElementById("btnGoNow").addEventListener("click", () => {
-      const todayStr = getLocalDateStr(new Date());
-      let targetDayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
-      if (targetDayIdx === -1) {
-        const upcomingIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
-        targetDayIdx = upcomingIdx !== -1 ? upcomingIdx : 0;
-      }
-      const d = tripData.days[targetDayIdx];
-      let targetItemIdx = d.items.findIndex(it => getEventTemporalState(d.isoDate, it.time) !== "past");
-      if (targetItemIdx === -1) targetItemIdx = 0;
-      selectDay(targetDayIdx, targetItemIdx);
-      showToast(`⏱️ 已定位至 ${d.day} 當前／下一個行程`);
-    });
+      const rules = d.dietaryRules || {};
+      const excluded = Array.isArray(rules.excludedChains) && rules.excludedChains.length
+        ? `排除連鎖：${rules.excludedChains.join("、")}`
+        : "";
+      const budgetLimit = rules.dinnerBudgetLimitPerPersonJPY
+        ? `晚餐上限：JP¥${rules.dinnerBudgetLimitPerPersonJPY}/人`
+        : "";
+      document.getElementById("dietaryText").textContent =
+        `🥗 飲食規則：${rules.noCrab ? "嚴格不吃蟹" : ""}｜${rules.lunchStyle || ""}｜${budgetLimit} ${excluded}`;
 
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      // 渲染 Day Tabs
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = "";
+      d.days.forEach((dayObj, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `day-tab ${idx === state.selectedDayIndex ? "active" : ""}`;
+        btn.innerHTML = `Day ${dayObj.day} <small>${dayObj.date} (${dayObj.weekday})</small>`;
+        btn.onclick = () => {
+          state.selectedDayIndex = idx;
+          render();
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      const cur = d.days[state.selectedDayIndex];
+      const mealSlot = state.selectedMealSlot;
+      const diningList = cur.diningOptions?.[mealSlot] || [];
+
+      document.getElementById("dayDetail").innerHTML = `
+        <div class="card">
+          <h2>📍 Day ${cur.day}（${cur.date} ${cur.weekday}）— ${cur.area || ""}</h2>
+          <div class="meta-sub" style="color: var(--muted); margin-bottom: 12px;">
+            🏨 住宿：<strong>${cur.hotel || "未指定"}</strong>
+          </div>
+          <div class="grid-2">
+            <div class="slot"><div class="slot-label">🌅 上午行程</div><div>${cur.morning || "-"}</div></div>
+            <div class="slot"><div class="slot-label">☀️ 下午行程</div><div>${cur.afternoon || "-"}</div></div>
+            <div class="slot"><div class="slot-label">🌙 晚上行程</div><div>${cur.evening || "-"}</div></div>
+            <div class="slot"><div class="slot-label">🚆 交通與重點備忘</div><div>${cur.transportAndNotes || "-"}</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🍽️ 餐食安排與合路程餐廳推介</h2>
+          <div class="meal-summary">
+            <div class="meal-box"><strong>早餐</strong>${cur.meals?.breakfast || "早餐"}</div>
+            <div class="meal-box"><strong>午餐</strong>${cur.meals?.lunch || "午餐"}</div>
+            <div class="meal-box"><strong>晚餐</strong>${cur.meals?.dinner || "晚餐"}</div>
+          </div>
+
+          <div class="dining-tabs">
+            ${[
+              ["breakfast", "早餐推介"],
+              ["lunch", "午餐推介"],
+              ["dinner", "晚餐推介"]
+            ].map(([key, label]) => `
+              <button type="button" class="dining-tab ${mealSlot === key ? "active" : ""}" data-meal="${key}">
+                ${label} (${(cur.diningOptions?.[key] || []).length})
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="food-list">
+            ${diningList.length ? diningList.map(item => `
+              <div class="food-item">
+                <span class="badge">${item.type || "推介"}</span>
+                <div class="food-name">${item.name}</div>
+                <div class="food-meta">💰 預算：${item.budget || "-"}</div>
+                <div class="food-meta">⏱️ 排隊：${item.queueTime || "-"}</div>
+                <div class="food-meta">📅 預約：${item.bookingMethod || "-"}</div>
+              </div>
+            `).join("") : `<div style="color: var(--muted);">此餐段暫無推介資料</div>`}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".dining-tab").forEach(btn => {
+        btn.onclick = () => {
+          state.selectedMealSlot = btn.dataset.meal;
+          render();
+        };
+      });
     }
 
-    function escapeAttr(s) {
-      return String(s || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, "&quot;");
+    // =========================================================================
+    // 3. Firebase 同步模組（支援 Firestore 與 Realtime Database）
+    // =========================================================================
+    let firebasePullFn = null;
+    let firebasePushFn = null;
+
+    async function initFirebaseSync() {
+      if (!FIREBASE_CONFIG.enabled) {
+        setSyncStatus("本機模式（未啟用 Firebase）");
+        return;
+      }
+
+      try {
+        if (FIREBASE_CONFIG.mode === "firestore") {
+          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
+          const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js");
+
+          const app = initializeApp(FIREBASE_CONFIG.firestore);
+          const db = getFirestore(app);
+          const ref = doc(db, FIREBASE_CONFIG.firestore.collection, FIREBASE_CONFIG.firestore.docId);
+
+          firebasePullFn = async () => {
+            setSyncStatus("正在從 Firestore 同步...");
+            const snap = await getDoc(ref);
+            if (snap.exists()) {
+              applyTripData(snap.data(), "Firebase Firestore");
+              setSyncStatus("已同步（Firestore）");
+            } else {
+              setSyncStatus("雲端尚無文件，可按推送更新");
+            }
+          };
+
+          firebasePushFn = async (data) => {
+            setSyncStatus("正在寫入 Firestore...");
+            await setDoc(ref, data, { merge: false });
+            setSyncStatus("已推送至 Firestore");
+          };
+
+          onSnapshot(ref, (snap) => {
+            if (snap.exists()) {
+              applyTripData(snap.data(), "Firestore 即時監聽");
+              setSyncStatus("已即時同步");
+            }
+          });
+        } else {
+          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js");
+          const { getDatabase, ref: dbRef, get, set, onValue } = await import("https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js");
+
+          const app = initializeApp({ databaseURL: FIREBASE_CONFIG.rtdb.databaseURL });
+          const db = getDatabase(app);
+          const targetRef = dbRef(db, FIREBASE_CONFIG.rtdb.path);
+
+          firebasePullFn = async () => {
+            setSyncStatus("正在從 RTDB 同步...");
+            const snap = await get(targetRef);
+            if (snap.exists()) {
+              applyTripData(snap.val(), "Firebase RTDB");
+              setSyncStatus("已同步（RTDB）");
+            } else {
+              setSyncStatus("雲端節點為空，可按推送更新");
+            }
+          };
+
+          firebasePushFn = async (data) => {
+            setSyncStatus("正在寫入 RTDB...");
+            await set(targetRef, data);
+            setSyncStatus("已推送至 RTDB");
+          };
+
+          onValue(targetRef, (snap) => {
+            if (snap.exists()) {
+              applyTripData(snap.val(), "RTDB 即時監聽");
+              setSyncStatus("已即時同步");
+            }
+          });
+        }
+
+        await firebasePullFn();
+      } catch (err) {
+        console.error(err);
+        setSyncStatus("Firebase 連線失敗（使用本機快取）");
+      }
     }
 
-    Object.assign(window, {
-      selectDay,
-      returnToItinerary,
-      switchTab,
-      openPopupMap,
-      setMapZoom,
-      toggleExpandEvent,
-      openExpenseModal,
-      toggleExpenseRateField,
-      deleteEventExpense,
-      submitExpenseForm,
-      openTicketModal,
-      toggleTicketRateField,
-      submitTicketPurchase,
-      openHotelExpenseModal,
-      toggleHotelRateField,
-      submitHotelPurchase,
-      deleteHotelExpense,
-      openEventModal,
-      openInfoModal,
-      closeModal,
-      toggleBookmark
-    });
-
-    (function init() {
-      const todayStr = getLocalDateStr(new Date());
-      const todayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
-      if (todayIdx !== -1) {
-        selectedDay = todayIdx;
+    // =========================================================================
+    // 4. 事件綁定與啟動
+    // =========================================================================
+    document.getElementById("btnManualSync").onclick = async () => {
+      if (firebasePullFn) {
+        await firebasePullFn();
       } else {
-        const nextIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
-        selectedDay = nextIdx !== -1 ? nextIdx : 0;
+        const cached = loadLocalCache();
+        if (cached?.payload) {
+          applyTripData(cached.payload, "本機快取");
+          setSyncStatus("已重新載入本機快取");
+        }
       }
-      renderAll();
-      initCloudSync();
+    };
 
-      setInterval(() => {
-        if (currentTab === "itinerary") renderAll();
-      }, 60000);
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        });
+    document.getElementById("btnApplyLocal").onclick = () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
+        applyTripData(parsed, "手動編輯");
+        setSyncStatus("已套用至本機");
+      } catch (err) {
+        alert("JSON 格式有誤：" + err.message);
       }
-    })();
+    };
+
+    document.getElementById("btnPushFirebase").onclick = async () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
+        applyTripData(parsed, "手動推送");
+        if (!firebasePushFn) {
+          alert("尚未啟用 Firebase（請先將 FIREBASE_CONFIG.enabled 設為 true 並填入設定）");
+          return;
+        }
+        await firebasePushFn(parsed);
+        alert("已成功更新至 Firebase！");
+      } catch (err) {
+        alert("更新失敗：" + err.message);
+      }
+    };
+
+    const cached = loadLocalCache();
+    if (cached?.payload) {
+      applyTripData(cached.payload, "本機快取");
+    } else {
+      applyTripData(DEFAULT_TRIP_DATA, "預設範本");
+    }
+
+    initFirebaseSync();
   </script>
 </body>
 </html>
