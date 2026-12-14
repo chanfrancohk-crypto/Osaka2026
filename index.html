@@ -3624,7 +3624,8 @@
             ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填 OsakaWeb 設定</button>`
             : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
 
-        const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
+        const items = Array.isArray(d?.items) ? d.items : [];
+        const timelineHtml = items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
 
         container.innerHTML = `
           <div class="status-bar">
