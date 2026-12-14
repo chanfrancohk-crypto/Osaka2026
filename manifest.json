@@ -1,5 +1,5 @@
 {
-  "name": "2026 日本大阪關西10日9夜之旅",
+  "name": "2026 日本關西之旅",
   "short_name": "Osaka2026",
   "description": "2026年12月17日至12月26日大阪、神戶有馬六甲及京都10日9夜行程、餐飲與支出同步 PWA。",
   "start_url": "/Osaka2026/",
@@ -10,24 +10,5 @@
   "theme_color": "#1e3a8a",
   "lang": "zh-HK",
   "dir": "ltr",
-  "icons": [
-    {
-      "src": "/Osaka2026/icons/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/Osaka2026/icons/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/Osaka2026/icons/icon-512x512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+  "icons": []
 }
