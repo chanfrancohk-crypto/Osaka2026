@@ -1493,7 +1493,7 @@
             dinner: [
               { name: "黑毛和牛壽喜燒專門店（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/25 聖誕晚市約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
               { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
-              { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
+              { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
             ]
           },
           items: [
@@ -3468,11 +3468,9 @@
         return `
           <div class="info-card" style="cursor:default;">
             <div class="info-head">
-              <span class="tag">${d.day} ・ ${d.date}</span>
-              <button type="button" class="bm-jump-chip" onclick="selectDay(${dIdx})">查看當日行程 ›</button>
+              <span class="tag crimson">${escapeHtml(d.day)} ${escapeHtml(d.date)}</span>
+              <span class="info-meta" style="margin:0;font-weight:700;">${escapeHtml(d.area)}</span>
             </div>
-            <div class="info-title">${escapeHtml(d.area)}</div>
-            <div class="info-meta">🏨 ${escapeHtml(d.hotel)}</div>
             ${slotsHtml}
           </div>
         `;
@@ -3481,342 +3479,334 @@
       return filterBarHtml + daysHtml;
     }
 
-    function renderDayMealBox(dayIdx, mealKey, icon, label) {
-      const d = tripData.days[dayIdx];
-      const chosenName = getSelectedRestaurantName(dayIdx, mealKey);
-      const mealExps = getMealExpenses(dayIdx, mealKey);
-      const mealTotalHkd = mealExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+    function renderItineraryPage() {
+      const d = tripData.days[selectedDay] || tripData.days[0];
+      const dayState = getDayTemporalState(d.isoDate);
+      const stateBadgeClass = dayState === "past" ? "st-past" : (dayState === "today" ? "st-today" : "st-upcoming");
+      const stateBadgeText = dayState === "past" ? "已過日子" : (dayState === "today" ? "今日行程" : "未到日子");
 
-      const opts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
-      const matchedRes = opts.map(o => getReservationInfo(dayIdx, mealKey, o.name)).find(r => r && r.time);
+      const syncBadgeClass = cloudStatus === "online" ? "online" : "offline";
+      const syncBadgeLabel = cloudStatus === "online"
+        ? `☁️ 雲端同步 (${familyRoomId})`
+        : (cloudStatus === "unconfigured" ? "⚙️ 待填 Firebase" : "⏳ 連線中");
 
-      const displayText = chosenName || `${label}（點選揀餐廳）`;
-      const badges = [];
-      if (chosenName) badges.push(`<span class="meal-mini-tag pick">已選</span>`);
-      if (matchedRes && matchedRes.time) badges.push(`<span class="meal-mini-tag booked">⏰ ${escapeHtml(matchedRes.time)}</span>`);
-      if (mealExps.length > 0) badges.push(`<span class="meal-mini-tag paid">💲 HK$${formatMoney(mealTotalHkd)}</span>`);
-      else badges.push(`<span class="meal-mini-tag pick">+ 記帳</span>`);
-
-      return `
-        <div class="meal-box interactive-meal" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
-          <strong>${icon} ${label}</strong>
-          <div class="meal-selected-name">${escapeHtml(displayText)}</div>
-          <div class="meal-meta-row">${badges.join("")}</div>
+      const statusBarHtml = `
+        <div class="status-bar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="status-pill ${stateBadgeClass}">${stateBadgeText}</span>
+            <button type="button" class="sync-pill ${syncBadgeClass}" onclick="openRoomSettingsModal()">${escapeHtml(syncBadgeLabel)}</button>
+          </div>
+          <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入 JSON</button>
         </div>
       `;
+
+      const mealConfigs = [
+        { key: "breakfast", label: "早餐" },
+        { key: "lunch", label: "午餐" },
+        { key: "dinner", label: "晚餐" }
+      ];
+
+      const mealsHtml = mealConfigs.map(mc => {
+        const chosenName = getSelectedRestaurantName(selectedDay, mc.key);
+        const mealExps = getMealExpenses(selectedDay, mc.key);
+        const mealTotalHkd = mealExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+        const rawOpts = (d.diningOptions && Array.isArray(d.diningOptions[mc.key])) ? d.diningOptions[mc.key] : [];
+        const matchedRes = rawOpts.map(o => getReservationInfo(selectedDay, mc.key, o.name)).find(r => r && r.time);
+
+        const tagsHtml = [];
+        if (chosenName) tagsHtml.push(`<span class="meal-mini-tag pick">已選餐廳</span>`);
+        if (matchedRes && matchedRes.time) tagsHtml.push(`<span class="meal-mini-tag booked">⏰ 已訂 ${escapeHtml(matchedRes.time)}</span>`);
+        if (mealExps.length > 0) tagsHtml.push(`<span class="meal-mini-tag paid">💲 HK$${formatMoney(mealTotalHkd)}</span>`);
+        if (tagsHtml.length === 0) tagsHtml.push(`<span class="meal-mini-tag pick">點選揀餐廳／記帳</span>`);
+
+        return `
+          <div class="meal-box interactive-meal" onclick="openDayMealModal(${selectedDay}, '${mc.key}')">
+            <strong>${mc.label}</strong>
+            <div class="meal-selected-name">${escapeHtml(chosenName || "未指定餐廳（點此揀選）")}</div>
+            <div class="meal-meta-row">${tagsHtml.join("")}</div>
+          </div>
+        `;
+      }).join("");
+
+      const heroHtml = `
+        <div class="hero-card is-${dayState}">
+          <div class="hero-top">
+            <span class="hero-day">${d.day} ・ ${d.date}</span>
+            <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
+          </div>
+          <div class="hero-title">${escapeHtml(d.area)}</div>
+          <div class="hero-meals">${mealsHtml}</div>
+        </div>
+      `;
+
+      const timelineItemsHtml = d.items.map((item, idx) => renderEventCard(selectedDay, idx)).join("");
+
+      return `${statusBarHtml}${heroHtml}<div class="timeline">${timelineItemsHtml}</div>`;
     }
 
-    function render() {
-      const container = document.getElementById("appContent");
-      if (currentTab === "bookmarks") {
-        container.innerHTML = renderBookmarksPage();
-        return;
-      }
+    function renderHotelsPage() {
+      const htlHtml = tripData.hotels.map((h, hIdx) => {
+        const exps = getHotelExpenses(hIdx);
+        const isPaid = exps.length > 0;
+        const totalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
+        const origSummary = exps.map(r => formatOriginalCurrency(r)).join(" + ");
 
-      if (currentTab === "itinerary") {
-        const d = tripData.days[selectedDay];
-        const dayState = getDayTemporalState(d.isoDate);
-
-        const stHtml = dayState === "past"
-          ? `<span class="status-pill st-past">⏳ 已過期日期 (${d.isoDate})</span>`
-          : (dayState === "today"
-            ? `<span class="status-pill st-today">✨ 今日行程 (${d.isoDate})</span>`
-            : `<span class="status-pill st-upcoming">📅 即將出發 (${d.isoDate})</span>`);
-
-        const syncBadgeHtml = cloudStatus === "online"
-          ? `<button type="button" class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
-          : (cloudStatus === "unconfigured"
-            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填設定</button>`
-            : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
-
-        const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
-
-        container.innerHTML = `
-          <div class="status-bar">
-            ${stHtml}
-            ${syncBadgeHtml}
-          </div>
-          <div class="hero-card is-${dayState}">
-            <div class="hero-top">
-              <span class="hero-day">${d.day} ・ ${d.date}</span>
-              <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
+        return `
+          <div class="info-card" onclick="openHotelExpenseModal(${hIdx})">
+            <div class="info-head">
+              <span class="tag">${escapeHtml(h.dayLabel || `Day ${h.dayNum}`)} ・ ${escapeHtml(h.dates)}</span>
+              <span class="tag ${isPaid ? "green" : "crimson"}">
+                ${isPaid ? `✅ 已付款 (${origSummary || "HK$" + formatMoney(totalHkd)})` : "⏳ 待付款 / 未入帳"}
+              </span>
             </div>
-            <div class="hero-title">${escapeHtml(d.area)}</div>
-            <div class="hero-meals">
-              ${renderDayMealBox(selectedDay, "breakfast", "🌅", "早餐")}
-              ${renderDayMealBox(selectedDay, "lunch", "🥪", "午餐")}
-              ${renderDayMealBox(selectedDay, "dinner", "🥩", "晚餐")}
-            </div>
-          </div>
-          <div class="timeline">${timelineHtml}</div>
-        `;
-      } else if (currentTab === "hotels") {
-        const hotelsList = Array.isArray(tripData && tripData.hotels) && tripData.hotels.length > 0
-          ? tripData.hotels
-          : (Array.isArray(DEFAULT_TRIP_DATA.hotels) ? DEFAULT_TRIP_DATA.hotels : []);
-
-        if (hotelsList.length === 0) {
-          container.innerHTML = `
-            <div class="info-card" style="text-align:center;padding:24px 16px;cursor:default;">
-              <div class="info-title">暫時未有住宿資料</div>
-              <div class="info-meta">請檢查雲端行程資料或重新匯入行程 JSON。</div>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = hotelsList.map((h, hIdx) => {
-          const safeHotel = h || {};
-          const hExps = getHotelExpenses(hIdx);
-          const isPaid = hExps.length > 0;
-          const paidHkd = hExps.reduce((s, r) => s + computeHkdAmount(r), 0);
-          const paidOrigStr = hExps.map(r => formatOriginalCurrency(r)).join(" ＋ ");
-          const hotelName = safeHotel.name || "未命名住宿";
-          const hotelDates = safeHotel.dates || "";
-          const hotelAddr = safeHotel.addr || "";
-          const hotelTel = safeHotel.tel || "";
-          const hotelTime = safeHotel.time || "";
-          const hotelNote = safeHotel.note || "";
-
-          return `
-            <div class="info-card" style="${isPaid ? "border-color:rgba(5,150,105,0.45);" : ""}" onclick="openHotelExpenseModal(${hIdx})">
-              <div class="info-head">
-                <span class="tag">${escapeHtml(hotelDates)}</span>
-                <div style="display:flex;gap:6px;align-items:center;" onclick="event.stopPropagation()">
-                  <button type="button" class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
-                    ${isPaid ? `✅ 已付款 (HK$${formatMoney(paidHkd)})` : "💳 未付款・登記金額"}
-                  </button>
-                  <button type="button" class="mini-map-btn" onclick="openPopupMap('${escapeAttr(hotelName)}', '${escapeAttr(hotelName)}')">📍 地圖</button>
-                </div>
-              </div>
-              <div class="info-title">${escapeHtml(hotelName)}</div>
-              <div class="info-meta">📍 ${escapeHtml(hotelAddr)}</div>
-              <div class="info-meta">📞 ${escapeHtml(hotelTel)} ｜ 🕒 ${escapeHtml(hotelTime)}</div>
-              ${isPaid ? `<div class="tl-exp-chips"><span class="exp-mini-chip">✅ 已計入支出總覽：${escapeHtml(paidOrigStr)}（折合 HK$${formatMoney(paidHkd)}）</span></div>` : ""}
-              <div class="info-box">${escapeHtml(hotelNote)}</div>
-            </div>
-          `;
-        }).join("");
-      } else if (currentTab === "food") {
-        container.innerHTML = renderDiningPage();
-      } else if (currentTab === "tickets") {
-        const allExpObj = getAllExpenses();
-        let allRecords = [];
-        Object.keys(allExpObj).forEach(k => {
-          const arr = Array.isArray(allExpObj[k]) ? allExpObj[k] : [];
-          arr.forEach(r => {
-            let dayNum = r.dayNum;
-            let dayLabel = r.dayLabel;
-            let eventTitle = r.eventTitle;
-            if (!dayNum || !dayLabel) {
-              const parts = String(k).split("__");
-              const foundDayIdx = tripData.days.findIndex(d => d.isoDate === parts[0]);
-              const foundItemIdx = parseInt(parts[2], 10);
-              if (foundDayIdx !== -1) {
-                const dObj = tripData.days[foundDayIdx];
-                dayNum = dObj.dayNum;
-                dayLabel = `${dObj.day} (${dObj.date})`;
-                if (!eventTitle && dObj.items && dObj.items[foundItemIdx]) {
-                  eventTitle = dObj.items[foundItemIdx].title;
-                }
-              } else {
-                dayNum = 99;
-                dayLabel = "其他日期";
-              }
-            }
-            allRecords.push({
-              ...r,
-              key: k,
-              dayNum,
-              dayLabel,
-              eventTitle: eventTitle || ""
-            });
-          });
-        });
-
-        const totalHkdSum = allRecords.reduce((s, r) => s + computeHkdAmount(r), 0);
-        const totalJpyOrig = allRecords.filter(r => r.currency === "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
-        const totalHkdOrig = allRecords.filter(r => (r.currency || "HKD") === "HKD").reduce((s, r) => s + (Number(r.amount) || 0), 0);
-
-        const groupedMap = new Map();
-        allRecords.forEach(r => {
-          const gKey = `${r.dayNum}__${r.dayLabel}`;
-          if (!groupedMap.has(gKey)) {
-            groupedMap.set(gKey, { dayNum: r.dayNum, dayLabel: r.dayLabel, items: [] });
-          }
-          groupedMap.get(gKey).items.push(r);
-        });
-        const groupedDays = Array.from(groupedMap.values()).sort((a, b) => a.dayNum - b.dayNum);
-
-        const heroSummaryHtml = `
-          <div class="hero-card is-today" style="border-left-color:var(--green);">
-            <div class="hero-top">
-              <span class="hero-day" style="color:var(--green);">💰 全行程支出總覽（按輸入時匯率換算）</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入行程 JSON</button>
-                <button type="button" class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="openRoomSettingsModal()">
-                  ${cloudStatus === "online" ? `☁️ 房間：${escapeHtml(familyRoomId)}` : "⚙️ 雲端設定"}
-                </button>
-              </div>
-            </div>
-            <div class="hero-title" style="font-size:22px;color:var(--green);margin:8px 0 4px;">
-              支出總額 (港元)：HK$${formatMoney(totalHkdSum)}
-            </div>
-            <div class="info-meta">
-              共 ${allRecords.length} 筆支出明細（原幣累計：日元 ¥${formatMoney(totalJpyOrig)} ＋ 港元 HK$${formatMoney(totalHkdOrig)}）
+            <div class="info-title">${escapeHtml(h.name)}</div>
+            <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
+            <div class="info-meta">📞 ${escapeHtml(h.tel)} ・ 🕒 ${escapeHtml(h.time)}</div>
+            <div class="info-box">${escapeHtml(h.note)}</div>
+            <div class="tl-foot">
+              <span class="open-detail-hint">${isPaid ? `折合 HK$${formatMoney(totalHkd)}（點此管理／補記） ›` : "點此輸入房費（轉為已付款並計入支出總覽） ›"}</span>
+              <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
             </div>
           </div>
         `;
+      }).join("");
 
-        const dayGroupsHtml = groupedDays.length > 0
-          ? groupedDays.map(g => {
-              const daySubHkd = g.items.reduce((s, r) => s + computeHkdAmount(r), 0);
-              const linesHtml = g.items.map(r => {
-                const origDisp = formatOriginalCurrency(r);
-                const hkdEq = computeHkdAmount(r);
-                const rateNote = r.currency === "JPY"
-                  ? `<span style="font-size:11px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
-                  : "";
-                const evHint = r.eventTitle ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
-                return `
-                  <div class="exp-list-item" style="align-items:flex-start;">
-                    <div>
-                      <div>
-                        <span class="tag green" style="margin-right:5px;">${escapeHtml(r.category)}</span>
-                        <strong>${escapeHtml(r.title)}</strong>
-                      </div>
-                      ${evHint}
-                    </div>
-                    <div style="text-align:right;flex-shrink:0;">
-                      <div style="font-weight:800;color:var(--text);">${origDisp}</div>
-                      ${rateNote}
-                    </div>
-                  </div>
-                `;
-              }).join("");
+      const luggageCard = `
+        <div class="info-card" style="border-left:4px solid var(--gold);cursor:default;">
+          <div class="info-head"><span class="tag warn">🧳 黑貓宅急便行李接力</span></div>
+          <div class="info-title">12/20 晚 ➔ 12/22 京都市區領回</div>
+          <div class="info-box">• 12/20 (Day 4 晚)：於大阪哈頓西梅田飯店前台寄 3 件大行李往「京都蒙特利酒店」，指定 12/22 送達。
+• 12/21–12/22 (Day 5–6)：輕裝往神戶三宮及有馬溫泉泡湯／六甲山滑雪，背包可暫存有馬御苑前台至 12:30 接駁車前取回。
+• 12/22 (Day 6 晚)：入住京都蒙特利酒店領取 3 件大行李；12/26 (Day 10) 回程不寄黑貓，自攜行李搭特急 Haruka 往關西機場。</div>
+        </div>
+      `;
 
+      return htlHtml + luggageCard;
+    }
+
+    function renderFoodPage() {
+      const rules = tripData.dietaryRules || DEFAULT_TRIP_DATA.dietaryRules;
+      const limitText = rules.dinnerBudgetLimitPerPersonJPY || 6000;
+      const ruleBanner = `
+        <div class="info-card" style="border-left:4px solid var(--crimson);cursor:default;">
+          <div class="info-head"><span class="tag crimson">🦀 全團飲食鐵律：嚴格不吃蟹</span></div>
+          <div class="info-meta">• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。</div>
+          <div class="info-meta">• 避免餐廳：溫野菜、壽司郎；午餐順路輕食為主，晚餐每人預算上限 JP¥${limitText}。</div>
+        </div>
+      `;
+      const cards = tripData.food.map(f => `
+        <div class="info-card" onclick="openPopupMap('${escapeAttr(f.name)}', '${escapeAttr(f.name)}')">
+          <div class="info-head">
+            <span class="tag warn">${escapeHtml(f.day)}</span>
+            <span class="tag green">${escapeHtml(f.price)}</span>
+          </div>
+          <div class="info-title">${escapeHtml(f.name)}</div>
+          <div class="info-meta">🍽️ 推介：${escapeHtml(f.dish)}</div>
+          <div class="info-box">${escapeHtml(f.note)}</div>
+          <div class="tl-foot">
+            <span class="open-detail-hint">點擊查看位置 ›</span>
+            <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(f.name)}', '${escapeAttr(f.name)}')">📍 地圖</button>
+          </div>
+        </div>
+      `).join("");
+      return ruleBanner + cards;
+    }
+
+    function renderTicketsPage() {
+      const allMap = getAllExpenses();
+      const flatRecords = [];
+      Object.keys(allMap).forEach(key => {
+        const arr = Array.isArray(allMap[key]) ? allMap[key] : [];
+        arr.forEach(r => {
+          flatRecords.push({ ...r, _key: key });
+        });
+      });
+
+      const totalHkd = flatRecords.reduce((sum, r) => sum + computeHkdAmount(r), 0);
+      const totalJpyOrig = flatRecords.filter(r => r.currency === "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalHkdOrig = flatRecords.filter(r => r.currency !== "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const currentRate = getSavedJpyRate();
+
+      const byCategory = {};
+      EXPENSE_CATEGORIES.forEach(c => { byCategory[c] = 0; });
+      flatRecords.forEach(r => {
+        const c = EXPENSE_CATEGORIES.includes(r.category) ? r.category : "其他";
+        byCategory[c] += computeHkdAmount(r);
+      });
+
+      const byDay = {};
+      flatRecords.forEach(r => {
+        const lbl = r.dayLabel || `Day ${r.dayNum || "?"}`;
+        byDay[lbl] = (byDay[lbl] || 0) + computeHkdAmount(r);
+      });
+
+      const summaryCard = `
+        <div class="info-card" style="border-left:4px solid var(--green);cursor:default;">
+          <div class="info-head">
+            <span class="tag green">💰 旅遊總支出統計</span>
+            <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入 JSON</button>
+          </div>
+          <div class="info-title" style="font-size:20px;color:var(--green);">折合總支出：HK$${formatMoney(totalHkd)}</div>
+          <div class="info-meta">• 原始日元累計：¥${formatMoney(totalJpyOrig)} ・ 原始港元累計：HK$${formatMoney(totalHkdOrig)}</div>
+          <div class="info-meta">• 預設日元匯率：1 JPY = ${currentRate} HKD</div>
+          <div class="info-box"><strong>按類別折合港元：</strong>
+${EXPENSE_CATEGORIES.map(c => `• ${c}：HK$${formatMoney(byCategory[c] || 0)}`).join("\n")}</div>
+          ${Object.keys(byDay).length > 0 ? `<div class="info-box"><strong>按日子折合港元：</strong>
+${Object.keys(byDay).map(dl => `• ${dl}：HK$${formatMoney(byDay[dl])}`).join("\n")}</div>` : ""}
+        </div>
+      `;
+
+      const recordsHtml = flatRecords.length > 0
+        ? `
+          <div class="info-card" style="cursor:default;">
+            <div class="info-head"><span class="tag">🧾 逐筆支出明細 (${flatRecords.length} 筆)</span></div>
+            ${flatRecords.slice().reverse().map(r => {
+              const orig = formatOriginalCurrency(r);
+              const hkdEq = computeHkdAmount(r);
+              const rateNote = r.currency === "JPY" ? `（匯率 ${r.rate} ➔ HK$${formatMoney(hkdEq)}）` : "";
               return `
-                <div class="info-card" style="cursor:default;">
-                  <div class="info-head">
-                    <span class="tag">${escapeHtml(g.dayLabel)}</span>
-                    <span class="tag green">當日折合：HK$${formatMoney(daySubHkd)}</span>
+                <div class="exp-list-item">
+                  <div>
+                    <span class="tag green" style="margin-right:4px;">${escapeHtml(r.category)}</span>
+                    <strong>${escapeHtml(r.title)}</strong>
+                    <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(r.dayLabel || "")} ${r.eventTitle ? "・" + escapeHtml(r.eventTitle) : ""}${rateNote}</div>
                   </div>
-                  <div style="margin-top:8px;">${linesHtml}</div>
+                  <div style="font-weight:800;color:var(--green);white-space:nowrap;">${orig}</div>
                 </div>
               `;
-            }).join("")
-          : `
-            <div class="info-card" style="text-align:center;padding:24px 16px;cursor:default;">
-              <div class="info-title">暫時未有任何支出記錄</div>
-              <div class="info-meta">喺「每日時間軸」任何 Event 卡片頂部撳「💲」，揀選日元或港元並輸入金額即可記帳，呢度會自動按匯率合計成港元總額。</div>
-            </div>
-          `;
+            }).join("")}
+          </div>
+        `
+        : `<div class="info-card" style="cursor:default;"><div class="info-meta">尚未有任何支出記錄。可喺時間軸任何 Event 撳「💲」、喺「🎫 未購票」輸入購票金額，或喺「🏨 住宿行李」登記房費。</div></div>`;
 
-        container.innerHTML = heroSummaryHtml + dayGroupsHtml;
-      }
+      const refTicketsHtml = tripData.tickets.map(t => `
+        <div class="info-card" style="cursor:default;">
+          <div class="info-head">
+            <span class="tag">${escapeHtml(t.cat)}</span>
+            <span class="tag green">${escapeHtml(t.cost)}</span>
+          </div>
+          <div class="info-title">${escapeHtml(t.name)}</div>
+          <div class="info-box">${escapeHtml(t.note)}</div>
+        </div>
+      `).join("");
+
+      return summaryCard + recordsHtml + refTicketsHtml;
     }
 
     function renderAll() {
       updateHeaderBadge();
       initDayScroller();
-      render();
+      const content = document.getElementById("appContent");
+      if (currentTab === "bookmarks") content.innerHTML = renderBookmarksPage();
+      else if (currentTab === "hotels") content.innerHTML = renderHotelsPage();
+      else if (currentTab === "food") content.innerHTML = renderDiningPage();
+      else if (currentTab === "tickets") content.innerHTML = renderTicketsPage();
+      else content.innerHTML = renderItineraryPage();
     }
 
-    document.getElementById("btnMyBookmarks").addEventListener("click", () => {
-      if (currentTab === "bookmarks") {
-        switchTab("itinerary", document.querySelector('[data-nav="itinerary"]'));
-      } else {
-        switchTab("bookmarks", null);
+    function goToCurrentTime() {
+      const now = new Date();
+      const todayStr = getLocalDateStr(now);
+      const dayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
+      if (dayIdx === -1) {
+        selectDay(0);
+        showToast("目前不在 12/17–12/26 旅程日期內，已顯示 Day 1");
+        return;
       }
-    });
 
-    document.getElementById("btnGoNow").addEventListener("click", () => {
-      const todayStr = getLocalDateStr(new Date());
-      let targetDayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
-      if (targetDayIdx === -1) {
-        const upcomingIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
-        targetDayIdx = upcomingIdx !== -1 ? upcomingIdx : 0;
+      const day = tripData.days[dayIdx];
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      let targetIdx = 0;
+
+      for (let i = 0; i < day.items.length; i++) {
+        const range = parseTimeRange(day.items[i].time);
+        if (range && nowMin >= range.startMin && nowMin <= range.endMin) {
+          targetIdx = i;
+          break;
+        }
+        if (range && nowMin > range.endMin) {
+          targetIdx = Math.min(i + 1, day.items.length - 1);
+        }
       }
-      const d = tripData.days[targetDayIdx];
-      let targetItemIdx = d.items.findIndex(it => getEventTemporalState(d.isoDate, it.time) !== "past");
-      if (targetItemIdx === -1) targetItemIdx = 0;
-      selectDay(targetDayIdx, targetItemIdx);
-      showToast(`⏱️ 已定位至 ${d.day} 當前／下一個行程`);
-    });
 
-    function escapeHtml(s) {
-      return String(s || "")
+      selectDay(dayIdx, targetIdx);
+      showToast(`⏱️ 已定位至 ${day.day}・${day.items[targetIdx].time}`);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(s) {
-      return String(s || "")
+    function escapeAttr(str) {
+      return String(str || "")
         .replace(/\\/g, "\\\\")
         .replace(/'/g, "\\'")
         .replace(/"/g, "&quot;");
     }
 
-    Object.assign(window, {
-      selectDay,
-      returnToItinerary,
-      switchTab,
-      setDiningFilter,
-      openPopupMap,
-      setMapZoom,
-      toggleExpandEvent,
-      openExpenseModal,
-      toggleExpenseRateField,
-      deleteEventExpense,
-      submitExpenseForm,
-      openTicketModal,
-      toggleTicketRateField,
-      submitTicketPurchase,
-      openHotelExpenseModal,
-      toggleHotelRateField,
-      submitHotelPurchase,
-      deleteHotelExpense,
-      openDayMealModal,
-      pickRestaurantForDayMeal,
-      saveCustomMealName,
-      toggleMealRateField,
-      submitMealExpense,
-      deleteMealExpense,
-      openDiningRestaurantPopup,
-      promptReserveTimeOnCard,
-      confirmCardReservationTime,
-      clearCardReservationTime,
-      saveReservationFromPopup,
-      openItineraryImportModal,
-      handleItineraryFileSelect,
-      copyCurrentTripJson,
-      submitItineraryImport,
-      openRoomSettingsModal,
-      saveFamilyRoomCode,
-      openEventModal,
-      closeModal,
-      toggleBookmark
+    document.getElementById("btnGoNow").addEventListener("click", goToCurrentTime);
+    document.getElementById("btnMyBookmarks").addEventListener("click", () => {
+      currentTab = currentTab === "bookmarks" ? "itinerary" : "bookmarks";
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === currentTab);
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    (function init() {
-      const todayStr = getLocalDateStr(new Date());
-      const todayIdx = tripData.days.findIndex(d => d.isoDate === todayStr);
-      if (todayIdx !== -1) {
-        selectedDay = todayIdx;
-      } else {
-        const nextIdx = tripData.days.findIndex(d => d.isoDate >= todayStr);
-        selectedDay = nextIdx !== -1 ? nextIdx : 0;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("detailModal");
+        closeModal("mapModal");
+        closeModal("expenseModal");
       }
-      renderAll();
-      initCloudSync();
+    });
 
-      setInterval(() => {
-        if (currentTab === "itinerary") renderAll();
-      }, 60000);
-    })();
+    window.switchTab = switchTab;
+    window.selectDay = selectDay;
+    window.returnToItinerary = returnToItinerary;
+    window.setDiningFilter = setDiningFilter;
+    window.openPopupMap = openPopupMap;
+    window.setMapZoom = setMapZoom;
+    window.toggleExpandEvent = toggleExpandEvent;
+    window.openExpenseModal = openExpenseModal;
+    window.toggleExpenseRateField = toggleExpenseRateField;
+    window.submitExpenseForm = submitExpenseForm;
+    window.deleteEventExpense = deleteEventExpense;
+    window.openTicketModal = openTicketModal;
+    window.toggleTicketRateField = toggleTicketRateField;
+    window.submitTicketPurchase = submitTicketPurchase;
+    window.openHotelExpenseModal = openHotelExpenseModal;
+    window.toggleHotelRateField = toggleHotelRateField;
+    window.submitHotelPurchase = submitHotelPurchase;
+    window.deleteHotelExpense = deleteHotelExpense;
+    window.openDayMealModal = openDayMealModal;
+    window.pickRestaurantForDayMeal = pickRestaurantForDayMeal;
+    window.saveCustomMealName = saveCustomMealName;
+    window.toggleMealRateField = toggleMealRateField;
+    window.submitMealExpense = submitMealExpense;
+    window.deleteMealExpense = deleteMealExpense;
+    window.openDiningRestaurantPopup = openDiningRestaurantPopup;
+    window.promptReserveTimeOnCard = promptReserveTimeOnCard;
+    window.confirmCardReservationTime = confirmCardReservationTime;
+    window.clearCardReservationTime = clearCardReservationTime;
+    window.saveReservationFromPopup = saveReservationFromPopup;
+    window.openEventModal = openEventModal;
+    window.toggleBookmark = toggleBookmark;
+    window.openItineraryImportModal = openItineraryImportModal;
+    window.handleItineraryFileSelect = handleItineraryFileSelect;
+    window.copyCurrentTripJson = copyCurrentTripJson;
+    window.submitItineraryImport = submitItineraryImport;
+    window.openRoomSettingsModal = openRoomSettingsModal;
+    window.saveFamilyRoomCode = saveFamilyRoomCode;
+    window.closeModal = closeModal;
+
+    renderAll();
+    initCloudSync();
   </script>
 </body>
 </html>
