@@ -1,9 +1,8 @@
-const CACHE_NAME = 'osaka2026-pwa-v3';
+const CACHE_NAME = 'osaka2026-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.svg'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
