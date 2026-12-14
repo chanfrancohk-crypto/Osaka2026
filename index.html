@@ -343,6 +343,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-wrap: wrap;
     }
     .expense-btn {
       border: 1px solid rgba(5, 150, 105, 0.35);
@@ -444,6 +445,90 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* Inline Accordion Expand Drawer inside Timeline Card */
+    .tl-expand-panel {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      cursor: default;
+    }
+    .tl-item.is-expanded .tl-expand-panel {
+      display: block;
+    }
+    .inline-sec {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .inline-sec.traffic { border-left: 3.5px solid var(--teal); }
+    .inline-sec.tip { border-left: 3.5px solid var(--gold); }
+    .inline-sec-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .inline-sec.traffic .inline-sec-lbl { color: var(--teal); }
+    .inline-sec.tip .inline-sec-lbl { color: var(--gold); }
+    .inline-sec-txt { white-space: pre-line; line-height: 1.48; }
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .inline-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inline-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .inline-btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+    .inline-btn.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    /* Map Zoom Bar */
+    .map-zoom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .map-zoom-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .map-zoom-btns {
+      display: flex;
+      gap: 5px;
+    }
+    .zoom-chip {
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-chip.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
     }
 
     /* Generic Cards (Hotels / Food / Tickets / Bookmarks) */
@@ -694,8 +779,8 @@
         <span>2026/12/17 – 12/26 ・ 2成人+1少年</span>
       </div>
       <div class="header-btns">
-        <button class="hdr-btn" id="btnMyBookmarks">🔖 我的書籤 (<span id="bmCountBadge">0</span>)</button>
-        <button class="hdr-btn" id="btnGoNow">⏱️ 現在</button>
+        <button type="button" class="hdr-btn" id="btnMyBookmarks">🔖 我的書籤 (<span id="bmCountBadge">0</span>)</button>
+        <button type="button" class="hdr-btn" id="btnGoNow">⏱️ 現在</button>
       </div>
     </div>
     <div id="dayScroller" class="day-scroller"></div>
@@ -704,10 +789,10 @@
   <main class="container" id="appContent"></main>
 
   <nav class="bottom-bar">
-    <button class="nav-btn active" data-nav="itinerary" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
-    <button class="nav-btn" data-nav="hotels" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
-    <button class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
-    <button class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
+    <button type="button" class="nav-btn active" data-nav="itinerary" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
+    <button type="button" class="nav-btn" data-nav="hotels" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
+    <button type="button" class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
+    <button type="button" class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
   </nav>
 
   <!-- Event Detail Bottom Sheet Modal -->
@@ -719,7 +804,7 @@
           <span class="tag" id="modalTime"></span>
           <h2 class="sheet-title" id="modalTitle"></h2>
         </div>
-        <button class="sheet-close" onclick="closeModal('detailModal')">✕</button>
+        <button type="button" class="sheet-close" onclick="closeModal('detailModal')">✕</button>
       </div>
       <div id="modalBody"></div>
       <div class="sheet-actions" id="modalActions"></div>
@@ -735,14 +820,22 @@
           <span class="tag green">📍 彈出式地圖</span>
           <h2 class="sheet-title" id="mapModalTitle">地點地圖</h2>
         </div>
-        <button class="sheet-close" onclick="closeModal('mapModal')">✕</button>
+        <button type="button" class="sheet-close" onclick="closeModal('mapModal')">✕</button>
+      </div>
+      <div class="map-zoom-bar">
+        <span class="map-zoom-label" id="mapZoomStatus">🔍 縮放級別：近距街道 (17x)</span>
+        <div class="map-zoom-btns">
+          <button type="button" class="zoom-chip" data-z="15" onclick="setMapZoom(15)">15x 區域</button>
+          <button type="button" class="zoom-chip active" data-z="17" onclick="setMapZoom(17)">17x 街道</button>
+          <button type="button" class="zoom-chip" data-z="18" onclick="setMapZoom(18)">18x 貼近</button>
+        </div>
       </div>
       <div class="map-box">
         <iframe id="mapIframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
       </div>
       <div class="sheet-actions">
         <a class="btn-action btn-map" id="mapExternalBtn" href="#" target="_blank" rel="noopener">🧭 於外部 Google Maps 開啟</a>
-        <button class="btn-action btn-close" onclick="closeModal('mapModal')">關閉地圖</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('mapModal')">關閉地圖</button>
       </div>
     </div>
   </div>
@@ -756,7 +849,7 @@
           <span class="tag green">💲 Event 支出記錄</span>
           <h2 class="sheet-title" id="expModalTitle">新增支出</h2>
         </div>
-        <button class="sheet-close" onclick="closeModal('expenseModal')">✕</button>
+        <button type="button" class="sheet-close" onclick="closeModal('expenseModal')">✕</button>
       </div>
       <div id="expModalContent"></div>
     </div>
@@ -775,9 +868,8 @@
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
     const JPY_RATE_KEY = "osaka2026_jpy_to_hkd_rate_v1";
     const EXPENSE_CATEGORIES = ["餐飲", "交通", "門票", "購物", "住宿/行李", "其他"];
-    const DEFAULT_JPY_RATE = 0.052; // 1 JPY = 0.052 HKD (即 100 JPY ≈ 5.2 HKD)
-    // OsakaWeb firebaseConfig (專案：Osaka20261217)
-    // =========================================================================
+    const DEFAULT_JPY_RATE = 0.052;
+
     const USER_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCvEzMqYjuRirERbWfK0bVvdXOMmbicbWk",
       authDomain: "osaka20261217.firebaseapp.com",
@@ -799,7 +891,7 @@
     let auth = null;
     let currentUser = null;
     let unsubscribeCloud = null;
-    let cloudStatus = "connecting"; // 'connecting' | 'online' | 'offline' | 'unconfigured'
+    let cloudStatus = "connecting";
 
     const DEFAULT_TRIP_DATA = {
       days: [
@@ -1203,6 +1295,48 @@
       ]
     };
 
+    function enrichTripDataWithDefaults(data) {
+      if (!isValidTripData(data)) return { data, mutated: false };
+      let mutated = false;
+      const defaultDays = DEFAULT_TRIP_DATA.days || [];
+
+      data.days.forEach((d, dIdx) => {
+        const refDay = defaultDays[dIdx] || defaultDays.find(rd => rd.isoDate === d.isoDate || rd.dayNum === d.dayNum);
+        if (!Array.isArray(d.items)) return;
+
+        d.items.forEach((it, iIdx) => {
+          if (!it.ticketInfo && refDay && Array.isArray(refDay.items)) {
+            const matchByTitle = refDay.items.find(ri => ri.title === it.title && ri.ticketInfo);
+            const matchByIdx = refDay.items[iIdx] && refDay.items[iIdx].ticketInfo ? refDay.items[iIdx] : null;
+            const picked = matchByTitle || matchByIdx;
+            if (picked && picked.ticketInfo) {
+              it.ticketInfo = picked.ticketInfo;
+              mutated = true;
+            }
+          }
+        });
+      });
+
+      const defaultHotels = DEFAULT_TRIP_DATA.hotels || [];
+      data.hotels.forEach((h, hIdx) => {
+        const refH = defaultHotels[hIdx] || defaultHotels.find(rh => rh.name === h.name);
+        if (!h.id && refH && refH.id) {
+          h.id = refH.id;
+          mutated = true;
+        }
+        if (!h.dayNum && refH && refH.dayNum) {
+          h.dayNum = refH.dayNum;
+          mutated = true;
+        }
+        if (!h.dayLabel && refH && refH.dayLabel) {
+          h.dayLabel = refH.dayLabel;
+          mutated = true;
+        }
+      });
+
+      return { data, mutated };
+    }
+
     function isValidTripData(data) {
       return Boolean(
         data &&
@@ -1229,7 +1363,7 @@
       const amt = Number(record && record.amount) || 0;
       const cur = (record && record.currency) || "HKD";
       if (cur === "JPY") {
-        const rate = Number(record && record.rate) > 0 ? Number(record.rate) : getSavedJpyRate();
+        const rate = Number(record && record.rate) > 0 ? Number(record && record.rate) : getSavedJpyRate();
         return amt * rate;
       }
       return amt;
@@ -1249,7 +1383,8 @@
         const raw = localStorage.getItem(TRIP_CACHE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        return isValidTripData(parsed) ? parsed : null;
+        if (!isValidTripData(parsed)) return null;
+        return enrichTripDataWithDefaults(parsed).data;
       } catch (e) {
         return null;
       }
@@ -1265,6 +1400,9 @@
     let currentTab = "itinerary";
     let selectedDay = 0;
     let activeExpenseTarget = null;
+    let expandedEvents = new Set();
+    let activeMapQuery = "";
+    let activeMapZoom = 17;
 
     function makeEventKey(dayIdx, itemIdx) {
       const d = tripData.days[dayIdx];
@@ -1315,7 +1453,6 @@
       );
     }
 
-    // Firestore document storing itinerary + bookmarks + expenses for the family room
     function getSharedDocRef() {
       if (!db) return null;
       return doc(db, "artifacts", appId, "public", "data", "osaka2026_shared_trips", familyRoomId);
@@ -1368,10 +1505,14 @@
             try {
               const parsedTrip = JSON.parse(data.itineraryJson);
               if (isValidTripData(parsedTrip)) {
-                tripData = parsedTrip;
-                saveCachedTripData(parsedTrip);
+                const { data: enriched, mutated } = enrichTripDataWithDefaults(parsedTrip);
+                tripData = enriched;
+                saveCachedTripData(enriched);
                 if (selectedDay >= tripData.days.length) selectedDay = 0;
                 changed = true;
+                if (mutated) {
+                  pushStateToCloud({ includeItinerary: true });
+                }
               }
             } catch (e) {}
           }
@@ -1400,7 +1541,6 @@
             renderExpenseModalContent();
           }
         } else {
-          // First time in this Firestore room: seed default itinerary, bookmarks & expenses
           pushStateToCloud({ includeItinerary: true });
         }
         renderAll();
@@ -1448,8 +1588,9 @@
           showToast("❌ JSON 格式不符：必須包含 days、hotels 及 food 陣列");
           return false;
         }
-        tripData = parsed;
-        saveCachedTripData(parsed);
+        const { data: enriched } = enrichTripDataWithDefaults(parsed);
+        tripData = enriched;
+        saveCachedTripData(enriched);
         selectedDay = 0;
         renderAll();
         const synced = await pushStateToCloud({ includeItinerary: true });
@@ -1580,9 +1721,9 @@
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-map" onclick="copyCurrentTripJson()">📋 複製現有 JSON 範本</button>
-        <button class="btn-action btn-exp" onclick="submitItineraryImport()">📤 上載並同步至 Firestore</button>
-        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+        <button type="button" class="btn-action btn-map" onclick="copyCurrentTripJson()">📋 複製現有 JSON 範本</button>
+        <button type="button" class="btn-action btn-exp" onclick="submitItineraryImport()">📤 上載並同步至 Firestore</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
     };
@@ -1641,9 +1782,9 @@
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-exp" onclick="saveFamilyRoomCode()">💾 套用房間碼</button>
-        <button class="btn-action btn-bm" onclick="closeModal('detailModal'); openItineraryImportModal()">📥 匯入新行程 JSON</button>
-        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+        <button type="button" class="btn-action btn-exp" onclick="saveFamilyRoomCode()">💾 套用房間碼</button>
+        <button type="button" class="btn-action btn-bm" onclick="closeModal('detailModal'); openItineraryImportModal()">📥 匯入新行程 JSON</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
     };
@@ -1803,7 +1944,7 @@
           state === "today" ? "today" : ""
         ].filter(Boolean).join(" ");
         return `
-          <button class="${cls}" onclick="selectDay(${idx})">
+          <button type="button" class="${cls}" onclick="selectDay(${idx})">
             <div>${d.day}</div>
             <div class="day-pill-sub">${d.date.split(" ")[0]}</div>
           </button>
@@ -1819,42 +1960,74 @@
       if (itBtn) itBtn.classList.add("active");
       renderAll();
 
-      const pill = document.getElementById("dayScroller").children[idx];
-      if (pill) pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const activePill = document.querySelector("#dayScroller .day-pill.active");
+      if (activePill) activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 
       if (scrollToItemIdx !== null) {
         setTimeout(() => {
-          const cardEl = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
-          if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 120);
+          const target = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
     function returnToItinerary() {
-      const itBtn = document.querySelector('[data-nav="itinerary"]');
-      switchTab("itinerary", itBtn);
-    }
-
-    function switchTab(tab, btn) {
-      currentTab = tab;
+      currentTab = "itinerary";
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      const itBtn = document.querySelector('[data-nav="itinerary"]');
+      if (itBtn) itBtn.classList.add("active");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openPopupMap(query, label) {
+    function switchTab(tab, btnEl) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPopupMap(query, label, zoom = 17) {
       const q = String(query || label || "Osaka").trim();
       const titleEl = document.getElementById("mapModalTitle");
-      const iframe = document.getElementById("mapIframe");
       const extBtn = document.getElementById("mapExternalBtn");
 
+      activeMapQuery = q;
+      activeMapZoom = zoom;
       titleEl.textContent = label || q;
-      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
       extBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      applyMapEmbedZoom(zoom);
       document.getElementById("mapModal").classList.add("open");
+    }
+
+    function applyMapEmbedZoom(z) {
+      const iframe = document.getElementById("mapIframe");
+      const statusEl = document.getElementById("mapZoomStatus");
+      if (!iframe || !activeMapQuery) return;
+      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(activeMapQuery)}&t=&z=${z}&ie=UTF8&iwloc=&output=embed`;
+      const desc = z >= 18 ? "極近建築" : (z >= 17 ? "近距街道" : "較廣區域");
+      if (statusEl) statusEl.textContent = `🔍 縮放級別：${desc} (${z}x)`;
+      document.querySelectorAll("#mapModal .zoom-chip").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.z) === Number(z));
+      });
+    }
+
+    function setMapZoom(z) {
+      activeMapZoom = z;
+      applyMapEmbedZoom(z);
+    }
+
+    function toggleExpandEvent(dayIdx, itemIdx) {
+      const key = makeEventKey(dayIdx, itemIdx);
+      if (expandedEvents.has(key)) {
+        expandedEvents.delete(key);
+      } else {
+        expandedEvents.add(key);
+      }
+      renderAll();
     }
 
     function openExpenseModal(dayIdx, itemIdx) {
@@ -1896,7 +2069,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
                   <span style="font-weight:800;color:var(--green);">${origDisp}</span>
-                  <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
+                  <button type="button" class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
                 </div>
               </div>
             `;
@@ -1941,10 +2114,10 @@
               <input id="expRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
             </div>
           </div>
-          <button class="btn-action btn-exp" style="width:100%;" onclick="submitExpenseForm()">💾 儲存支出記錄</button>
+          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitExpenseForm()">💾 儲存支出記錄</button>
         </div>
         <div class="sheet-actions">
-          <button class="btn-action btn-close" onclick="closeModal('expenseModal')">完成並關閉</button>
+          <button type="button" class="btn-action btn-close" onclick="closeModal('expenseModal')">完成並關閉</button>
         </div>
       `;
     }
@@ -1983,7 +2156,7 @@
                    </div>
                    <div style="display:flex;align-items:center;gap:8px;">
                      <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
-                     <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}'); openTicketModal(${dayIdx}, ${itemIdx});">刪除</button>
+                     <button type="button" class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}'); openTicketModal(${dayIdx}, ${itemIdx});">刪除</button>
                    </div>
                  </div>
                `).join("")}
@@ -2027,11 +2200,11 @@
               <input id="tktTitleInput" class="exp-input" type="text" value="${escapeAttr(item.title + " 門票/車票")}" />
             </div>
           </div>
-          <button class="btn-action btn-exp" style="width:100%;" onclick="submitTicketPurchase(${dayIdx}, ${itemIdx})">✅ 確認已購買並計入支出</button>
+          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitTicketPurchase(${dayIdx}, ${itemIdx})">✅ 確認已購買並計入支出</button>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
     }
@@ -2073,7 +2246,7 @@
                    </div>
                    <div style="display:flex;align-items:center;gap:8px;">
                      <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
-                     <button class="exp-del-btn" onclick="deleteHotelExpense(${hotelIdx}, '${escapeAttr(r.id)}')">刪除</button>
+                     <button type="button" class="exp-del-btn" onclick="deleteHotelExpense(${hotelIdx}, '${escapeAttr(r.id)}')">刪除</button>
                    </div>
                  </div>
                `).join("")}
@@ -2117,12 +2290,12 @@
               <input id="htlTitleInput" class="exp-input" type="text" value="${escapeAttr(h.name + " 房費")}" />
             </div>
           </div>
-          <button class="btn-action btn-exp" style="width:100%;" onclick="submitHotelPurchase(${hotelIdx})">✅ 確認已付款並計入支出總覽</button>
+          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitHotelPurchase(${hotelIdx})">✅ 確認已付款並計入支出總覽</button>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
-        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+        <button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
     }
@@ -2205,9 +2378,9 @@
 
       const mapQ = item.mapQuery || item.title;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
-        <button class="btn-action btn-exp" onclick="closeModal('detailModal'); openExpenseModal(${dayIdx}, ${itemIdx})">💲 支出 (${exps.length})</button>
-        <button class="btn-action btn-bm" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}'); openEventModal(${dayIdx}, ${itemIdx});">
+        <button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
+        <button type="button" class="btn-action btn-exp" onclick="closeModal('detailModal'); openExpenseModal(${dayIdx}, ${itemIdx})">💲 支出 (${exps.length})</button>
+        <button type="button" class="btn-action btn-bm" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}'); openEventModal(${dayIdx}, ${itemIdx});">
           ${checked ? "🔖 取消書籤" : "☆ 加入書籤"}
         </button>
       `;
@@ -2226,9 +2399,9 @@
 
       let actions = "";
       if (mapQuery) {
-        actions += `<button class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQuery)}', '${escapeAttr(title)}')">📍 地圖</button>`;
+        actions += `<button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQuery)}', '${escapeAttr(title)}')">📍 地圖</button>`;
       }
-      actions += `<button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>`;
+      actions += `<button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>`;
       document.getElementById("modalActions").innerHTML = actions;
       document.getElementById("detailModal").classList.add("open");
     }
@@ -2247,6 +2420,8 @@
       const item = d.items[itemIdx];
       const evState = getEventTemporalState(d.isoDate, item.time);
       const checked = isBookmarked(dayIdx, itemIdx);
+      const evKey = makeEventKey(dayIdx, itemIdx);
+      const isExpanded = expandedEvents.has(evKey);
       const statusTag = evState === "past" ? "（已過）" : (evState === "current" ? "（進行中）" : "");
       const mapQ = item.mapQuery || item.title;
       const exps = getEventExpenses(dayIdx, itemIdx);
@@ -2255,7 +2430,7 @@
       const ticketExps = getTicketExpenses(dayIdx, itemIdx);
       const isTicketPurchased = ticketExps.length > 0;
       const ticketBtnHtml = item.ticketInfo
-        ? `<button class="ticket-badge-btn ${isTicketPurchased ? "purchased" : ""}" onclick="openTicketModal(${dayIdx}, ${itemIdx})">
+        ? `<button type="button" class="ticket-badge-btn ${isTicketPurchased ? "purchased" : ""}" onclick="openTicketModal(${dayIdx}, ${itemIdx})">
              ${isTicketPurchased ? "✅ 已購票" : "🎫 未購票"}
            </button>`
         : "";
@@ -2264,18 +2439,52 @@
         ? `<div class="tl-exp-chips">${exps.map(r => `<span class="exp-mini-chip">💲 ${escapeHtml(r.category)}・${escapeHtml(r.title)} ${formatOriginalCurrency(r)}</span>`).join("")}</div>`
         : "";
 
+      let expandSectionsHtml = "";
+      if (item.ticketInfo) {
+        expandSectionsHtml += `
+          <div class="inline-sec tip">
+            <div class="inline-sec-lbl">🎫 購票詳情與參考價錢</div>
+            <div class="inline-sec-txt">${escapeHtml(item.ticketInfo)}</div>
+          </div>
+        `;
+      }
+      if (item.traffic) {
+        expandSectionsHtml += `
+          <div class="inline-sec traffic">
+            <div class="inline-sec-lbl">🚇 詳細交通動線與出入口指引</div>
+            <div class="inline-sec-txt">${escapeHtml(item.traffic)}</div>
+          </div>
+        `;
+      }
+      if (item.detail) {
+        expandSectionsHtml += `
+          <div class="inline-sec">
+            <div class="inline-sec-lbl">📋 行程細項與備忘</div>
+            <div class="inline-sec-txt">${escapeHtml(item.detail)}</div>
+          </div>
+        `;
+      }
+      if (item.tip) {
+        expandSectionsHtml += `
+          <div class="inline-sec tip">
+            <div class="inline-sec-lbl">💡 攻略 / 餐飲 / 退稅提示</div>
+            <div class="inline-sec-txt">${escapeHtml(item.tip)}</div>
+          </div>
+        `;
+      }
+
       return `
-        <div class="tl-item is-${evState} ${checked ? "is-bookmarked" : ""}" id="event-${dayIdx}-${itemIdx}">
+        <div class="tl-item is-${evState} ${checked ? "is-bookmarked" : ""} ${isExpanded ? "is-expanded" : ""}" id="event-${dayIdx}-${itemIdx}">
           <div class="tl-dot"></div>
-          <div class="tl-card" onclick="openEventModal(${dayIdx}, ${itemIdx})">
+          <div class="tl-card" onclick="toggleExpandEvent(${dayIdx}, ${itemIdx})">
             <div class="tl-head">
               <span class="time-badge">🕒 ${escapeHtml(item.time)}${statusTag}</span>
               <div class="card-tools" onclick="event.stopPropagation()">
                 ${ticketBtnHtml}
-                <button class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">
+                <button type="button" class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">
                   ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
                 </button>
-                <button class="bm-btn ${checked ? "checked" : ""}" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">
+                <button type="button" class="bm-btn ${checked ? "checked" : ""}" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">
                   ${checked ? "🔖 已書籤" : "☆ 書籤"}
                 </button>
               </div>
@@ -2284,8 +2493,17 @@
             <div class="tl-preview">🚇 ${escapeHtml(item.traffic)}</div>
             ${expChipsHtml}
             <div class="tl-foot">
-              <span class="open-detail-hint">點擊展開交通與攻略詳情 ›</span>
-              <button class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
+              <span class="open-detail-hint">${isExpanded ? "▲ 收合交通與攻略詳情" : "▼ 向下展開交通與攻略詳情"}</span>
+              <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}', 17)">📍 地圖</button>
+            </div>
+            <div class="tl-expand-panel" onclick="event.stopPropagation()">
+              ${expandSectionsHtml}
+              <div class="inline-actions">
+                <button type="button" class="inline-btn primary" onclick="openEventModal(${dayIdx}, ${itemIdx})">🔍 全螢幕詳情視窗</button>
+                <button type="button" class="inline-btn green" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">💲 記帳 (${exps.length})</button>
+                <button type="button" class="inline-btn gold" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">${checked ? "🔖 已書籤" : "☆ 加入書籤"}</button>
+                <button type="button" class="inline-btn" onclick="toggleExpandEvent(${dayIdx}, ${itemIdx})">▲ 收合</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2320,10 +2538,10 @@
             <div class="info-head">
               <span class="tag warn">🔖 ${d.day} ${d.date} ・ ${escapeHtml(item.time)}</span>
               <div class="card-tools" onclick="event.stopPropagation()">
-                <button class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${b.dayIdx}, ${b.itemIdx})">
+                <button type="button" class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${b.dayIdx}, ${b.itemIdx})">
                   ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
                 </button>
-                <button class="bm-btn checked" onclick="toggleBookmark(${b.dayIdx}, ${b.itemIdx}, '${escapeAttr(item.title)}')">
+                <button type="button" class="bm-btn checked" onclick="toggleBookmark(${b.dayIdx}, ${b.itemIdx}, '${escapeAttr(item.title)}')">
                   取消書籤
                 </button>
               </div>
@@ -2332,7 +2550,7 @@
             <div class="info-meta">🚇 ${escapeHtml(item.traffic)}</div>
             <div class="tl-foot">
               <span class="open-detail-hint" onclick="event.stopPropagation(); selectDay(${b.dayIdx}, ${b.itemIdx})">定位到該日時間軸 ›</span>
-              <button class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
+              <button type="button" class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(mapQ)}', '${escapeAttr(item.title)}')">📍 地圖</button>
             </div>
           </div>
         `;
@@ -2365,10 +2583,10 @@
             : `<span class="status-pill st-upcoming">📅 即將出發 (${d.isoDate})</span>`);
 
         const syncBadgeHtml = cloudStatus === "online"
-          ? `<button class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
+          ? `<button type="button" class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
           : (cloudStatus === "unconfigured"
-            ? `<button class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填 OsakaWeb 設定</button>`
-            : `<button class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
+            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填 OsakaWeb 設定</button>`
+            : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
 
         const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
 
@@ -2401,10 +2619,10 @@
               <div class="info-head">
                 <span class="tag">${escapeHtml(h.dates)}</span>
                 <div style="display:flex;gap:6px;align-items:center;" onclick="event.stopPropagation()">
-                  <button class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
+                  <button type="button" class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
                     ${isPaid ? `✅ 已付款 (HK$${formatMoney(paidHkd)})` : "💳 未付款・登記金額"}
                   </button>
-                  <button class="mini-map-btn" onclick="openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+                  <button type="button" class="mini-map-btn" onclick="openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
                 </div>
               </div>
               <div class="info-title">${escapeHtml(h.name)}</div>
@@ -2469,7 +2687,6 @@
         const totalJpyOrig = allRecords.filter(r => r.currency === "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
         const totalHkdOrig = allRecords.filter(r => (r.currency || "HKD") === "HKD").reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
-        // Group records by dayNum
         const groupedMap = new Map();
         allRecords.forEach(r => {
           const gKey = `${r.dayNum}__${r.dayLabel}`;
@@ -2485,8 +2702,8 @@
             <div class="hero-top">
               <span class="hero-day" style="color:var(--green);">💰 全行程支出總覽（按輸入時匯率換算）</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入行程 JSON</button>
-                <button class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="openRoomSettingsModal()">
+                <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入行程 JSON</button>
+                <button type="button" class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="openRoomSettingsModal()">
                   ${cloudStatus === "online" ? `☁️ 房間：${escapeHtml(familyRoomId)}` : "⚙️ 雲端設定"}
                 </button>
               </div>
@@ -2597,6 +2814,8 @@
       returnToItinerary,
       switchTab,
       openPopupMap,
+      setMapZoom,
+      toggleExpandEvent,
       openExpenseModal,
       toggleExpenseRateField,
       deleteEventExpense,
