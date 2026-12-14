@@ -6,9 +6,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Osaka2026" />
+  <meta name="apple-mobile-web-app-title" content="2026關西行" />
   <meta name="theme-color" content="#0f172a" />
-  <title>2026 日本大阪・京都聖誕親子之旅</title>
+  <title>2026關西行</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -56,12 +56,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: calc(var(--safe-top) + 114px);
-      padding-bottom: calc(var(--safe-bottom) + 74px);
-      line-height: 1.5;
+      padding-top: calc(var(--safe-top) + 136px);
+      padding-bottom: calc(var(--safe-bottom) + 78px);
+      line-height: 1.52;
+      font-size: 14px;
     }
     body.no-day-strip {
-      padding-top: calc(var(--safe-top) + 66px);
+      padding-top: calc(var(--safe-top) + 84px);
     }
 
     /* Sticky Top Header + Day Strip */
@@ -75,22 +76,22 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
     }
     .header-row {
-      min-height: 54px;
+      min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 14px;
+      padding: 6px 14px;
       gap: 8px;
     }
-    .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
-    .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
+    .header-title h1 { font-size: 17.5px; margin: 0; font-weight: 800; letter-spacing: 0.2px; line-height: 1.25; }
+    .header-title span { font-size: 12px; color: #e2e8f0; display: block; margin-top: 2px; font-weight: 600; }
     .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       min-height: 36px;
       font-size: 12px;
       font-weight: 700;
@@ -106,44 +107,20 @@
     }
     .hdr-btn:active { transform: scale(0.96); }
 
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--card-sub);
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .sync-pill.online {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(5, 150, 105, 0.3);
-    }
-    .sync-pill.offline {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-color: rgba(217, 119, 6, 0.3);
-    }
-
     .day-scroller {
       display: flex;
       overflow-x: auto;
       gap: 7px;
-      padding: 6px 14px 10px;
+      padding: 6px 14px 11px;
       scrollbar-width: none;
     }
     .day-scroller::-webkit-scrollbar { display: none; }
     .day-pill {
       flex: 0 0 auto;
-      min-width: 66px;
-      padding: 5px 10px;
+      min-width: 68px;
+      padding: 6px 10px;
       border-radius: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.1);
@@ -164,9 +141,9 @@
       background: rgba(251, 191, 36, 0.24);
       color: #fef3c7;
     }
-    .day-pill-sub { font-size: 10px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
+    .day-pill-sub { font-size: 10.5px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
 
-    .container { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
+    .container { padding: 14px 14px 22px; max-width: 720px; margin: 0 auto; }
 
     /* Status & Summary Bar */
     .status-bar {
@@ -178,9 +155,9 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .status-pill {
       display: inline-flex;
@@ -189,7 +166,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 11.5px;
     }
     .st-past { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
     .st-today { background: var(--gold-soft); color: var(--gold); }
@@ -199,8 +176,8 @@
       background: var(--card-sub);
       color: var(--text);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 5px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -218,13 +195,13 @@
     .hero-card.is-past { border-left-color: #94a3b8; }
     .hero-card.is-today { border-left-color: #f59e0b; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
-    .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+    .hero-day { font-size: 12.5px; font-weight: 800; color: var(--crimson); }
+    .hero-hotel { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
     .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
     .hero-meals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
     @media (max-width: 560px) { .hero-meals { grid-template-columns: 1fr; } }
-    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
-    .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
+    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .meal-box strong { display: block; font-size: 11.5px; color: var(--muted); }
     .meal-box.interactive-meal {
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -240,6 +217,7 @@
       color: var(--text);
       margin-top: 2px;
       line-height: 1.35;
+      font-size: 12.5px;
     }
     .meal-meta-row {
       display: flex;
@@ -249,9 +227,9 @@
       margin-top: 5px;
     }
     .meal-mini-tag {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
     }
     .meal-mini-tag.booked {
@@ -273,7 +251,7 @@
     .timeline {
       position: relative;
       padding-left: 28px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .timeline::before {
       content: "";
@@ -306,7 +284,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 13px 14px;
+      padding: 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease;
@@ -360,7 +338,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 8px;
@@ -432,13 +410,14 @@
     }
 
     .tl-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       margin: 4px 0 6px;
       color: var(--text);
+      line-height: 1.38;
     }
     .tl-preview {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -452,7 +431,7 @@
       margin-top: 7px;
     }
     .exp-mini-chip {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -467,7 +446,7 @@
       margin-top: 9px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .open-detail-hint {
       color: var(--primary);
@@ -478,8 +457,8 @@
       color: var(--teal);
       border: 1px solid rgba(15, 118, 110, 0.25);
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -498,21 +477,21 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       margin-bottom: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .inline-sec.traffic { border-left: 3.5px solid var(--teal); }
     .inline-sec.tip { border-left: 3.5px solid var(--gold); }
     .inline-sec-lbl {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 3px;
     }
     .inline-sec.traffic .inline-sec-lbl { color: var(--teal); }
     .inline-sec.tip .inline-sec-lbl { color: var(--gold); }
-    .inline-sec-txt { white-space: pre-line; line-height: 1.48; }
+    .inline-sec-txt { white-space: pre-line; line-height: 1.5; }
     .inline-actions {
       display: flex;
       flex-wrap: wrap;
@@ -525,7 +504,7 @@
       color: var(--text);
       border-radius: 9px;
       padding: 6px 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -546,7 +525,7 @@
       color: var(--text);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -561,7 +540,7 @@
       border-top: 1px dashed var(--border);
     }
     .meal-slot-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 7px;
@@ -573,7 +552,7 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 8px;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -597,21 +576,21 @@
       flex-wrap: wrap;
     }
     .dining-opt-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
     }
     .dining-opt-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 5px;
-      line-height: 1.4;
+      line-height: 1.42;
     }
     .dining-meta-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
     .dining-card-foot {
@@ -630,7 +609,7 @@
       color: var(--gold);
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -640,7 +619,7 @@
       border-color: #d97706;
     }
     .dining-click-hint {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -655,7 +634,7 @@
       flex-wrap: wrap;
     }
     .map-zoom-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -669,7 +648,7 @@
       color: var(--text);
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -689,16 +668,16 @@
       cursor: pointer;
     }
     .info-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+    .tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
     .tag.warn { background: var(--gold-soft); color: var(--gold); }
     .tag.green { background: var(--green-soft); color: var(--green); }
     .tag.crimson { background: rgba(190, 18, 60, 0.12); color: var(--crimson); }
-    .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
-    .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .info-title { font-size: 16.5px; font-weight: 800; margin: 4px 0 6px; }
+    .info-meta { font-size: 13.5px; color: var(--muted); margin: 3px 0; }
     .info-box {
-      font-size: 13px;
+      font-size: 13.5px;
       background: var(--card-sub);
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       margin-top: 8px;
       border-left: 3px solid var(--primary);
@@ -710,7 +689,7 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       padding-bottom: var(--safe-bottom);
-      height: calc(var(--safe-bottom) + 60px);
+      height: calc(var(--safe-bottom) + 62px);
       background: var(--card);
       border-top: 1px solid var(--border);
       display: flex;
@@ -723,7 +702,7 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -801,7 +780,7 @@
     }
     .sheet-sec.traffic { border-left: 4px solid var(--teal); }
     .sheet-sec.tip { border-left: 4px solid var(--gold); }
-    .sheet-sec-label { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .sheet-sec-label { font-size: 12.5px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
     .sheet-sec.traffic .sheet-sec-label { color: var(--teal); }
     .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
     .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
@@ -829,7 +808,7 @@
     }
     @media (max-width: 480px) { .exp-form-grid { grid-template-columns: 1fr; } }
     .exp-field { display: flex; flex-direction: column; gap: 4px; }
-    .exp-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .exp-field label { font-size: 12px; font-weight: 700; color: var(--muted); }
     .exp-input, .exp-select, .json-textarea {
       width: 100%;
       padding: 9px 11px;
@@ -837,7 +816,7 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 14px;
       font-family: inherit;
     }
     .json-textarea {
@@ -856,7 +835,7 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       margin-bottom: 7px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
     .exp-del-btn {
       background: none;
@@ -864,7 +843,7 @@
       color: var(--crimson);
       border-radius: 8px;
       padding: 3px 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -881,7 +860,7 @@
       padding: 11px 12px;
       border-radius: 12px;
       border: none;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -898,14 +877,14 @@
 
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 64px);
+      top: calc(var(--safe-top) + 74px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(15, 23, 42, 0.94);
       color: #fff;
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       z-index: 300;
       opacity: 0;
@@ -920,11 +899,11 @@
   <div class="top-chrome">
     <div class="header-row">
       <div class="header-title">
-        <h1>🇯🇵 2026 關西10日9夜之旅</h1>
-        <span>2026/12/17 – 12/26 ・ 2成人+1少年 ・ 不吃蟹</span>
+        <h1>🇯🇵 2026關西行</h1>
+        <span>2026/12/17 – 12/26 ・ 三人行</span>
       </div>
       <div class="header-btns">
-        <button type="button" class="hdr-btn" id="btnMyBookmarks">🔖 我的書籤 (<span id="bmCountBadge">0</span>)</button>
+        <button type="button" class="hdr-btn" id="btnMyBookmarks">🔖 書籤 (<span id="bmCountBadge">0</span>)</button>
         <button type="button" class="hdr-btn" id="btnGoNow">⏱️ 現在</button>
       </div>
     </div>
@@ -1007,7 +986,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v3";
+    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v4";
     const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
     const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
@@ -1041,13 +1020,13 @@
     let cloudStatus = "connecting";
 
     const DEFAULT_TRIP_DATA = {
-      tripTitle: "2026 日本大阪關西10日9夜之旅",
+      tripTitle: "2026關西行",
       dateRange: "2026-12-17 至 2026-12-26",
       travelers: {
         adults: 2,
         teens: 1,
         totalCount: 3,
-        note: "2位成人＋1位13歲少年（按3成人計）"
+        note: "三人行（2位成人＋1位13歲少年）"
       },
       dietaryRules: {
         noCrab: true,
@@ -1083,7 +1062,7 @@
               title: "香港出發 ➔ 機場快綫會合前往香港國際機場",
               traffic: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 同班列車會合，約 12:54 抵達機場。",
               tip: "刷八達通或預訂二維碼乘車；出發前 48 小時填妥 Visit Japan Web 並截圖保存 3 人 QR Code。",
-              detail: "• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
+              detail: "• 三人行（2 位成人＋1 位 13 歲少年）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
               ticketInfo: "• 機場快綫（香港/九龍站 ➔ 機場）：約 HK$315–$345（3人）\n• 備註：太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合；可用八達通或預訂二維碼車票。",
               mapQuery: "香港國際機場"
             },
@@ -1145,7 +1124,7 @@
               traffic: "07:15 西梅田出發，07:30–08:00 抵 USJ 大門排隊準備入閘（週五常提早 30–60 分開閘）；過閘首 5 分鐘 App 搶任天堂整理券（鎖定 16:00 亮燈場）。",
               tip: "不買 Express Pass 落實「一頭一尾」攻防；體感可低至 3–6°C，採洋蔥式保暖穿法（發熱衣＋防風羽絨＋頸巾手套暖包＋即棄雨衣防濕）。",
               detail: "• 早餐：便利店熱飲、飯糰、三文治（排隊入園前吃完）。\n• 全程刷手機 Suica。",
-              ticketInfo: "• 日本環球影城 (USJ) 1 日門票：約 JP¥25,800–32,700（3位成人計，視乎當日浮動票價）\n• 購票建議：提前於官網或 Klook / KKday 購買電子 QR 門票並預先掃描入 USJ 官方 App。",
+              ticketInfo: "• 日本環球影城 (USJ) 1 日門票：約 JP¥25,800–32,700（3人計，視乎當日浮動票價）\n• 購票建議：提前於官網或 Klook / KKday 購買電子 QR 門票並預先掃描入 USJ 官方 App。",
               mapQuery: "日本環球影城"
             },
             {
@@ -1492,8 +1471,8 @@
             ],
             dinner: [
               { name: "黑毛和牛壽喜燒專門店（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/25 聖誕晚市約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
-              { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
-              { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
+              { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
             ]
           },
           items: [
@@ -1619,14 +1598,6 @@
         { day: "Day 5 午/晚", name: "神戶三宮輕食午餐 ＆ 有馬御苑晚餐", dish: "三宮輕食 / 有馬御苑日式料理", price: "< JP¥6,000/人", note: "嚴格不吃蟹" },
         { day: "Day 6 晚餐", name: "京的燒肉處 弘（京都站前店）", dish: "京都和牛燒肉拼盤", price: "< JP¥6,000/人", note: "建議提前預約，嚴格不吃蟹" },
         { day: "Day 8–9 晚餐", name: "京都精選和牛燒肉 ＆ 黑毛和牛壽喜燒", dish: "平安夜和牛燒肉 / 聖誕壽喜燒大餐", price: "< JP¥6,000/人", note: "聖誕期間提前預約，嚴格不吃蟹" }
-      ],
-      tickets: [
-        { cat: "入境申報", name: "Visit Japan Web（入境及海關）", cost: "免費 (JP¥0)", note: "出發前 48 小時填寫 3 人資料並截圖保存離線 QR Code" },
-        { cat: "香港交通", name: "機場快綫（香港/九龍站 ➔ 機場）", cost: "約 HK$315–$345 (3人)", note: "太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合" },
-        { cat: "關西交通", name: "南海特急 Rapi:t ＋ 地鐵四橋線", cost: "JP¥4,950 (3人)", note: "南海官網數位 QR 票直接掃碼入閘，免換實體票" },
-        { cat: "主題樂園", name: "日本環球影城 (USJ) 1 日門票", cost: "約 JP¥25,800–32,700 (3人)", note: "不買 Fast Pass；入園首 5 分鐘 App 搶任天堂整理券" },
-        { cat: "日常交通", name: "Apple Pay 手機 Suica / ICOCA", cost: "按程扣款", note: "關西地鐵、JR、近鐵、市巴士全程拍卡" },
-        { cat: "已記開支", name: "機票 ＆ 有馬溫泉旅館預付", cost: "機票 HK$13,073｜有馬 HK$3,582.63", note: "大阪及京都酒店按訂單明細結算" }
       ]
     };
 
@@ -2630,7 +2601,7 @@
           </div>
           <div class="exp-field">
             <label for="itineraryJsonTextarea">貼上行程 JSON 內容</label>
-            <textarea id="itineraryJsonTextarea" class="json-textarea" placeholder='{"days":[...],"hotels":[...],"food":[...],"tickets":[...]}'></textarea>
+            <textarea id="itineraryJsonTextarea" class="json-textarea" placeholder='{"days":[...],"hotels":[...],"food":[...]}'></textarea>
           </div>
         </div>
       `;
@@ -2671,50 +2642,6 @@
       if (!ta) return;
       const ok = await importItineraryJsonText(ta.value);
       if (ok) closeModal("detailModal");
-    }
-
-    function openRoomSettingsModal() {
-      const statusText = cloudStatus === "online"
-        ? `🟢 已連線至 Firestore 房間「${familyRoomId}」（行程、餐飲、書籤、開支即時雙向同步中）`
-        : (cloudStatus === "unconfigured"
-          ? "🟠 尚未填入 Firebase 設定（目前僅存於本機瀏覽器）"
-          : "🟡 離線或連線中（更改會先暫存本機）");
-
-      document.getElementById("modalTime").textContent = "☁️ Firebase Firestore 同步設定";
-      document.getElementById("modalTitle").textContent = "家庭共享房間與資料管理";
-      document.getElementById("modalBody").innerHTML = `
-        <div class="sheet-sec traffic">
-          <div class="sheet-sec-label">📡 目前狀態</div>
-          <div class="sheet-sec-body">${escapeHtml(statusText)}</div>
-        </div>
-        <div class="sheet-sec">
-          <div class="sheet-sec-label">🔑 家庭房間碼（兩部手機輸入相同代碼即可自動同步）</div>
-          <div class="exp-field" style="margin-top:6px;">
-            <input id="roomCodeInput" class="exp-input" type="text" value="${escapeAttr(familyRoomId)}" placeholder="例如：family-osaka-2026" />
-          </div>
-          <div class="info-meta" style="margin-top:6px;">兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、餐飲、書籤同開支。</div>
-        </div>
-      `;
-      document.getElementById("modalActions").innerHTML = `
-        <button type="button" class="btn-action btn-exp" onclick="saveFamilyRoomCode()">💾 套用房間碼</button>
-        <button type="button" class="btn-action btn-bm" onclick="closeModal('detailModal'); openItineraryImportModal()">📥 匯入新行程 JSON</button>
-        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function saveFamilyRoomCode() {
-      const val = (document.getElementById("roomCodeInput")?.value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
-      if (!val) {
-        showToast("請輸入英文字母或數字組成嘅房間碼");
-        return;
-      }
-      familyRoomId = val;
-      localStorage.setItem(ROOM_STORAGE_KEY, val);
-      closeModal("detailModal");
-      showToast(`☁️ 已切換至房間：${val}`);
-      if (currentUser) subscribeToCloudRoom();
-      renderAll();
     }
 
     function formatMoney(num) {
@@ -3482,23 +3409,6 @@
     function renderItineraryPage() {
       const d = tripData.days[selectedDay] || tripData.days[0];
       const dayState = getDayTemporalState(d.isoDate);
-      const stateBadgeClass = dayState === "past" ? "st-past" : (dayState === "today" ? "st-today" : "st-upcoming");
-      const stateBadgeText = dayState === "past" ? "已過日子" : (dayState === "today" ? "今日行程" : "未到日子");
-
-      const syncBadgeClass = cloudStatus === "online" ? "online" : "offline";
-      const syncBadgeLabel = cloudStatus === "online"
-        ? `☁️ 雲端同步 (${familyRoomId})`
-        : (cloudStatus === "unconfigured" ? "⚙️ 待填 Firebase" : "⏳ 連線中");
-
-      const statusBarHtml = `
-        <div class="status-bar">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="status-pill ${stateBadgeClass}">${stateBadgeText}</span>
-            <button type="button" class="sync-pill ${syncBadgeClass}" onclick="openRoomSettingsModal()">${escapeHtml(syncBadgeLabel)}</button>
-          </div>
-          <button type="button" class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入 JSON</button>
-        </div>
-      `;
 
       const mealConfigs = [
         { key: "breakfast", label: "早餐" },
@@ -3541,7 +3451,7 @@
 
       const timelineItemsHtml = d.items.map((item, idx) => renderEventCard(selectedDay, idx)).join("");
 
-      return `${statusBarHtml}${heroHtml}<div class="timeline">${timelineItemsHtml}</div>`;
+      return `${heroHtml}<div class="timeline">${timelineItemsHtml}</div>`;
     }
 
     function renderHotelsPage() {
@@ -3590,7 +3500,7 @@
       const ruleBanner = `
         <div class="info-card" style="border-left:4px solid var(--crimson);cursor:default;">
           <div class="info-head"><span class="tag crimson">🦀 全團飲食鐵律：嚴格不吃蟹</span></div>
-          <div class="info-meta">• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。</div>
+          <div class="info-meta">• 三人行（2 位成人＋1 位 13 歲少年）。</div>
           <div class="info-meta">• 避免餐廳：溫野菜、壽司郎；午餐順路輕食為主，晚餐每人預算上限 JP¥${limitText}。</div>
         </div>
       `;
@@ -3679,18 +3589,7 @@ ${Object.keys(byDay).map(dl => `• ${dl}：HK$${formatMoney(byDay[dl])}`).join(
         `
         : `<div class="info-card" style="cursor:default;"><div class="info-meta">尚未有任何支出記錄。可喺時間軸任何 Event 撳「💲」、喺「🎫 未購票」輸入購票金額，或喺「🏨 住宿行李」登記房費。</div></div>`;
 
-      const refTicketsHtml = tripData.tickets.map(t => `
-        <div class="info-card" style="cursor:default;">
-          <div class="info-head">
-            <span class="tag">${escapeHtml(t.cat)}</span>
-            <span class="tag green">${escapeHtml(t.cost)}</span>
-          </div>
-          <div class="info-title">${escapeHtml(t.name)}</div>
-          <div class="info-box">${escapeHtml(t.note)}</div>
-        </div>
-      `).join("");
-
-      return summaryCard + recordsHtml + refTicketsHtml;
+      return summaryCard + recordsHtml;
     }
 
     function renderAll() {
@@ -3801,8 +3700,6 @@ ${Object.keys(byDay).map(dl => `• ${dl}：HK$${formatMoney(byDay[dl])}`).join(
     window.handleItineraryFileSelect = handleItineraryFileSelect;
     window.copyCurrentTripJson = copyCurrentTripJson;
     window.submitItineraryImport = submitItineraryImport;
-    window.openRoomSettingsModal = openRoomSettingsModal;
-    window.saveFamilyRoomCode = saveFamilyRoomCode;
     window.closeModal = closeModal;
 
     renderAll();
