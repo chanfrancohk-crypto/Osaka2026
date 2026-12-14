@@ -228,6 +228,50 @@
     @media (max-width: 560px) { .hero-meals { grid-template-columns: 1fr; } }
     .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
     .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
+    .meal-box.interactive-meal {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+    .meal-box.interactive-meal:hover,
+    .meal-box.interactive-meal:active {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    .meal-selected-name {
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .meal-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .meal-mini-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .meal-mini-tag.booked {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    .meal-mini-tag.paid {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+    }
+    .meal-mini-tag.pick {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
 
     /* LEFT TIMELINE ARCHITECTURE */
     .timeline {
@@ -535,6 +579,18 @@
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dining-opt-card:hover,
+    .dining-opt-card:active {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .dining-opt-card.is-booked {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--card-sub) 60%);
     }
     .dining-opt-top {
       display: flex;
@@ -549,12 +605,48 @@
       font-weight: 800;
       color: var(--text);
     }
+    .dining-opt-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
     .dining-meta-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3px;
       font-size: 12px;
       color: var(--muted);
+    }
+    .dining-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+    .reserve-tag-btn {
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reserve-tag-btn.booked {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+    .dining-click-hint {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     /* Map Zoom Bar */
@@ -924,6 +1016,8 @@
     const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
     const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
+    const MEAL_SELECTIONS_KEY = "osaka2026_meal_selections_v1";
+    const RESERVATIONS_KEY = "osaka2026_dining_reservations_v1";
     const JPY_RATE_KEY = "osaka2026_jpy_to_hkd_rate_v1";
     const EXPENSE_CATEGORIES = ["餐飲", "交通", "門票", "購物", "住宿/行李", "其他"];
     const DEFAULT_JPY_RATE = 0.052;
@@ -951,7 +1045,6 @@
     let unsubscribeCloud = null;
     let cloudStatus = "connecting";
 
-    // Built-in default data aligned with Google Sheet "行程" & "飲食" + importable JSON schema
     const DEFAULT_TRIP_DATA = {
       tripTitle: "2026 日本大阪關西10日9夜之旅",
       dateRange: "2026-12-17 至 2026-12-26",
@@ -1650,8 +1743,9 @@
     let tripData = loadCachedTripData() || DEFAULT_TRIP_DATA;
     let currentTab = "itinerary";
     let selectedDay = 0;
-    let diningMealFilter = "all"; // all | breakfast | lunch | dinner
+    let diningMealFilter = "all";
     let activeExpenseTarget = null;
+    let activeMealModalTarget = null;
     let expandedEvents = new Set();
     let activeMapQuery = "";
     let activeMapZoom = 17;
@@ -1675,6 +1769,196 @@
       const all = getAllExpenses();
       const key = makeHotelKey(hotelIdx);
       return Array.isArray(all[key]) ? all[key] : [];
+    }
+
+    function getMealExpenseKey(dayIdx, mealKey) {
+      const d = tripData.days[dayIdx];
+      return `meal__${d ? d.isoDate : "d" + dayIdx}__${mealKey}`;
+    }
+
+    function getMealExpenses(dayIdx, mealKey) {
+      const all = getAllExpenses();
+      const key = getMealExpenseKey(dayIdx, mealKey);
+      return Array.isArray(all[key]) ? all[key] : [];
+    }
+
+    function getMealSelections() {
+      try {
+        const raw = localStorage.getItem(MEAL_SELECTIONS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMealSelections(obj) {
+      try { localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(obj)); } catch (e) {}
+      pushStateToCloud({ includeMealPrefs: true });
+    }
+
+    function getSelectedRestaurantName(dayIdx, mealKey) {
+      const d = tripData.days[dayIdx];
+      if (!d) return "";
+      const selMap = getMealSelections();
+      const key = `${d.isoDate}__${mealKey}`;
+      if (selMap[key]) return selMap[key];
+      const fallback = d[mealKey] || "";
+      if (fallback && !["早餐", "午餐", "晚餐"].includes(fallback.trim())) {
+        return fallback.trim();
+      }
+      return "";
+    }
+
+    function setSelectedRestaurant(dayIdx, mealKey, restaurantName) {
+      const d = tripData.days[dayIdx];
+      if (!d) return;
+      const selMap = getMealSelections();
+      const key = `${d.isoDate}__${mealKey}`;
+      if (restaurantName && restaurantName.trim()) {
+        selMap[key] = restaurantName.trim();
+      } else {
+        delete selMap[key];
+      }
+      saveMealSelections(selMap);
+    }
+
+    function getReservations() {
+      try {
+        const raw = localStorage.getItem(RESERVATIONS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveReservations(obj) {
+      try { localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(obj)); } catch (e) {}
+      pushStateToCloud({ includeMealPrefs: true });
+    }
+
+    function makeReservationId(dayIdx, mealKey, optName) {
+      const d = tripData.days[dayIdx];
+      const datePart = d ? d.isoDate : `d${dayIdx}`;
+      return `${datePart}__${mealKey}__${String(optName || "").trim()}`;
+    }
+
+    function getReservationInfo(dayIdx, mealKey, optName) {
+      const resMap = getReservations();
+      const id = makeReservationId(dayIdx, mealKey, optName);
+      return resMap[id] || null;
+    }
+
+    function setReservationTime(dayIdx, mealKey, optName, bookedTime) {
+      const resMap = getReservations();
+      const id = makeReservationId(dayIdx, mealKey, optName);
+      const cleanTime = String(bookedTime || "").trim();
+      if (!cleanTime) {
+        delete resMap[id];
+      } else {
+        resMap[id] = {
+          time: cleanTime,
+          updatedAt: Date.now()
+        };
+      }
+      saveReservations(resMap);
+    }
+
+    function enrichRestaurantMetadata(opt, mealKey, dayArea) {
+      const name = String(opt && opt.name ? opt.name : "").trim();
+      const lower = name.toLowerCase();
+
+      let signatureDishes = opt && opt.signatureDishes ? opt.signatureDishes : "";
+      let review = opt && opt.review ? opt.review : "";
+      let bookingUrl = opt && opt.bookingUrl ? opt.bookingUrl : "";
+      let bookingLabel = opt && opt.bookingLabel ? opt.bookingLabel : "";
+
+      if (!signatureDishes || !review) {
+        if (name.includes("神座")) {
+          signatureDishes = signatureDishes || "白菜醬油叉燒拉麵、溫泉蛋、煎餃子（全餐免蟹）";
+          review = review || "湯底清甜帶大量白菜甘香，夜機抵埗或宵夜暖胃首選，出餐快且無蟹配料。";
+        } else if (name.includes("Louie's") || name.includes("薄餅") || name.includes("披薩")) {
+          signatureDishes = signatureDishes || "1/4 大塊紐約薄餅套餐、烤雞/意粉輕食、熱奶油啤酒";
+          review = review || "11:30 錯峰入座流轉快，份量足且適合一家大小分食，避開正午人潮最慳時間。";
+        } else if (name.includes("あぶりや") || name.includes("燒肉")) {
+          signatureDishes = signatureDishes || "國產牛燒肉拼盤、牛肋肉、蒜香牛舌、冷麵/白飯（嚴格不吃蟹）";
+          review = review || "肉質穩定、性價比高，13 歲少年食量啱啱好；記得提前訂位並再次提示不吃蟹。";
+          if (!bookingUrl) {
+            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約 訂位");
+            bookingLabel = "前往燒肉訂位／查詢";
+          }
+        } else if (name.includes("豚匠")) {
+          signatureDishes = signatureDishes || "鹿兒島黑豚涮涮鍋、竹籠蒸野菜黑豚、雜炊（無蟹）";
+          review = review || "黑豚肉味濃郁唔腥，竹籠蒸清甜健康，位置近四橋線返西梅田非常順路。";
+          if (!bookingUrl) {
+            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約");
+            bookingLabel = "前往預約豚匠";
+          }
+        } else if (name.includes("千房")) {
+          signatureDishes = signatureDishes || "千房燒大阪燒、廣島燒、炒麵（點餐避開含蟹配料）";
+          review = review || "師傅即場鐵板製作氣氛好，香口暖胃，適合行完奈良返市區醫肚。";
+          if (!bookingUrl) {
+            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約");
+            bookingLabel = "前往千房訂位／查詢";
+          }
+        } else if (name.includes("弘")) {
+          signatureDishes = signatureDishes || "京的精選和牛燒肉拼盤、厚切牛排、石鍋拌飯（無蟹）";
+          review = review || "京都老字號和牛口碑極佳，油花分布靚，平安夜或抵埗晚餐建議提早預約。";
+          if (!bookingUrl) {
+            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent("京的燒肉處 弘 預約");
+            bookingLabel = "前往「弘」官方訂位頁";
+          }
+        } else if (name.includes("御苑")) {
+          signatureDishes = signatureDishes || "有馬御苑會席料理／日式朝食（已備註嚴格不吃蟹）";
+          review = review || "泡完金泉銀泉後於旅館內安心用餐，免外出吹冷風，入住時再核對無蟹菜單。";
+        } else if (name.includes("壽喜燒")) {
+          signatureDishes = signatureDishes || "黑毛和牛壽喜燒、生雞蛋沾醬、蔬菜拼盤（無蟹）";
+          review = review || "甜鹹醬汁配和牛在冬天非常暖身，聖誕節日氣氛濃，建議提前訂座。";
+          if (!bookingUrl) {
+            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 壽喜燒 預約");
+            bookingLabel = "前往壽喜燒訂位頁";
+          }
+        } else if (name.includes("便利店") || name.includes("烘焙") || name.includes("咖啡") || name.includes("輕食")) {
+          signatureDishes = signatureDishes || (mealKey === "breakfast"
+            ? "日式飯糰、蛋治/火腿三文治、現磨咖啡／熱牛奶／熱茶"
+            : "日式定食／烏冬／丼物／輕食簡餐（均避開含蟹配料）");
+          review = review || (mealKey === "breakfast"
+            ? "出門或趕車時最快捷省時，熱飲暖胃且唔會霸佔太多行程時間。"
+            : "貼合當日動線嘅順路輕食選擇，唔會食得太滯影響下一個景點節奏。");
+        } else {
+          signatureDishes = signatureDishes || (mealKey === "dinner"
+            ? `${dayArea || "當區"}精選和食／肉類料理（全單無蟹、控制在每人 JP¥6,000 預算內）`
+            : `${dayArea || "當區"}順路輕食麵飯／定食簡餐（無蟹）`);
+          review = review || "動線順路、適合一家三口冬日用餐，點餐時可再向店員確認不含蟹（カニなし）。";
+        }
+      }
+
+      const method = String(opt && opt.bookingMethod ? opt.bookingMethod : "");
+      const supportsBooking = Boolean(
+        bookingUrl ||
+        method.includes("預約") ||
+        method.includes("訂位") ||
+        method.includes("Tabelog") ||
+        method.includes("EPARK") ||
+        method.includes("官網") ||
+        method.includes("平台") ||
+        lower.includes("tabelog")
+      );
+
+      if (supportsBooking && !bookingUrl) {
+        bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(`${name} 訂位 預約`);
+        bookingLabel = bookingLabel || "開啟訂枱／預約頁面";
+      }
+
+      return {
+        ...opt,
+        signatureDishes,
+        review,
+        supportsBooking,
+        bookingUrl,
+        bookingLabel: bookingLabel || "前往訂枱頁面"
+      };
     }
 
     function getBookmarks() {
@@ -1725,14 +2009,17 @@
         payload.itineraryJson = JSON.stringify(tripData);
         payload.itineraryUpdatedAt = Date.now();
       }
+      if (options.includeMealPrefs) {
+        payload.mealSelectionsJson = JSON.stringify(getMealSelections());
+        payload.reservationsJson = JSON.stringify(getReservations());
+        payload.mealPrefsUpdatedAt = Date.now();
+      }
 
       try {
         await setDoc(ref, payload, { merge: true });
         return true;
       } catch (err) {
-        console.error("Cloud sync write error:", err);
-        cloudStatus = "offline";
-        renderAll();
+        console.error("Cloud push failed:", err);
         return false;
       }
     }
@@ -1789,11 +2076,34 @@
             } catch (e) {}
           }
 
+          if (typeof data.mealSelectionsJson === "string") {
+            try {
+              const parsedSel = JSON.parse(data.mealSelectionsJson);
+              if (parsedSel && typeof parsedSel === "object") {
+                localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(parsedSel));
+                changed = true;
+              }
+            } catch (e) {}
+          }
+
+          if (typeof data.reservationsJson === "string") {
+            try {
+              const parsedRes = JSON.parse(data.reservationsJson);
+              if (parsedRes && typeof parsedRes === "object") {
+                localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(parsedRes));
+                changed = true;
+              }
+            } catch (e) {}
+          }
+
           if (changed && activeExpenseTarget && document.getElementById("expenseModal").classList.contains("open")) {
             renderExpenseModalContent();
           }
+          if (changed && activeMealModalTarget && document.getElementById("detailModal").classList.contains("open")) {
+            openDayMealModal(activeMealModalTarget.dayIdx, activeMealModalTarget.mealKey);
+          }
         } else {
-          pushStateToCloud({ includeItinerary: true });
+          pushStateToCloud({ includeItinerary: true, includeMealPrefs: true });
         }
         renderAll();
       }, (error) => {
@@ -1860,8 +2170,8 @@
 
     function addEventExpense(dayIdx, itemIdx, category, title, currency, amount, rate, sourceType = "general") {
       const num = parseFloat(amount);
-      if (!title.trim() || isNaN(num) || num <= 0) {
-        showToast("請輸入有效嘅支出標題同大於 0 嘅金額");
+      if (isNaN(num) || num <= 0) {
+        showToast("請輸入有效嘅支出金額（大於 0）");
         return false;
       }
       const cleanCur = currency === "JPY" ? "JPY" : "HKD";
@@ -1877,18 +2187,21 @@
       }
 
       const d = tripData.days[dayIdx];
-      const it = d && d.items && d.items[itemIdx];
+      const item = d && d.items ? d.items[itemIdx] : null;
+      const cleanTitle = (title || "").trim() || (item ? item.title : "支出項目");
+      const cleanCat = EXPENSE_CATEGORIES.includes(category) ? category : "其他";
+
       const all = getAllExpenses();
       const key = makeEventKey(dayIdx, itemIdx);
       if (!Array.isArray(all[key])) all[key] = [];
       all[key].push({
         id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-        sourceType: sourceType || "general",
+        sourceType,
         dayNum: d ? d.dayNum : dayIdx + 1,
         dayLabel: d ? `${d.day} (${d.date})` : `Day ${dayIdx + 1}`,
-        eventTitle: it ? it.title : "",
-        category: category || "其他",
-        title: title.trim(),
+        eventTitle: item ? item.title : "",
+        category: cleanCat,
+        title: cleanTitle,
         currency: cleanCur,
         amount: num,
         rate: cleanRate,
@@ -1896,14 +2209,14 @@
       });
       saveAllExpenses(all);
       const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
-      showToast(`💲 已新增支出：${title.trim()} (${disp})`);
+      showToast(`💲 已記帳：${cleanTitle}（${disp}）`);
       return true;
     }
 
     function addHotelExpense(hotelIdx, title, currency, amount, rate) {
       const num = parseFloat(amount);
-      if (!title.trim() || isNaN(num) || num <= 0) {
-        showToast("請輸入有效嘅住宿項目名稱同大於 0 嘅金額");
+      if (isNaN(num) || num <= 0) {
+        showToast("請輸入有效嘅住宿金額（大於 0）");
         return false;
       }
       const cleanCur = currency === "JPY" ? "JPY" : "HKD";
@@ -1919,17 +2232,23 @@
       }
 
       const h = tripData.hotels[hotelIdx];
+      if (!h) return false;
+      const dayNum = Number(h.dayNum) || 1;
+      const matchedDay = tripData.days.find(d => d.dayNum === dayNum) || tripData.days[0];
+      const dayLabel = h.dayLabel || (matchedDay ? `${matchedDay.day} (${matchedDay.date})` : `Day ${dayNum}`);
+      const cleanTitle = (title || "").trim() || `${h.name} 房費`;
+
       const all = getAllExpenses();
       const key = makeHotelKey(hotelIdx);
       if (!Array.isArray(all[key])) all[key] = [];
       all[key].push({
         id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
         sourceType: "hotel",
-        dayNum: h && h.dayNum ? h.dayNum : (hotelIdx === 0 ? 1 : (hotelIdx === 1 ? 5 : 6)),
-        dayLabel: h && h.dayLabel ? h.dayLabel : (h ? h.dates : `酒店 ${hotelIdx + 1}`),
-        eventTitle: h ? h.name : "酒店住宿",
+        dayNum,
+        dayLabel,
+        eventTitle: h.name,
         category: "住宿/行李",
-        title: title.trim(),
+        title: cleanTitle,
         currency: cleanCur,
         amount: num,
         rate: cleanRate,
@@ -1937,7 +2256,7 @@
       });
       saveAllExpenses(all);
       const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
-      showToast(`🏨 已記錄酒店付款：${disp}`);
+      showToast(`🏨 已登記住宿付款：${disp}（已計入支出總覽）`);
       return true;
     }
 
@@ -1947,8 +2266,355 @@
       if (!Array.isArray(all[key])) return;
       all[key] = all[key].filter(e => e.id !== expId);
       saveAllExpenses(all);
-      showToast("🗑️ 已刪除酒店付款記錄");
+      showToast("🗑️ 已刪除住宿支出記錄");
       openHotelExpenseModal(hotelIdx);
+      renderAll();
+    }
+
+    function addMealExpense(dayIdx, mealKey, mealLabel, restaurantName, currency, amount, rate) {
+      const num = parseFloat(amount);
+      if (isNaN(num) || num <= 0) {
+        showToast("請輸入有效嘅餐飲金額（大於 0）");
+        return false;
+      }
+      const cleanCur = currency === "JPY" ? "JPY" : "HKD";
+      let cleanRate = 1;
+      if (cleanCur === "JPY") {
+        const parsedRate = parseFloat(rate);
+        if (isNaN(parsedRate) || parsedRate <= 0) {
+          showToast("請輸入有效嘅日元兌港元匯率（例如 0.052）");
+          return false;
+        }
+        cleanRate = parsedRate;
+        saveJpyRate(cleanRate);
+      }
+
+      const d = tripData.days[dayIdx];
+      const chosenName = (restaurantName || "").trim() || getSelectedRestaurantName(dayIdx, mealKey) || mealLabel;
+      const itemTitle = `${mealLabel}：${chosenName}`;
+
+      const all = getAllExpenses();
+      const key = getMealExpenseKey(dayIdx, mealKey);
+      if (!Array.isArray(all[key])) all[key] = [];
+      all[key].push({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        sourceType: "meal",
+        mealKey,
+        dayNum: d ? d.dayNum : dayIdx + 1,
+        dayLabel: d ? `${d.day} (${d.date})` : `Day ${dayIdx + 1}`,
+        eventTitle: `${mealLabel}（${chosenName}）`,
+        category: "餐飲",
+        title: itemTitle,
+        currency: cleanCur,
+        amount: num,
+        rate: cleanRate,
+        createdAt: Date.now()
+      });
+      saveAllExpenses(all);
+      const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
+      showToast(`🍽️ 已記帳 ${mealLabel}：${disp}（已計入支出總匯）`);
+      return true;
+    }
+
+    function deleteMealExpense(dayIdx, mealKey, expId) {
+      const all = getAllExpenses();
+      const key = getMealExpenseKey(dayIdx, mealKey);
+      if (!Array.isArray(all[key])) return;
+      all[key] = all[key].filter(e => e.id !== expId);
+      saveAllExpenses(all);
+      showToast("🗑️ 已刪除餐飲支出記錄");
+      openDayMealModal(dayIdx, mealKey);
+      renderAll();
+    }
+
+    function openDayMealModal(dayIdx, mealKey) {
+      activeMealModalTarget = { dayIdx, mealKey };
+      const d = tripData.days[dayIdx];
+      if (!d) return;
+
+      const mealConfig = {
+        breakfast: { label: "早餐", icon: "🌅" },
+        lunch: { label: "午餐", icon: "🥪" },
+        dinner: { label: "晚餐", icon: "🥩" }
+      }[mealKey] || { label: "餐飲", icon: "🍽️" };
+
+      const rawOpts = (d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const options = rawOpts.map(o => enrichRestaurantMetadata(o, mealKey, d.area));
+      const currentSelected = getSelectedRestaurantName(dayIdx, mealKey);
+      const mealExps = getMealExpenses(dayIdx, mealKey);
+      const mealTotalHkd = mealExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+      const currentRate = getSavedJpyRate();
+
+      const matchedOpt = options.find(o => o.name === currentSelected);
+      const activeBookingUrl = matchedOpt && matchedOpt.bookingUrl
+        ? matchedOpt.bookingUrl
+        : (options.find(o => o.bookingUrl)?.bookingUrl || "");
+
+      const optionsHtml = options.length > 0
+        ? options.map((opt, oIdx) => {
+            const isPicked = currentSelected === opt.name;
+            const resInfo = getReservationInfo(dayIdx, mealKey, opt.name);
+            const resBadge = resInfo && resInfo.time
+              ? `<span class="meal-mini-tag booked">⏰ 已訂 ${escapeHtml(resInfo.time)}</span>`
+              : "";
+            return `
+              <div class="dining-opt-card ${resInfo && resInfo.time ? "is-booked" : ""}" style="${isPicked ? "border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);" : ""}" onclick="pickRestaurantForDayMeal(${dayIdx}, '${mealKey}', ${oIdx})">
+                <div class="dining-opt-top">
+                  <span class="dining-opt-name">${isPicked ? "✅ " : ""}${escapeHtml(opt.name)}</span>
+                  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                    ${resBadge}
+                    <span class="tag ${mealKey === "dinner" ? "crimson" : "green"}">${isPicked ? "已選食呢間" : "點選此餐廳"}</span>
+                  </div>
+                </div>
+                <div class="dining-opt-sub">🍽️ <strong>主打：</strong>${escapeHtml(opt.signatureDishes)}</div>
+                <div class="dining-meta-grid">
+                  <div>💴 <strong>預算：</strong>${escapeHtml(opt.budget || "-")} ・ ⏳ <strong>排隊：</strong>${escapeHtml(opt.queueTime || "-")}</div>
+                  <div>📅 <strong>預約：</strong>${escapeHtml(opt.bookingMethod || "-")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-meta">當日暫無預設餐飲選項，你亦可以直接喺下方輸入餐廳名稱記帳。</div>`;
+
+      const expListHtml = mealExps.length > 0
+        ? mealExps.map(r => {
+            const orig = formatOriginalCurrency(r);
+            const hkdEq = computeHkdAmount(r);
+            return `
+              <div class="exp-list-item">
+                <div>
+                  <strong>${escapeHtml(r.title)}</strong>
+                  ${r.currency === "JPY" ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ 折合 HK$${formatMoney(hkdEq)}</div>` : ""}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-weight:800;color:var(--green);">${orig}</span>
+                  <button type="button" class="exp-del-btn" onclick="deleteMealExpense(${dayIdx}, '${mealKey}', '${escapeAttr(r.id)}')">刪除</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-meta" style="margin-bottom:8px;">此餐暫未輸入實際花費。</div>`;
+
+      const bookingLinkHtml = activeBookingUrl
+        ? `<div style="margin-top:8px;">
+             <a class="btn-action btn-map" style="width:100%;" href="${escapeAttr(activeBookingUrl)}" target="_blank" rel="noopener">🔗 開啟訂枱／預約連結</a>
+           </div>`
+        : "";
+
+      document.getElementById("modalTime").textContent = `${mealConfig.icon} ${d.day} (${d.date}) ・ ${mealConfig.label}選店與記帳`;
+      document.getElementById("modalTitle").textContent = `${d.day} ${mealConfig.label}：${currentSelected || "請選擇餐廳"}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="sheet-sec traffic">
+          <div class="sheet-sec-label">🍽️ 從「精選餐飲」揀選當日${mealConfig.label}食邊間</div>
+          <div class="info-meta" style="margin-bottom:8px;">撳任何一間餐廳卡片即可設為當日${mealConfig.label}所選餐廳：</div>
+          ${optionsHtml}
+          <div class="exp-field" style="margin-top:8px;">
+            <label for="mealCustomNameInput">自訂／已選餐廳名稱</label>
+            <input id="mealCustomNameInput" class="exp-input" type="text" value="${escapeAttr(currentSelected)}" placeholder="例如：神座拉麵（LUCUA 大阪店）" onchange="saveCustomMealName(${dayIdx}, '${mealKey}', this.value)" />
+          </div>
+          ${bookingLinkHtml}
+        </div>
+        <div class="sheet-sec tip">
+          <div class="sheet-sec-label">💲 ${mealConfig.label}花費記帳（已入帳小計：HK$${formatMoney(mealTotalHkd)}）</div>
+          ${expListHtml}
+          <div class="exp-form-grid" style="margin-top:8px;">
+            <div class="exp-field">
+              <label for="mealCurrencyInput">貨幣</label>
+              <select id="mealCurrencyInput" class="exp-select" onchange="toggleMealRateField()">
+                <option value="JPY" selected>日元 (JPY ¥)</option>
+                <option value="HKD">港元 (HKD $)</option>
+              </select>
+            </div>
+            <div class="exp-field">
+              <label for="mealAmountInput">用咗幾多錢</label>
+              <input id="mealAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 4800 或 280" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="exp-form-grid" id="mealRateFieldWrap">
+            <div class="exp-field" style="grid-column: 1 / -1;">
+              <label for="mealRateInput">當時匯率 (1 日元 = ? 港元)</label>
+              <input id="mealRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
+            </div>
+          </div>
+          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitMealExpense(${dayIdx}, '${mealKey}', '${mealConfig.label}')">💾 儲存${mealConfig.label}支出（自動計入支出總匯）</button>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">完成並關閉</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function pickRestaurantForDayMeal(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      const opts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const chosen = opts[optIdx];
+      if (!chosen) return;
+      setSelectedRestaurant(dayIdx, mealKey, chosen.name);
+      showToast(`🍽️ 已選餐廳：${chosen.name}`);
+      openDayMealModal(dayIdx, mealKey);
+      renderAll();
+    }
+
+    function saveCustomMealName(dayIdx, mealKey, val) {
+      setSelectedRestaurant(dayIdx, mealKey, val);
+      renderAll();
+    }
+
+    function toggleMealRateField() {
+      const cur = document.getElementById("mealCurrencyInput")?.value;
+      const wrap = document.getElementById("mealRateFieldWrap");
+      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
+    }
+
+    function submitMealExpense(dayIdx, mealKey, mealLabel) {
+      const cur = document.getElementById("mealCurrencyInput")?.value || "JPY";
+      const amt = document.getElementById("mealAmountInput")?.value;
+      const rate = document.getElementById("mealRateInput")?.value || getSavedJpyRate();
+      const customName = document.getElementById("mealCustomNameInput")?.value || "";
+      if (customName.trim()) {
+        setSelectedRestaurant(dayIdx, mealKey, customName.trim());
+      }
+      if (addMealExpense(dayIdx, mealKey, mealLabel, customName, cur, amt, rate)) {
+        openDayMealModal(dayIdx, mealKey);
+        renderAll();
+      }
+    }
+
+    function openDiningRestaurantPopup(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      if (!d) return;
+      const mealLabel = { breakfast: "早餐", lunch: "午餐", dinner: "晚餐" }[mealKey] || "餐飲";
+      const rawOpts = (d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const rawOpt = rawOpts[optIdx];
+      if (!rawOpt) return;
+
+      const opt = enrichRestaurantMetadata(rawOpt, mealKey, d.area);
+      const resInfo = getReservationInfo(dayIdx, mealKey, opt.name);
+      const bookedTime = resInfo && resInfo.time ? resInfo.time : "";
+      const isSelected = getSelectedRestaurantName(dayIdx, mealKey) === opt.name;
+
+      document.getElementById("modalTime").textContent = `${d.day} (${d.date}) ・ ${mealLabel}精選詳情`;
+      document.getElementById("modalTitle").textContent = opt.name;
+
+      const bookingSectionHtml = opt.supportsBooking
+        ? `
+          <div class="sheet-sec traffic">
+            <div class="sheet-sec-label">📅 餐廳訂枱連結與預約資訊</div>
+            <div class="sheet-sec-body" style="margin-bottom:8px;">預約方式：${escapeHtml(opt.bookingMethod || "支援線上訂位／預約")}</div>
+            <a class="btn-action btn-map" style="width:100%;" href="${escapeAttr(opt.bookingUrl)}" target="_blank" rel="noopener">🔗 ${escapeHtml(opt.bookingLabel)}</a>
+          </div>
+        `
+        : `
+          <div class="sheet-sec">
+            <div class="sheet-sec-label">📅 預約／入座方式</div>
+            <div class="sheet-sec-body">${escapeHtml(opt.bookingMethod || "免預約，現場排隊或入座")}</div>
+          </div>
+        `;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="sheet-sec tip">
+          <div class="sheet-sec-label">🍖 主打食咩</div>
+          <div class="sheet-sec-body">${escapeHtml(opt.signatureDishes)}</div>
+        </div>
+        <div class="sheet-sec">
+          <div class="sheet-sec-label">💬 食評與溫馨提示</div>
+          <div class="sheet-sec-body">${escapeHtml(opt.review)}</div>
+        </div>
+        <div class="sheet-sec">
+          <div class="sheet-sec-label">💴 預算與排隊參考</div>
+          <div class="sheet-sec-body">• 每人預算：${escapeHtml(opt.budget || "-")}\n• 排隊時間：${escapeHtml(opt.queueTime || "-")}</div>
+        </div>
+        ${bookingSectionHtml}
+        <div class="sheet-sec" style="border-left:4px solid var(--gold);">
+          <div class="sheet-sec-label">⏰ 訂枱時間標籤（已訂可 Tag 幾點）</div>
+          <div class="exp-form-grid" style="margin-top:6px;">
+            <div class="exp-field">
+              <label for="popupBookTimeInput">已訂時間（例如 19:30 或 18:45）</label>
+              <input id="popupBookTimeInput" class="exp-input" type="text" value="${escapeAttr(bookedTime)}" placeholder="輸入時間，例如 19:30" />
+            </div>
+            <div class="exp-field" style="justify-content:flex-end;">
+              <button type="button" class="btn-action btn-bm" style="width:100%;" onclick="saveReservationFromPopup(${dayIdx}, '${mealKey}', ${optIdx})">🏷️ 儲存訂枱時間</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalActions").innerHTML = `
+        <button type="button" class="btn-action btn-exp" onclick="pickRestaurantForDayMeal(${dayIdx}, '${mealKey}', ${optIdx}); closeModal('detailModal');">
+          ${isSelected ? "✅ 已選為當日此餐" : `🍽️ 選為當日${mealLabel}`}
+        </button>
+        <button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(opt.name)}', '${escapeAttr(opt.name)}')">📍 地圖</button>
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function promptReserveTimeOnCard(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      if (!d) return;
+      const rawOpts = (d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const opt = rawOpts[optIdx];
+      if (!opt) return;
+      const existing = getReservationInfo(dayIdx, mealKey, opt.name);
+      const currentVal = existing && existing.time ? existing.time : "";
+
+      document.getElementById("modalTime").textContent = `🏷️ 訂枱時間標籤 ・ ${d.day}`;
+      document.getElementById("modalTitle").textContent = opt.name;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="sheet-sec tip">
+          <div class="sheet-sec-label">⏰ 標記已訂枱時間</div>
+          <div class="info-meta" style="margin-bottom:8px;">如果呢間餐廳已經訂好枱，輸入訂枱時間（例如 <strong>19:30</strong>），卡片就會顯示已訂時間標籤；留空並儲存則可取消標籤。</div>
+          <div class="exp-field">
+            <label for="cardBookTimeInput">訂枱時間</label>
+            <input id="cardBookTimeInput" class="exp-input" type="text" value="${escapeAttr(currentVal)}" placeholder="例如：19:30" />
+          </div>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button type="button" class="btn-action btn-bm" onclick="confirmCardReservationTime(${dayIdx}, '${mealKey}', ${optIdx})">💾 儲存時間標籤</button>
+        ${currentVal ? `<button type="button" class="btn-action" style="background:var(--card-sub);color:var(--crimson);border:1px solid var(--border);" onclick="clearCardReservationTime(${dayIdx}, '${mealKey}', ${optIdx})">清除標籤</button>` : ""}
+        <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">取消</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function confirmCardReservationTime(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      const rawOpts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const opt = rawOpts[optIdx];
+      if (!opt) return;
+      const val = document.getElementById("cardBookTimeInput")?.value || "";
+      setReservationTime(dayIdx, mealKey, opt.name, val);
+      closeModal("detailModal");
+      if (val.trim()) {
+        showToast(`⏰ 已標記訂枱時間：${val.trim()}`);
+      } else {
+        showToast("已清除訂枱時間標籤");
+      }
+      renderAll();
+    }
+
+    function clearCardReservationTime(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      const rawOpts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const opt = rawOpts[optIdx];
+      if (!opt) return;
+      setReservationTime(dayIdx, mealKey, opt.name, "");
+      closeModal("detailModal");
+      showToast("已清除訂枱時間標籤");
+      renderAll();
+    }
+
+    function saveReservationFromPopup(dayIdx, mealKey, optIdx) {
+      const d = tripData.days[dayIdx];
+      const rawOpts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const opt = rawOpts[optIdx];
+      if (!opt) return;
+      const val = document.getElementById("popupBookTimeInput")?.value || "";
+      setReservationTime(dayIdx, mealKey, opt.name, val);
+      showToast(val.trim() ? `⏰ 已儲存訂枱時間：${val.trim()}` : "已清除訂枱時間標籤");
+      openDiningRestaurantPopup(dayIdx, mealKey, optIdx);
       renderAll();
     }
 
@@ -2829,7 +3495,7 @@
       const filterBarHtml = `
         <div class="status-bar">
           <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP¥${limitText}/人</span>
-          <span class="info-meta" style="margin:0;">早午順路輕食為主</span>
+          <span class="info-meta" style="margin:0;">點擊餐廳卡片睇主打食咩、食評及訂枱</span>
         </div>
         <div class="filter-row">
           <button type="button" class="filter-chip ${diningMealFilter === "all" ? "active" : ""}" onclick="setDiningFilter('all')">🍽️ 全部時段</button>
@@ -2853,19 +3519,35 @@
           const list = Array.isArray(opts[slot.key]) ? opts[slot.key] : [];
           if (list.length === 0) return "";
 
-          const cardsHtml = list.map(opt => `
-            <div class="dining-opt-card">
-              <div class="dining-opt-top">
-                <span class="dining-opt-name">${escapeHtml(opt.name)}</span>
-                <span class="tag ${slot.key === "dinner" ? "crimson" : "green"}">${escapeHtml(opt.type || slot.label)}</span>
+          const cardsHtml = list.map((rawOpt, oIdx) => {
+            const opt = enrichRestaurantMetadata(rawOpt, slot.key, d.area);
+            const resInfo = getReservationInfo(dIdx, slot.key, opt.name);
+            const bookedTime = resInfo && resInfo.time ? resInfo.time : "";
+            const isPicked = getSelectedRestaurantName(dIdx, slot.key) === opt.name;
+
+            return `
+              <div class="dining-opt-card ${bookedTime ? "is-booked" : ""}" onclick="openDiningRestaurantPopup(${dIdx}, '${slot.key}', ${oIdx})">
+                <div class="dining-opt-top">
+                  <span class="dining-opt-name">${isPicked ? "✅ " : ""}${escapeHtml(opt.name)}</span>
+                  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                    ${bookedTime ? `<span class="meal-mini-tag booked">⏰ 已訂 ${escapeHtml(bookedTime)}</span>` : ""}
+                    <span class="tag ${slot.key === "dinner" ? "crimson" : "green"}">${escapeHtml(opt.type || slot.label)}</span>
+                  </div>
+                </div>
+                <div class="dining-opt-sub">🍖 <strong>主打：</strong>${escapeHtml(opt.signatureDishes)}</div>
+                <div class="dining-meta-grid">
+                  <div>💴 <strong>預算：</strong>${escapeHtml(opt.budget || "-")} ・ ⏳ <strong>排隊：</strong>${escapeHtml(opt.queueTime || "-")}</div>
+                  <div>📅 <strong>預約：</strong>${escapeHtml(opt.bookingMethod || "-")}</div>
+                </div>
+                <div class="dining-card-foot" onclick="event.stopPropagation()">
+                  <button type="button" class="reserve-tag-btn ${bookedTime ? "booked" : ""}" onclick="promptReserveTimeOnCard(${dIdx}, '${slot.key}', ${oIdx})">
+                    ${bookedTime ? `⏰ 已訂 ${escapeHtml(bookedTime)}（改時間）` : "🏷️ 標記已訂枱時間"}
+                  </button>
+                  <span class="dining-click-hint" onclick="openDiningRestaurantPopup(${dIdx}, '${slot.key}', ${oIdx})">食評・訂枱詳情 ›</span>
+                </div>
               </div>
-              <div class="dining-meta-grid">
-                <div>💴 <strong>預算：</strong>${escapeHtml(opt.budget || "-")}</div>
-                <div>⏳ <strong>排隊時間：</strong>${escapeHtml(opt.queueTime || "-")}</div>
-                <div>📅 <strong>預約方法：</strong>${escapeHtml(opt.bookingMethod || "-")}</div>
-              </div>
-            </div>
-          `).join("");
+            `;
+          }).join("");
 
           return `
             <div class="meal-slot-block">
@@ -2892,6 +3574,31 @@
       }).join("");
 
       return filterBarHtml + daysHtml;
+    }
+
+    function renderDayMealBox(dayIdx, mealKey, icon, label) {
+      const d = tripData.days[dayIdx];
+      const chosenName = getSelectedRestaurantName(dayIdx, mealKey);
+      const mealExps = getMealExpenses(dayIdx, mealKey);
+      const mealTotalHkd = mealExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+
+      const opts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
+      const matchedRes = opts.map(o => getReservationInfo(dayIdx, mealKey, o.name)).find(r => r && r.time);
+
+      const displayText = chosenName || `${label}（點選揀餐廳）`;
+      const badges = [];
+      if (chosenName) badges.push(`<span class="meal-mini-tag pick">已選</span>`);
+      if (matchedRes && matchedRes.time) badges.push(`<span class="meal-mini-tag booked">⏰ ${escapeHtml(matchedRes.time)}</span>`);
+      if (mealExps.length > 0) badges.push(`<span class="meal-mini-tag paid">💲 HK$${formatMoney(mealTotalHkd)}</span>`);
+      else badges.push(`<span class="meal-mini-tag pick">+ 記帳</span>`);
+
+      return `
+        <div class="meal-box interactive-meal" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
+          <strong>${icon} ${label}</strong>
+          <div class="meal-selected-name">${escapeHtml(displayText)}</div>
+          <div class="meal-meta-row">${badges.join("")}</div>
+        </div>
+      `;
     }
 
     function render() {
@@ -2931,9 +3638,9 @@
             </div>
             <div class="hero-title">${escapeHtml(d.area)}</div>
             <div class="hero-meals">
-              <div class="meal-box"><strong>🌅 早餐</strong>${escapeHtml(d.breakfast || "早餐")}</div>
-              <div class="meal-box"><strong>🥪 午餐</strong>${escapeHtml(d.lunch || "午餐")}</div>
-              <div class="meal-box"><strong>🥩 晚餐</strong>${escapeHtml(d.dinner || "晚餐")}</div>
+              ${renderDayMealBox(selectedDay, "breakfast", "🌅", "早餐")}
+              ${renderDayMealBox(selectedDay, "lunch", "🥪", "午餐")}
+              ${renderDayMealBox(selectedDay, "dinner", "🥩", "晚餐")}
             </div>
           </div>
           <div class="timeline">${timelineHtml}</div>
@@ -3145,6 +3852,17 @@
       toggleHotelRateField,
       submitHotelPurchase,
       deleteHotelExpense,
+      openDayMealModal,
+      pickRestaurantForDayMeal,
+      saveCustomMealName,
+      toggleMealRateField,
+      submitMealExpense,
+      deleteMealExpense,
+      openDiningRestaurantPopup,
+      promptReserveTimeOnCard,
+      confirmCardReservationTime,
+      clearCardReservationTime,
+      saveReservationFromPopup,
       openEventModal,
       openInfoModal,
       closeModal,
