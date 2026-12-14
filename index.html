@@ -372,6 +372,11 @@
       align-items: center;
       gap: 3px;
     }
+    .ticket-badge-btn.purchased {
+      border-color: rgba(5, 150, 105, 0.45);
+      background: var(--green-soft);
+      color: var(--green);
+    }
     .bm-btn {
       border: 1px solid var(--border);
       background: var(--card-sub);
@@ -1145,6 +1150,9 @@
       ],
       hotels: [
         {
+          id: "hotel_osaka_hearton",
+          dayNum: 1,
+          dayLabel: "Day 1 (12/17 住宿)",
           dates: "12/17 (四) – 12/21 (一) • 4晚",
           name: "哈頓西梅田飯店 (Hearton Hotel Nishi Umeda)",
           addr: "〒530-0001 大阪府大阪市北區梅田3-3-55",
@@ -1153,6 +1161,9 @@
           note: "距地鐵四橋線西梅田站步行約 3 分鐘平路；12/20 晚於前台寄黑貓宅急便 3 件大行李往京都蒙特利酒店（指定 12/22 送達）。"
         },
         {
+          id: "hotel_arima_gyoen",
+          dayNum: 5,
+          dayLabel: "Day 5 (12/21 住宿)",
           dates: "12/21 (一) – 12/22 (二) • 1晚",
           name: "神戶有馬御苑旅館 (Arima Gyoen)",
           addr: "〒651-1401 兵庫縣神戶市北區有馬町1296",
@@ -1161,6 +1172,9 @@
           note: "距有馬溫泉站及高速巴士站步行 2–3 分平路；設金泉與銀泉大浴場；含一泊二食會席料理（嚴格不吃蟹）；12/22 12:30 設免費接駁車往空中纜車站。"
         },
         {
+          id: "hotel_kyoto_monterey",
+          dayNum: 6,
+          dayLabel: "Day 6 (12/22 住宿)",
           dates: "12/22 (二) – 12/26 (六) • 4晚",
           name: "京都蒙特利酒店 (Hotel Monterey Kyoto)",
           addr: "〒604-8161 京都府京都市中京區烏丸通三條下ル饅頭屋町604",
@@ -1256,6 +1270,21 @@
       const d = tripData.days[dayIdx];
       const it = d && d.items && d.items[itemIdx];
       return `${d ? d.isoDate : "d" + dayIdx}__${it ? it.time : "t" + itemIdx}__${itemIdx}`;
+    }
+
+    function makeHotelKey(hotelIdx) {
+      const h = tripData.hotels && tripData.hotels[hotelIdx];
+      return `hotel__${h && h.id ? h.id : hotelIdx}`;
+    }
+
+    function getTicketExpenses(dayIdx, itemIdx) {
+      return getEventExpenses(dayIdx, itemIdx).filter(r => r.sourceType === "ticket" || r.category === "門票");
+    }
+
+    function getHotelExpenses(hotelIdx) {
+      const all = getAllExpenses();
+      const key = makeHotelKey(hotelIdx);
+      return Array.isArray(all[key]) ? all[key] : [];
     }
 
     function getBookmarks() {
@@ -1393,18 +1422,18 @@
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
         onAuthStateChanged(auth, (user) => {
           currentUser = user;
           if (user) {
             subscribeToCloudRoom();
           }
         });
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
       } catch (err) {
         console.error("Firebase init error:", err);
         cloudStatus = "offline";
@@ -1413,40 +1442,30 @@
     }
 
     async function importItineraryJsonText(rawText) {
-      const trimmed = String(rawText || "").trim();
-      if (!trimmed) {
-        showToast("請貼上行程 JSON 內容");
-        return false;
-      }
       try {
-        const parsed = JSON.parse(trimmed);
+        const parsed = JSON.parse(String(rawText || "").trim());
         if (!isValidTripData(parsed)) {
-          showToast("JSON 格式不完整，必須包含 days、hotels 及 food 陣列");
+          showToast("❌ JSON 格式不符：必須包含 days、hotels 及 food 陣列");
           return false;
         }
         tripData = parsed;
         saveCachedTripData(parsed);
-        if (selectedDay >= tripData.days.length) selectedDay = 0;
+        selectedDay = 0;
         renderAll();
-
-        if (db && currentUser) {
-          const synced = await pushStateToCloud({ includeItinerary: true });
-          if (synced) {
-            showToast("✅ 新行程已成功匯入並同步至 Firestore！");
-          } else {
-            showToast("⚠️ 已更新本機行程，但 Firestore 寫入失敗");
-          }
+        const synced = await pushStateToCloud({ includeItinerary: true });
+        if (synced) {
+          showToast("✅ 已匯入新行程並同步至 Firestore！");
         } else {
-          showToast("✅ 已更新本機行程（離線模式）");
+          showToast("✅ 已更新本機行程（連線 Firestore 後將自動同步）");
         }
         return true;
       } catch (e) {
-        showToast("❌ JSON 語法錯誤，請檢查括號或引號");
+        showToast("❌ JSON 解析失敗，請檢查括號或逗號格式");
         return false;
       }
     }
 
-    function addEventExpense(dayIdx, itemIdx, category, title, currency, amount, rate) {
+    function addEventExpense(dayIdx, itemIdx, category, title, currency, amount, rate, sourceType = "general") {
       const num = parseFloat(amount);
       if (!title.trim() || isNaN(num) || num <= 0) {
         showToast("請輸入有效嘅支出標題同大於 0 嘅金額");
@@ -1471,6 +1490,7 @@
       if (!Array.isArray(all[key])) all[key] = [];
       all[key].push({
         id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        sourceType: sourceType || "general",
         dayNum: d ? d.dayNum : dayIdx + 1,
         dayLabel: d ? `${d.day} (${d.date})` : `Day ${dayIdx + 1}`,
         eventTitle: it ? it.title : "",
@@ -1485,6 +1505,58 @@
       const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
       showToast(`💲 已新增支出：${title.trim()} (${disp})`);
       return true;
+    }
+
+    function addHotelExpense(hotelIdx, title, currency, amount, rate) {
+      const num = parseFloat(amount);
+      if (!title.trim() || isNaN(num) || num <= 0) {
+        showToast("請輸入有效嘅住宿項目名稱同大於 0 嘅金額");
+        return false;
+      }
+      const cleanCur = currency === "JPY" ? "JPY" : "HKD";
+      let cleanRate = 1;
+      if (cleanCur === "JPY") {
+        const parsedRate = parseFloat(rate);
+        if (isNaN(parsedRate) || parsedRate <= 0) {
+          showToast("請輸入有效嘅日元兌港元匯率（例如 0.052）");
+          return false;
+        }
+        cleanRate = parsedRate;
+        saveJpyRate(cleanRate);
+      }
+
+      const h = tripData.hotels[hotelIdx];
+      const all = getAllExpenses();
+      const key = makeHotelKey(hotelIdx);
+      if (!Array.isArray(all[key])) all[key] = [];
+      all[key].push({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        sourceType: "hotel",
+        dayNum: h && h.dayNum ? h.dayNum : (hotelIdx === 0 ? 1 : (hotelIdx === 1 ? 5 : 6)),
+        dayLabel: h && h.dayLabel ? h.dayLabel : (h ? h.dates : `酒店 ${hotelIdx + 1}`),
+        eventTitle: h ? h.name : "酒店住宿",
+        category: "住宿/行李",
+        title: title.trim(),
+        currency: cleanCur,
+        amount: num,
+        rate: cleanRate,
+        createdAt: Date.now()
+      });
+      saveAllExpenses(all);
+      const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
+      showToast(`🏨 已記錄酒店付款：${disp}`);
+      return true;
+    }
+
+    function deleteHotelExpense(hotelIdx, expId) {
+      const all = getAllExpenses();
+      const key = makeHotelKey(hotelIdx);
+      if (!Array.isArray(all[key])) return;
+      all[key] = all[key].filter(e => e.id !== expId);
+      saveAllExpenses(all);
+      showToast("🗑️ 已刪除酒店付款記錄");
+      openHotelExpenseModal(hotelIdx);
+      renderAll();
     }
 
     window.openItineraryImportModal = function() {
@@ -1722,113 +1794,135 @@
       document.body.classList.toggle("no-day-strip", !showStrip);
       if (!showStrip) return;
 
-      const list = getBookmarks();
-      const bmDaySet = new Set(list.map(b => b.dayIdx));
-
       scroller.innerHTML = tripData.days.map((d, idx) => {
-        const st = getDayTemporalState(d.isoDate);
-        const hasBm = bmDaySet.has(idx);
-        const subText = hasBm ? "🔖書籤" : (st === "past" ? "已過" : (st === "today" ? "今日" : d.date.split(" ")[1]));
+        const state = getDayTemporalState(d.isoDate);
+        const cls = [
+          "day-pill",
+          idx === selectedDay ? "active" : "",
+          state === "past" ? "past" : "",
+          state === "today" ? "today" : ""
+        ].filter(Boolean).join(" ");
         return `
-          <button class="day-pill ${idx === selectedDay ? "active" : ""} ${st}" onclick="selectDay(${idx})">
-            <div>${d.day} ${d.date.split(" ")[0]}</div>
-            <div class="day-pill-sub">${subText}</div>
+          <button class="${cls}" onclick="selectDay(${idx})">
+            <div>${d.day}</div>
+            <div class="day-pill-sub">${d.date.split(" ")[0]}</div>
           </button>
         `;
       }).join("");
     }
 
     function selectDay(idx, scrollToItemIdx = null) {
-      currentTab = "itinerary";
       selectedDay = idx;
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === "itinerary"));
+      currentTab = "itinerary";
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const itBtn = document.querySelector('[data-nav="itinerary"]');
+      if (itBtn) itBtn.classList.add("active");
       renderAll();
+
+      const pill = document.getElementById("dayScroller").children[idx];
+      if (pill) pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
       if (scrollToItemIdx !== null) {
-        requestAnimationFrame(() => {
-          const card = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
-          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
+        setTimeout(() => {
+          const cardEl = document.getElementById(`event-${idx}-${scrollToItemIdx}`);
+          if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
     function returnToItinerary() {
-      currentTab = "itinerary";
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.nav === "itinerary");
-      });
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const itBtn = document.querySelector('[data-nav="itinerary"]');
+      switchTab("itinerary", itBtn);
     }
 
     function switchTab(tab, btn) {
       currentTab = tab;
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.nav === tab);
-      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openPopupMap(query, titleText) {
-      const q = String(query || titleText || "大阪").trim();
-      const encoded = encodeURIComponent(q);
-      document.getElementById("mapModalTitle").textContent = titleText || q;
-      document.getElementById("mapIframe").src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      document.getElementById("mapExternalBtn").href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+    function openPopupMap(query, label) {
+      const q = String(query || label || "Osaka").trim();
+      const titleEl = document.getElementById("mapModalTitle");
+      const iframe = document.getElementById("mapIframe");
+      const extBtn = document.getElementById("mapExternalBtn");
+
+      titleEl.textContent = label || q;
+      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      extBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
       document.getElementById("mapModal").classList.add("open");
     }
 
     function openExpenseModal(dayIdx, itemIdx) {
       activeExpenseTarget = { dayIdx, itemIdx };
-      const d = tripData.days[dayIdx];
-      const item = d.items[itemIdx];
-      document.getElementById("expModalTitle").textContent = `${d.day} ・ ${item.title}`;
       renderExpenseModalContent();
       document.getElementById("expenseModal").classList.add("open");
+    }
+
+    function toggleExpenseRateField() {
+      const cur = document.getElementById("expCurrencyInput")?.value;
+      const wrap = document.getElementById("expRateFieldWrap");
+      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
     }
 
     function renderExpenseModalContent() {
       if (!activeExpenseTarget) return;
       const { dayIdx, itemIdx } = activeExpenseTarget;
+      const d = tripData.days[dayIdx];
+      const item = d.items[itemIdx];
       const list = getEventExpenses(dayIdx, itemIdx);
-      const totalHkd = list.reduce((sum, r) => sum + computeHkdAmount(r), 0);
+      const totalHkd = list.reduce((s, r) => s + computeHkdAmount(r), 0);
       const currentRate = getSavedJpyRate();
 
-      const catOptions = EXPENSE_CATEGORIES.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
+      document.getElementById("expModalTitle").textContent = `${d.day}・${item.title}`;
 
-      const rowsHtml = list.length > 0
+      const listHtml = list.length > 0
         ? list.map(r => {
-            const origStr = formatOriginalCurrency(r);
-            const hkdVal = computeHkdAmount(r);
-            const rateSub = (r.currency === "JPY")
-              ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ 約 HK$${formatMoney(hkdVal)}</div>`
+            const origDisp = formatOriginalCurrency(r);
+            const hkdEq = computeHkdAmount(r);
+            const subRate = r.currency === "JPY"
+              ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ 折合 HK$${formatMoney(hkdEq)}</div>`
               : "";
             return `
               <div class="exp-list-item">
                 <div>
-                  <span class="tag green" style="margin-right:6px;">${escapeHtml(r.category)}</span>
+                  <span class="tag green" style="margin-right:5px;">${escapeHtml(r.category)}</span>
                   <strong>${escapeHtml(r.title)}</strong>
-                  ${rateSub}
+                  ${subRate}
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                  <span style="font-weight:800;color:var(--green);">${origStr}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-weight:800;color:var(--green);">${origDisp}</span>
                   <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
                 </div>
               </div>
             `;
           }).join("")
-        : `<div class="info-meta" style="text-align:center;padding:10px 0;">此 Event 暫時未有支出記錄，可於上方新增。</div>`;
+        : `<div class="info-meta" style="margin-bottom:8px;">此 Event 暫時未有支出記錄。</div>`;
 
       document.getElementById("expModalContent").innerHTML = `
-        <div class="sheet-sec traffic" style="margin-bottom:12px;">
-          <div class="sheet-sec-label">➕ 新增支出記錄</div>
+        <div class="sheet-sec">
+          <div class="sheet-sec-label">📋 已記錄支出（折合港元小計：HK$${formatMoney(totalHkd)}）</div>
+          ${listHtml}
+        </div>
+        <div class="sheet-sec traffic">
+          <div class="sheet-sec-label">➕ 新增支出項目</div>
           <div class="exp-form-grid">
             <div class="exp-field">
-              <label for="expCategoryInput">類別</label>
-              <select id="expCategoryInput" class="exp-select">${catOptions}</select>
+              <label for="expCatInput">類別</label>
+              <select id="expCatInput" class="exp-select">
+                ${EXPENSE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("")}
+              </select>
             </div>
+            <div class="exp-field">
+              <label for="expTitleInput">支出名稱</label>
+              <input id="expTitleInput" class="exp-input" type="text" placeholder="例如：車票 / 午餐 / 門票" />
+            </div>
+          </div>
+          <div class="exp-form-grid">
             <div class="exp-field">
               <label for="expCurrencyInput">貨幣</label>
               <select id="expCurrencyInput" class="exp-select" onchange="toggleExpenseRateField()">
@@ -1836,55 +1930,34 @@
                 <option value="HKD">港元 (HKD $)</option>
               </select>
             </div>
-          </div>
-          <div class="exp-form-grid">
             <div class="exp-field">
               <label for="expAmountInput">金額</label>
-              <input id="expAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 3500 或 120" inputmode="decimal" />
+              <input id="expAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 1850 或 320" inputmode="decimal" />
             </div>
-            <div class="exp-field" id="expRateFieldWrap">
-              <label for="expRateInput">當時匯率 (1 日元 = ? 港元)</label>
+          </div>
+          <div class="exp-form-grid" id="expRateFieldWrap">
+            <div class="exp-field" style="grid-column: 1 / -1;">
+              <label for="expRateInput">當時匯率 (1 日元 = ? 港元，例如 0.052)</label>
               <input id="expRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
             </div>
           </div>
-          <div class="exp-field" style="margin-bottom:10px;">
-            <label for="expTitleInput">標題</label>
-            <input id="expTitleInput" class="exp-input" type="text" placeholder="例如：特急車票、午餐拉麵、門票" />
-          </div>
           <button class="btn-action btn-exp" style="width:100%;" onclick="submitExpenseForm()">💾 儲存支出記錄</button>
         </div>
-
-        <div class="sheet-sec">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="sheet-sec-label" style="margin:0;">📋 已記支出 (${list.length} 筆)</span>
-            <span style="font-size:13.5px;font-weight:800;color:var(--green);">折合港元：HK$${formatMoney(totalHkd)}</span>
-          </div>
-          ${rowsHtml}
-        </div>
-
         <div class="sheet-actions">
-          <button class="btn-action btn-close" onclick="closeModal('expenseModal')">完成</button>
+          <button class="btn-action btn-close" onclick="closeModal('expenseModal')">完成並關閉</button>
         </div>
       `;
-    }
-
-    function toggleExpenseRateField() {
-      const cur = document.getElementById("expCurrencyInput")?.value;
-      const wrap = document.getElementById("expRateFieldWrap");
-      if (wrap) {
-        wrap.style.display = cur === "JPY" ? "flex" : "none";
-      }
     }
 
     function submitExpenseForm() {
       if (!activeExpenseTarget) return;
       const { dayIdx, itemIdx } = activeExpenseTarget;
-      const cat = document.getElementById("expCategoryInput").value;
-      const cur = document.getElementById("expCurrencyInput").value;
+      const cat = document.getElementById("expCatInput").value;
       const title = document.getElementById("expTitleInput").value;
+      const cur = document.getElementById("expCurrencyInput").value;
       const amount = document.getElementById("expAmountInput").value;
-      const rate = document.getElementById("expRateInput")?.value || getSavedJpyRate();
-      if (addEventExpense(dayIdx, itemIdx, cat, title, cur, amount, rate)) {
+      const rate = document.getElementById("expRateInput") ? document.getElementById("expRateInput").value : getSavedJpyRate();
+      if (addEventExpense(dayIdx, itemIdx, cat, title, cur, amount, rate, "general")) {
         renderExpenseModalContent();
         renderAll();
       }
@@ -1893,19 +1966,182 @@
     function openTicketModal(dayIdx, itemIdx) {
       const d = tripData.days[dayIdx];
       const item = d.items[itemIdx];
-      document.getElementById("modalTime").textContent = `🎫 購票與票務詳情 ・ ${d.day}`;
+      const ticketExps = getTicketExpenses(dayIdx, itemIdx);
+      const isPurchased = ticketExps.length > 0;
+      const totalHkd = ticketExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+      const currentRate = getSavedJpyRate();
+
+      const statusBanner = isPurchased
+        ? `<div class="sheet-sec" style="border-left:4px solid var(--green);background:var(--green-soft);">
+             <div class="sheet-sec-label" style="color:var(--green);">✅ 狀態：已購買（折合 HK$${formatMoney(totalHkd)}，已計入支出總覽）</div>
+             <div style="margin-top:6px;">
+               ${ticketExps.map(r => `
+                 <div class="exp-list-item" style="background:var(--card);">
+                   <div>
+                     <strong>${escapeHtml(r.title)}</strong>
+                     ${r.currency === "JPY" ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}</div>` : ""}
+                   </div>
+                   <div style="display:flex;align-items:center;gap:8px;">
+                     <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
+                     <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}'); openTicketModal(${dayIdx}, ${itemIdx});">刪除</button>
+                   </div>
+                 </div>
+               `).join("")}
+             </div>
+           </div>`
+        : `<div class="sheet-sec" style="border-left:4px solid var(--crimson);">
+             <div class="sheet-sec-label" style="color:var(--crimson);">⏳ 狀態：尚未購買</div>
+             <div class="info-meta">購買後請於下方填寫實際金額並儲存，系統會自動標記為「已購買」並計入「支出總覽」。</div>
+           </div>`;
+
+      document.getElementById("modalTime").textContent = `${isPurchased ? "✅ 已購票" : "🎫 待購票"} ・ ${d.day}`;
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalBody").innerHTML = `
+        ${statusBanner}
         <div class="sheet-sec tip">
-          <div class="sheet-sec-label">🎫 需購買票券、參考價錢與預訂提示</div>
+          <div class="sheet-sec-label">📋 需購買票券、參考價錢與預訂提示</div>
           <div class="sheet-sec-body">${escapeHtml(item.ticketInfo || "此項目無額外購票說明。")}</div>
+        </div>
+        <div class="sheet-sec traffic">
+          <div class="sheet-sec-label">💳 ${isPurchased ? "補記另一筆購票金額" : "登記實際購票金額（轉為已購買）"}</div>
+          <div class="exp-form-grid">
+            <div class="exp-field">
+              <label for="tktCurrencyInput">貨幣</label>
+              <select id="tktCurrencyInput" class="exp-select" onchange="toggleTicketRateField()">
+                <option value="JPY" selected>日元 (JPY ¥)</option>
+                <option value="HKD">港元 (HKD $)</option>
+              </select>
+            </div>
+            <div class="exp-field">
+              <label for="tktAmountInput">實付總金額</label>
+              <input id="tktAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 4950 或 330" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="exp-form-grid">
+            <div class="exp-field" id="tktRateFieldWrap">
+              <label for="tktRateInput">當時匯率 (1 日元 = ? 港元)</label>
+              <input id="tktRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
+            </div>
+            <div class="exp-field">
+              <label for="tktTitleInput">票券名稱 / 備註</label>
+              <input id="tktTitleInput" class="exp-input" type="text" value="${escapeAttr(item.title + " 門票/車票")}" />
+            </div>
+          </div>
+          <button class="btn-action btn-exp" style="width:100%;" onclick="submitTicketPurchase(${dayIdx}, ${itemIdx})">✅ 確認已購買並計入支出</button>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
-        <button class="btn-action btn-exp" onclick="closeModal('detailModal'); openExpenseModal(${dayIdx}, ${itemIdx})">💲 記錄實際購票支出</button>
         <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
+    }
+
+    function toggleTicketRateField() {
+      const cur = document.getElementById("tktCurrencyInput")?.value;
+      const wrap = document.getElementById("tktRateFieldWrap");
+      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
+    }
+
+    function submitTicketPurchase(dayIdx, itemIdx) {
+      const cur = document.getElementById("tktCurrencyInput")?.value || "JPY";
+      const amt = document.getElementById("tktAmountInput")?.value;
+      const rate = document.getElementById("tktRateInput")?.value || getSavedJpyRate();
+      const title = document.getElementById("tktTitleInput")?.value || "門票/車票";
+      if (addEventExpense(dayIdx, itemIdx, "門票", title, cur, amt, rate, "ticket")) {
+        openTicketModal(dayIdx, itemIdx);
+        renderAll();
+      }
+    }
+
+    function openHotelExpenseModal(hotelIdx) {
+      const h = tripData.hotels[hotelIdx];
+      if (!h) return;
+      const list = getHotelExpenses(hotelIdx);
+      const isPaid = list.length > 0;
+      const totalHkd = list.reduce((s, r) => s + computeHkdAmount(r), 0);
+      const currentRate = getSavedJpyRate();
+
+      const statusBanner = isPaid
+        ? `<div class="sheet-sec" style="border-left:4px solid var(--green);background:var(--green-soft);">
+             <div class="sheet-sec-label" style="color:var(--green);">✅ 狀態：已付款／已入帳（折合 HK$${formatMoney(totalHkd)}，已計入支出總覽）</div>
+             <div style="margin-top:6px;">
+               ${list.map(r => `
+                 <div class="exp-list-item" style="background:var(--card);">
+                   <div>
+                     <strong>${escapeHtml(r.title)}</strong>
+                     ${r.currency === "JPY" ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}</div>` : ""}
+                   </div>
+                   <div style="display:flex;align-items:center;gap:8px;">
+                     <span style="font-weight:800;color:var(--green);">${formatOriginalCurrency(r)}</span>
+                     <button class="exp-del-btn" onclick="deleteHotelExpense(${hotelIdx}, '${escapeAttr(r.id)}')">刪除</button>
+                   </div>
+                 </div>
+               `).join("")}
+             </div>
+           </div>`
+        : `<div class="sheet-sec" style="border-left:4px solid var(--crimson);">
+             <div class="sheet-sec-label" style="color:var(--crimson);">⏳ 狀態：尚未付款 / 未入帳</div>
+             <div class="info-meta">請於下方輸入實際住宿費用（支援港元或日元及匯率），儲存後會標記為「✅ 已付款」並同步計入「支出總覽」。</div>
+           </div>`;
+
+      document.getElementById("modalTime").textContent = `${isPaid ? "✅ 已付款" : "🏨 待付款"} ・ ${h.dates}`;
+      document.getElementById("modalTitle").textContent = h.name;
+      document.getElementById("modalBody").innerHTML = `
+        ${statusBanner}
+        <div class="sheet-sec">
+          <div class="sheet-sec-label">📍 酒店資料與入住備註</div>
+          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}\n電話：${escapeHtml(h.tel)}\n時間：${escapeHtml(h.time)}\n備註：${escapeHtml(h.note)}</div>
+        </div>
+        <div class="sheet-sec traffic">
+          <div class="sheet-sec-label">💳 ${isPaid ? "新增另一筆住宿/稅項支出" : "登記住宿實付金額（轉為已付款）"}</div>
+          <div class="exp-form-grid">
+            <div class="exp-field">
+              <label for="htlCurrencyInput">貨幣</label>
+              <select id="htlCurrencyInput" class="exp-select" onchange="toggleHotelRateField()">
+                <option value="HKD" selected>港元 (HKD $)</option>
+                <option value="JPY">日元 (JPY ¥)</option>
+              </select>
+            </div>
+            <div class="exp-field">
+              <label for="htlAmountInput">實付金額</label>
+              <input id="htlAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 3582.63 或 45000" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="exp-form-grid">
+            <div class="exp-field" id="htlRateFieldWrap" style="display:none;">
+              <label for="htlRateInput">當時匯率 (1 日元 = ? 港元)</label>
+              <input id="htlRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
+            </div>
+            <div class="exp-field">
+              <label for="htlTitleInput">項目名稱</label>
+              <input id="htlTitleInput" class="exp-input" type="text" value="${escapeAttr(h.name + " 房費")}" />
+            </div>
+          </div>
+          <button class="btn-action btn-exp" style="width:100%;" onclick="submitHotelPurchase(${hotelIdx})">✅ 確認已付款並計入支出總覽</button>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function toggleHotelRateField() {
+      const cur = document.getElementById("htlCurrencyInput")?.value;
+      const wrap = document.getElementById("htlRateFieldWrap");
+      if (wrap) wrap.style.display = cur === "JPY" ? "flex" : "none";
+    }
+
+    function submitHotelPurchase(hotelIdx) {
+      const cur = document.getElementById("htlCurrencyInput")?.value || "HKD";
+      const amt = document.getElementById("htlAmountInput")?.value;
+      const rate = document.getElementById("htlRateInput")?.value || getSavedJpyRate();
+      const title = document.getElementById("htlTitleInput")?.value || "酒店房費";
+      if (addHotelExpense(hotelIdx, title, cur, amt, rate)) {
+        openHotelExpenseModal(hotelIdx);
+        renderAll();
+      }
     }
 
     function openEventModal(dayIdx, itemIdx) {
@@ -2016,8 +2252,12 @@
       const exps = getEventExpenses(dayIdx, itemIdx);
       const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
 
+      const ticketExps = getTicketExpenses(dayIdx, itemIdx);
+      const isTicketPurchased = ticketExps.length > 0;
       const ticketBtnHtml = item.ticketInfo
-        ? `<button class="ticket-badge-btn" onclick="openTicketModal(${dayIdx}, ${itemIdx})">🎫 購票</button>`
+        ? `<button class="ticket-badge-btn ${isTicketPurchased ? "purchased" : ""}" onclick="openTicketModal(${dayIdx}, ${itemIdx})">
+             ${isTicketPurchased ? "✅ 已購票" : "🎫 未購票"}
+           </button>`
         : "";
 
       const expChipsHtml = exps.length > 0
@@ -2151,21 +2391,30 @@
           <div class="timeline">${timelineHtml}</div>
         `;
       } else if (currentTab === "hotels") {
-        container.innerHTML = tripData.hotels.map(h => `
-          <div class="info-card" onclick="openInfoModal('${escapeAttr(h.dates)}', '${escapeAttr(h.name)}', [
-            {label:'📍 地址與電話', text:'${escapeAttr(h.addr)}\\n電話：${escapeAttr(h.tel)}\\n${escapeAttr(h.time)}'},
-            {label:'🧳 住宿與行李指引', text:'${escapeAttr(h.note)}', type:'tip'}
-          ], '${escapeAttr(h.name)}')">
-            <div class="info-head">
-              <span class="tag">${escapeHtml(h.dates)}</span>
-              <button class="mini-map-btn" onclick="event.stopPropagation(); openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+        container.innerHTML = tripData.hotels.map((h, hIdx) => {
+          const hExps = getHotelExpenses(hIdx);
+          const isPaid = hExps.length > 0;
+          const paidHkd = hExps.reduce((s, r) => s + computeHkdAmount(r), 0);
+          const paidOrigStr = hExps.map(r => formatOriginalCurrency(r)).join(" ＋ ");
+          return `
+            <div class="info-card" style="${isPaid ? "border-color:rgba(5,150,105,0.45);" : ""}" onclick="openHotelExpenseModal(${hIdx})">
+              <div class="info-head">
+                <span class="tag">${escapeHtml(h.dates)}</span>
+                <div style="display:flex;gap:6px;align-items:center;" onclick="event.stopPropagation()">
+                  <button class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
+                    ${isPaid ? `✅ 已付款 (HK$${formatMoney(paidHkd)})` : "💳 未付款・登記金額"}
+                  </button>
+                  <button class="mini-map-btn" onclick="openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+                </div>
+              </div>
+              <div class="info-title">${escapeHtml(h.name)}</div>
+              <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
+              <div class="info-meta">📞 ${escapeHtml(h.tel)} ｜ 🕒 ${escapeHtml(h.time)}</div>
+              ${isPaid ? `<div class="tl-exp-chips"><span class="exp-mini-chip">✅ 已計入支出總覽：${escapeHtml(paidOrigStr)}（折合 HK$${formatMoney(paidHkd)}）</span></div>` : ""}
+              <div class="info-box">${escapeHtml(h.note)}</div>
             </div>
-            <div class="info-title">${escapeHtml(h.name)}</div>
-            <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
-            <div class="info-meta">📞 ${escapeHtml(h.tel)} ｜ 🕒 ${escapeHtml(h.time)}</div>
-            <div class="info-box">${escapeHtml(h.note)}</div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       } else if (currentTab === "food") {
         container.innerHTML = tripData.food.map(f => `
           <div class="info-card" onclick="openInfoModal('${escapeAttr(f.day)}', '${escapeAttr(f.name)}', [
@@ -2353,6 +2602,12 @@
       deleteEventExpense,
       submitExpenseForm,
       openTicketModal,
+      toggleTicketRateField,
+      submitTicketPurchase,
+      openHotelExpenseModal,
+      toggleHotelRateField,
+      submitHotelPurchase,
+      deleteHotelExpense,
       openEventModal,
       openInfoModal,
       closeModal,
