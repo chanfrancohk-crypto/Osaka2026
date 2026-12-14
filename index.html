@@ -18,15 +18,15 @@
       --card: #ffffff;
       --card-sub: #f8fafc;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #526075;
       --primary: #2563eb;
       --primary-soft: #eff6ff;
       --crimson: #be123c;
-      --gold: #d97706;
+      --gold: #b45309;
       --gold-soft: #fffbeb;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
-      --green: #059669;
+      --green: #047857;
       --green-soft: #ecfdf5;
       --border: #e2e8f0;
       --tl-line: #cbd5e1;
@@ -54,17 +54,19 @@
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: calc(var(--safe-top) + 114px);
-      padding-bottom: calc(var(--safe-bottom) + 74px);
-      line-height: 1.5;
+      font-size: 15.5px;
+      padding-top: calc(var(--safe-top) + 112px);
+      padding-bottom: calc(var(--safe-bottom) + 78px);
+      line-height: 1.55;
     }
     body.no-day-strip {
-      padding-top: calc(var(--safe-top) + 66px);
+      padding-top: calc(var(--safe-top) + 68px);
     }
 
     /* Sticky Top Header + Day Strip */
@@ -85,8 +87,8 @@
       padding: 4px 14px;
       gap: 8px;
     }
-    .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
-    .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
+    .header-title h1 { font-size: 17.5px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
+    .header-title span { font-size: 12px; color: #cbd5e1; display: block; margin-top: 1px; }
     .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
       background: rgba(255, 255, 255, 0.16);
@@ -95,7 +97,7 @@
       border-radius: 999px;
       padding: 7px 12px;
       min-height: 36px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -113,9 +115,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--card-sub);
@@ -143,10 +145,10 @@
     .day-scroller::-webkit-scrollbar { display: none; }
     .day-pill {
       flex: 0 0 auto;
-      min-width: 66px;
-      padding: 5px 10px;
+      min-width: 68px;
+      padding: 6px 10px;
       border-radius: 12px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.1);
@@ -167,7 +169,7 @@
       background: rgba(251, 191, 36, 0.24);
       color: #fef3c7;
     }
-    .day-pill-sub { font-size: 10px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
+    .day-pill-sub { font-size: 11px; font-weight: 600; opacity: 0.9; margin-top: 1px; }
 
     .container { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
 
@@ -183,16 +185,16 @@
       border-radius: 12px;
       padding: 9px 12px;
       margin-bottom: 12px;
-      font-size: 12px;
+      font-size: 13px;
     }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 12px;
     }
     .st-past { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
     .st-today { background: var(--gold-soft); color: var(--gold); }
@@ -202,61 +204,89 @@
       background: var(--card-sub);
       color: var(--text);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 5px 11px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Day Hero Card */
+    /* Compact Day Hero Card + Slim Meal Bar (Requirement 2: reduce oversized meal block ratio) */
     .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--crimson);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .hero-card.is-past { border-left-color: #94a3b8; }
     .hero-card.is-today { border-left-color: #f59e0b; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
-    .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
-    .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
-    .hero-meals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
-    @media (max-width: 560px) { .hero-meals { grid-template-columns: 1fr; } }
-    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
-    .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
-    .meal-box.interactive-meal {
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      position: relative;
-    }
-    .meal-box.interactive-meal:hover,
-    .meal-box.interactive-meal:active {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
-    }
-    .meal-selected-name {
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-    .meal-meta-row {
+    .hero-day { font-size: 13px; font-weight: 800; color: var(--crimson); }
+    .hero-hotel { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+    .hero-title { font-size: 18.5px; font-weight: 800; margin: 4px 0 8px; line-height: 1.3; }
+
+    .hero-meals-compact {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 8px;
+    }
+    .meal-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .meal-strip-row:hover,
+    .meal-strip-row:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .meal-strip-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .meal-strip-slot {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .meal-strip-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meal-strip-meta {
+      display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 5px;
+      flex-shrink: 0;
     }
     .meal-mini-tag {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
+      line-height: 1.35;
     }
     .meal-mini-tag.booked {
       background: var(--gold-soft);
@@ -364,9 +394,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 8px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -391,8 +421,8 @@
       background: var(--green-soft);
       color: var(--green);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -406,8 +436,8 @@
       background: rgba(190, 18, 60, 0.1);
       color: var(--crimson);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -424,8 +454,8 @@
       background: var(--card-sub);
       color: var(--muted);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -436,13 +466,14 @@
     }
 
     .tl-title {
-      font-size: 15.5px;
+      font-size: 16.5px;
       font-weight: 800;
       margin: 4px 0 6px;
       color: var(--text);
+      line-height: 1.38;
     }
     .tl-preview {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -456,7 +487,7 @@
       margin-top: 7px;
     }
     .exp-mini-chip {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -471,7 +502,7 @@
       margin-top: 9px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .open-detail-hint {
       color: var(--primary);
@@ -482,8 +513,8 @@
       color: var(--teal);
       border: 1px solid rgba(15, 118, 110, 0.25);
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
+      padding: 4px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -502,21 +533,21 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       margin-bottom: 8px;
-      font-size: 12.5px;
+      font-size: 13.5px;
     }
     .inline-sec.traffic { border-left: 3.5px solid var(--teal); }
     .inline-sec.tip { border-left: 3.5px solid var(--gold); }
     .inline-sec-lbl {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 3px;
     }
     .inline-sec.traffic .inline-sec-lbl { color: var(--teal); }
     .inline-sec.tip .inline-sec-lbl { color: var(--gold); }
-    .inline-sec-txt { white-space: pre-line; line-height: 1.48; }
+    .inline-sec-txt { white-space: pre-line; line-height: 1.52; }
     .inline-actions {
       display: flex;
       flex-wrap: wrap;
@@ -528,8 +559,8 @@
       background: var(--card);
       color: var(--text);
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 6px 11px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -549,8 +580,8 @@
       background: var(--card);
       color: var(--text);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 6px 13px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -565,7 +596,7 @@
       border-top: 1px dashed var(--border);
     }
     .meal-slot-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 7px;
@@ -601,21 +632,21 @@
       flex-wrap: wrap;
     }
     .dining-opt-name {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
     }
     .dining-opt-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 5px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .dining-meta-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
     .dining-card-foot {
@@ -633,8 +664,8 @@
       background: var(--gold-soft);
       color: var(--gold);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 4px 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -644,7 +675,7 @@
       border-color: #d97706;
     }
     .dining-click-hint {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -659,7 +690,7 @@
       flex-wrap: wrap;
     }
     .map-zoom-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -672,8 +703,8 @@
       background: var(--card-sub);
       color: var(--text);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 4px 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -693,16 +724,16 @@
       cursor: pointer;
     }
     .info-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+    .tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
     .tag.warn { background: var(--gold-soft); color: var(--gold); }
     .tag.green { background: var(--green-soft); color: var(--green); }
     .tag.crimson { background: rgba(190, 18, 60, 0.12); color: var(--crimson); }
-    .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
-    .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .info-title { font-size: 17px; font-weight: 800; margin: 4px 0 6px; line-height: 1.35; }
+    .info-meta { font-size: 13.5px; color: var(--muted); margin: 3px 0; }
     .info-box {
-      font-size: 13px;
+      font-size: 13.5px;
       background: var(--card-sub);
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       margin-top: 8px;
       border-left: 3px solid var(--primary);
@@ -714,7 +745,7 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       padding-bottom: var(--safe-bottom);
-      height: calc(var(--safe-bottom) + 60px);
+      height: calc(var(--safe-bottom) + 64px);
       background: var(--card);
       border-top: 1px solid var(--border);
       display: flex;
@@ -727,16 +758,16 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
     }
     .nav-btn.active { color: var(--crimson); }
-    .nav-icon { font-size: 19px; }
+    .nav-icon { font-size: 20px; }
 
     /* Bottom Sheet Modals */
     .modal-backdrop {
@@ -784,14 +815,14 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .sheet-title { font-size: 18px; font-weight: 800; margin: 4px 0 0; }
+    .sheet-title { font-size: 19px; font-weight: 800; margin: 4px 0 0; line-height: 1.35; }
     .sheet-close {
-      width: 32px; height: 32px;
+      width: 34px; height: 34px;
       border-radius: 50%;
       border: none;
       background: var(--card-sub);
       color: var(--text);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -805,10 +836,10 @@
     }
     .sheet-sec.traffic { border-left: 4px solid var(--teal); }
     .sheet-sec.tip { border-left: 4px solid var(--gold); }
-    .sheet-sec-label { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .sheet-sec-label { font-size: 12.5px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
     .sheet-sec.traffic .sheet-sec-label { color: var(--teal); }
     .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
-    .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
+    .sheet-sec-body { font-size: 14.5px; white-space: pre-line; line-height: 1.55; }
 
     .map-box {
       width: 100%;
@@ -833,21 +864,21 @@
     }
     @media (max-width: 480px) { .exp-form-grid { grid-template-columns: 1fr; } }
     .exp-field { display: flex; flex-direction: column; gap: 4px; }
-    .exp-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .exp-field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
     .exp-input, .exp-select, .json-textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-family: inherit;
     }
     .json-textarea {
       min-height: 170px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.45;
     }
     .exp-list-item {
@@ -860,15 +891,15 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       margin-bottom: 7px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
     .exp-del-btn {
       background: none;
       border: 1px solid rgba(190, 18, 60, 0.3);
       color: var(--crimson);
       border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 11.5px;
+      padding: 4px 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -885,7 +916,7 @@
       padding: 11px 12px;
       border-radius: 12px;
       border: none;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -908,9 +939,9 @@
       transform: translateX(-50%) translateY(-10px);
       background: rgba(15, 23, 42, 0.94);
       color: #fff;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       z-index: 300;
       opacity: 0;
@@ -1044,6 +1075,7 @@
     let currentUser = null;
     let unsubscribeCloud = null;
     let cloudStatus = "connecting";
+    let isSavingToCloud = false;
 
     const DEFAULT_TRIP_DATA = {
       tripTitle: "2026 日本大阪關西10日9夜之旅",
@@ -2015,13 +2047,25 @@
         payload.mealPrefsUpdatedAt = Date.now();
       }
 
+      isSavingToCloud = true;
       try {
         await setDoc(ref, payload, { merge: true });
         return true;
       } catch (err) {
         console.error("Cloud push failed:", err);
         return false;
+      } finally {
+        setTimeout(() => { isSavingToCloud = false; }, 250);
       }
+    }
+
+    // Helper: Only re-render when data actually changed and avoid clobbering active modals/inputs
+    function hasActiveUserModalOpen() {
+      return Boolean(
+        document.getElementById("detailModal")?.classList.contains("open") ||
+        document.getElementById("mapModal")?.classList.contains("open") ||
+        document.getElementById("expenseModal")?.classList.contains("open")
+      );
     }
 
     function subscribeToCloudRoom() {
@@ -2035,20 +2079,28 @@
       if (!ref) return;
 
       unsubscribeCloud = onSnapshot(ref, (snap) => {
+        const prevStatus = cloudStatus;
         cloudStatus = "online";
+        if (isSavingToCloud) return;
+
+        let changed = false;
+
         if (snap.exists()) {
           const data = snap.data() || {};
-          let changed = false;
 
           if (typeof data.itineraryJson === "string" && data.itineraryJson.trim()) {
             try {
               const parsedTrip = JSON.parse(data.itineraryJson);
               if (isValidTripData(parsedTrip)) {
                 const { data: enriched, mutated } = enrichTripDataWithDefaults(parsedTrip);
-                tripData = enriched;
-                saveCachedTripData(enriched);
-                if (selectedDay >= tripData.days.length) selectedDay = 0;
-                changed = true;
+                const nextTripStr = JSON.stringify(enriched);
+                const curTripStr = JSON.stringify(tripData);
+                if (nextTripStr !== curTripStr) {
+                  tripData = enriched;
+                  saveCachedTripData(enriched);
+                  if (selectedDay >= tripData.days.length) selectedDay = 0;
+                  changed = true;
+                }
                 if (mutated) {
                   pushStateToCloud({ includeItinerary: true });
                 }
@@ -2057,59 +2109,90 @@
           }
 
           if (typeof data.bookmarksJson === "string") {
-            try {
-              const parsedBm = JSON.parse(data.bookmarksJson);
-              if (Array.isArray(parsedBm)) {
-                localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsedBm));
-                changed = true;
-              }
-            } catch (e) {}
+            const curBm = localStorage.getItem(BOOKMARKS_KEY) || "[]";
+            if (data.bookmarksJson !== curBm) {
+              try {
+                const parsedBm = JSON.parse(data.bookmarksJson);
+                if (Array.isArray(parsedBm)) {
+                  localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsedBm));
+                  changed = true;
+                }
+              } catch (e) {}
+            }
           }
 
           if (typeof data.expensesJson === "string") {
-            try {
-              const parsedExp = JSON.parse(data.expensesJson);
-              if (parsedExp && typeof parsedExp === "object") {
-                localStorage.setItem(EXPENSES_KEY, JSON.stringify(parsedExp));
-                changed = true;
-              }
-            } catch (e) {}
+            const curExp = localStorage.getItem(EXPENSES_KEY) || "{}";
+            if (data.expensesJson !== curExp) {
+              try {
+                const parsedExp = JSON.parse(data.expensesJson);
+                if (parsedExp && typeof parsedExp === "object") {
+                  localStorage.setItem(EXPENSES_KEY, JSON.stringify(parsedExp));
+                  changed = true;
+                }
+              } catch (e) {}
+            }
           }
 
           if (typeof data.mealSelectionsJson === "string") {
-            try {
-              const parsedSel = JSON.parse(data.mealSelectionsJson);
-              if (parsedSel && typeof parsedSel === "object") {
-                localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(parsedSel));
-                changed = true;
-              }
-            } catch (e) {}
+            const curSel = localStorage.getItem(MEAL_SELECTIONS_KEY) || "{}";
+            if (data.mealSelectionsJson !== curSel) {
+              try {
+                const parsedSel = JSON.parse(data.mealSelectionsJson);
+                if (parsedSel && typeof parsedSel === "object") {
+                  localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(parsedSel));
+                  changed = true;
+                }
+              } catch (e) {}
+            }
           }
 
           if (typeof data.reservationsJson === "string") {
-            try {
-              const parsedRes = JSON.parse(data.reservationsJson);
-              if (parsedRes && typeof parsedRes === "object") {
-                localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(parsedRes));
-                changed = true;
-              }
-            } catch (e) {}
+            const curRes = localStorage.getItem(RESERVATIONS_KEY) || "{}";
+            if (data.reservationsJson !== curRes) {
+              try {
+                const parsedRes = JSON.parse(data.reservationsJson);
+                if (parsedRes && typeof parsedRes === "object") {
+                  localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(parsedRes));
+                  changed = true;
+                }
+              } catch (e) {}
+            }
           }
 
-          if (changed && activeExpenseTarget && document.getElementById("expenseModal").classList.contains("open")) {
+          if (changed && activeExpenseTarget && document.getElementById("expenseModal")?.classList.contains("open")) {
             renderExpenseModalContent();
           }
-          if (changed && activeMealModalTarget && document.getElementById("detailModal").classList.contains("open")) {
-            openDayMealModal(activeMealModalTarget.dayIdx, activeMealModalTarget.mealKey);
-          }
         } else {
+          // Seed room once if empty, preserving current local state
           pushStateToCloud({ includeItinerary: true, includeMealPrefs: true });
         }
-        renderAll();
+
+        if ((changed || prevStatus !== cloudStatus) && !hasActiveUserModalOpen()) {
+          renderAll();
+        } else if (prevStatus !== cloudStatus) {
+          updateSyncIndicatorsOnly();
+        }
       }, (error) => {
         console.error("Cloud sync snapshot error:", error);
         cloudStatus = "offline";
-        renderAll();
+        if (!hasActiveUserModalOpen()) renderAll();
+      });
+    }
+
+    function updateSyncIndicatorsOnly() {
+      document.querySelectorAll(".sync-pill").forEach(pill => {
+        pill.classList.remove("online", "offline");
+        if (cloudStatus === "online") {
+          pill.classList.add("online");
+          pill.textContent = `☁️ 房間：${familyRoomId}`;
+        } else if (cloudStatus === "unconfigured") {
+          pill.classList.add("offline");
+          pill.textContent = "⚙️ 雲端設定";
+        } else {
+          pill.classList.add("offline");
+          pill.textContent = "⏳ 連線中";
+        }
       });
     }
 
@@ -2523,7 +2606,8 @@
         </div>
         <div class="sheet-sec">
           <div class="sheet-sec-label">💴 預算與排隊參考</div>
-          <div class="sheet-sec-body">• 每人預算：${escapeHtml(opt.budget || "-")}\n• 排隊時間：${escapeHtml(opt.queueTime || "-")}</div>
+          <div class="sheet-sec-body">• 每人預算：${escapeHtml(opt.budget || "-")}
+• 排隊時間：${escapeHtml(opt.queueTime || "-")}</div>
         </div>
         ${bookingSectionHtml}
         <div class="sheet-sec" style="border-left:4px solid var(--gold);">
@@ -3186,7 +3270,10 @@
         ${statusBanner}
         <div class="sheet-sec">
           <div class="sheet-sec-label">📍 酒店資料與入住備註</div>
-          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}\n電話：${escapeHtml(h.tel)}\n時間：${escapeHtml(h.time)}\n備註：${escapeHtml(h.note)}</div>
+          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}
+電話：${escapeHtml(h.tel)}
+時間：${escapeHtml(h.time)}
+備註：${escapeHtml(h.note)}</div>
         </div>
         <div class="sheet-sec traffic">
           <div class="sheet-sec-label">💳 ${isPaid ? "新增另一筆住宿/稅項支出" : "登記住宿實付金額（轉為已付款）"}</div>
@@ -3293,7 +3380,8 @@
               const orig = formatOriginalCurrency(r);
               const extra = r.currency === "JPY" ? `（匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}）` : "";
               return `• [${r.category}] ${r.title}：${orig}${extra}`;
-            }).join("\n")}</div>
+            }).join("
+")}</div>
           </div>
         `;
       }
@@ -3494,7 +3582,7 @@
 
       const filterBarHtml = `
         <div class="status-bar">
-          <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP¥${limitText}/人</span>
+          <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP$${limitText}/人</span>
           <span class="info-meta" style="margin:0;">點擊餐廳卡片睇主打食咩、食評及訂枱</span>
         </div>
         <div class="filter-row">
@@ -3553,7 +3641,7 @@
             <div class="meal-slot-block">
               <div class="meal-slot-title">
                 <span>${slot.icon} ${slot.label}</span>
-                <span class="info-meta" style="margin:0;font-size:11px;">${list.length} 間選擇</span>
+                <span class="info-meta" style="margin:0;font-size:12px;">${list.length} 間選擇</span>
               </div>
               ${cardsHtml}
             </div>
@@ -3576,7 +3664,8 @@
       return filterBarHtml + daysHtml;
     }
 
-    function renderDayMealBox(dayIdx, mealKey, icon, label) {
+    // Compact single-row meal strip item (Requirement 2: reduces vertical height taken by breakfast/lunch/dinner)
+    function renderDayMealRow(dayIdx, mealKey, icon, label) {
       const d = tripData.days[dayIdx];
       const chosenName = getSelectedRestaurantName(dayIdx, mealKey);
       const mealExps = getMealExpenses(dayIdx, mealKey);
@@ -3585,18 +3674,19 @@
       const opts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
       const matchedRes = opts.map(o => getReservationInfo(dayIdx, mealKey, o.name)).find(r => r && r.time);
 
-      const displayText = chosenName || `${label}（點選揀餐廳）`;
+      const displayText = chosenName || `點選揀${label}`;
       const badges = [];
-      if (chosenName) badges.push(`<span class="meal-mini-tag pick">已選</span>`);
       if (matchedRes && matchedRes.time) badges.push(`<span class="meal-mini-tag booked">⏰ ${escapeHtml(matchedRes.time)}</span>`);
       if (mealExps.length > 0) badges.push(`<span class="meal-mini-tag paid">💲 HK$${formatMoney(mealTotalHkd)}</span>`);
-      else badges.push(`<span class="meal-mini-tag pick">+ 記帳</span>`);
+      else badges.push(`<span class="meal-mini-tag pick">${chosenName ? "改選/記帳" : "揀店/記帳"}</span>`);
 
       return `
-        <div class="meal-box interactive-meal" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
-          <strong>${icon} ${label}</strong>
-          <div class="meal-selected-name">${escapeHtml(displayText)}</div>
-          <div class="meal-meta-row">${badges.join("")}</div>
+        <div class="meal-strip-row" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
+          <div class="meal-strip-main">
+            <span class="meal-strip-slot">${icon} ${label}：</span>
+            <span class="meal-strip-name">${escapeHtml(displayText)}</span>
+          </div>
+          <div class="meal-strip-meta">${badges.join("")}</div>
         </div>
       `;
     }
@@ -3621,7 +3711,7 @@
         const syncBadgeHtml = cloudStatus === "online"
           ? `<button type="button" class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
           : (cloudStatus === "unconfigured"
-            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填 OsakaWeb 設定</button>`
+            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 雲端設定</button>`
             : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
 
         const items = Array.isArray(d?.items) ? d.items : [];
@@ -3638,10 +3728,10 @@
               <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
             </div>
             <div class="hero-title">${escapeHtml(d.area)}</div>
-            <div class="hero-meals">
-              ${renderDayMealBox(selectedDay, "breakfast", "🌅", "早餐")}
-              ${renderDayMealBox(selectedDay, "lunch", "🥪", "午餐")}
-              ${renderDayMealBox(selectedDay, "dinner", "🥩", "晚餐")}
+            <div class="hero-meals-compact">
+              ${renderDayMealRow(selectedDay, "breakfast", "🌅", "早")}
+              ${renderDayMealRow(selectedDay, "lunch", "🥪", "午")}
+              ${renderDayMealRow(selectedDay, "dinner", "🥩", "晚")}
             </div>
           </div>
           <div class="timeline">${timelineHtml}</div>
@@ -3733,7 +3823,7 @@
                 </button>
               </div>
             </div>
-            <div class="hero-title" style="font-size:22px;color:var(--green);margin:8px 0 4px;">
+            <div class="hero-title" style="font-size:23px;color:var(--green);margin:8px 0 4px;">
               支出總額 (港元)：HK$${formatMoney(totalHkdSum)}
             </div>
             <div class="info-meta">
@@ -3749,9 +3839,9 @@
                 const origDisp = formatOriginalCurrency(r);
                 const hkdEq = computeHkdAmount(r);
                 const rateNote = r.currency === "JPY"
-                  ? `<span style="font-size:11px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
+                  ? `<span style="font-size:11.5px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
                   : "";
-                const evHint = r.eventTitle ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
+                const evHint = r.eventTitle ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
                 return `
                   <div class="exp-list-item" style="align-items:flex-start;">
                     <div>
@@ -3883,7 +3973,7 @@
       initCloudSync();
 
       setInterval(() => {
-        if (currentTab === "itinerary") renderAll();
+        if (currentTab === "itinerary" && !hasActiveUserModalOpen()) renderAll();
       }, 60000);
 
       if ("serviceWorker" in navigator) {
