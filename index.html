@@ -8,9 +8,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Osaka2026" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>2026 日本大阪・京都聖誕親子之旅</title>
   <style>
     :root {
@@ -18,15 +15,15 @@
       --card: #ffffff;
       --card-sub: #f8fafc;
       --text: #0f172a;
-      --muted: #526075;
+      --muted: #64748b;
       --primary: #2563eb;
       --primary-soft: #eff6ff;
       --crimson: #be123c;
-      --gold: #b45309;
+      --gold: #d97706;
       --gold-soft: #fffbeb;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
-      --green: #047857;
+      --green: #059669;
       --green-soft: #ecfdf5;
       --border: #e2e8f0;
       --tl-line: #cbd5e1;
@@ -54,19 +51,17 @@
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: 16px; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 15.5px;
-      padding-top: calc(var(--safe-top) + 112px);
-      padding-bottom: calc(var(--safe-bottom) + 78px);
-      line-height: 1.55;
+      padding-top: calc(var(--safe-top) + 114px);
+      padding-bottom: calc(var(--safe-bottom) + 74px);
+      line-height: 1.5;
     }
     body.no-day-strip {
-      padding-top: calc(var(--safe-top) + 68px);
+      padding-top: calc(var(--safe-top) + 66px);
     }
 
     /* Sticky Top Header + Day Strip */
@@ -87,8 +82,8 @@
       padding: 4px 14px;
       gap: 8px;
     }
-    .header-title h1 { font-size: 17.5px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
-    .header-title span { font-size: 12px; color: #cbd5e1; display: block; margin-top: 1px; }
+    .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
+    .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
     .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
       background: rgba(255, 255, 255, 0.16);
@@ -97,7 +92,7 @@
       border-radius: 999px;
       padding: 7px 12px;
       min-height: 36px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -115,9 +110,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--card-sub);
@@ -145,10 +140,10 @@
     .day-scroller::-webkit-scrollbar { display: none; }
     .day-pill {
       flex: 0 0 auto;
-      min-width: 68px;
-      padding: 6px 10px;
+      min-width: 66px;
+      padding: 5px 10px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.1);
@@ -169,7 +164,7 @@
       background: rgba(251, 191, 36, 0.24);
       color: #fef3c7;
     }
-    .day-pill-sub { font-size: 11px; font-weight: 600; opacity: 0.9; margin-top: 1px; }
+    .day-pill-sub { font-size: 10px; font-weight: 600; opacity: 0.88; margin-top: 1px; }
 
     .container { padding: 12px 14px 20px; max-width: 720px; margin: 0 auto; }
 
@@ -185,16 +180,16 @@
       border-radius: 12px;
       padding: 9px 12px;
       margin-bottom: 12px;
-      font-size: 13px;
+      font-size: 12px;
     }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
     }
     .st-past { background: rgba(148, 163, 184, 0.2); color: var(--muted); }
     .st-today { background: var(--gold-soft); color: var(--gold); }
@@ -204,89 +199,60 @@
       background: var(--card-sub);
       color: var(--text);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12.5px;
+      padding: 4px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Compact Day Hero Card + Slim Meal Bar (Requirement 2: reduce oversized meal block ratio) */
+    /* Day Hero Card */
     .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--crimson);
-      border-radius: 15px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .hero-card.is-past { border-left-color: #94a3b8; }
     .hero-card.is-today { border-left-color: #f59e0b; }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hero-day { font-size: 13px; font-weight: 800; color: var(--crimson); }
-    .hero-hotel { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
-    .hero-title { font-size: 18.5px; font-weight: 800; margin: 4px 0 8px; line-height: 1.3; }
-
-    .hero-meals-compact {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 6px 8px;
-    }
-    .meal-strip-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid transparent;
+    .hero-day { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .hero-hotel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 5px 0 8px; }
+    .hero-meals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
+    @media (max-width: 560px) { .hero-meals { grid-template-columns: 1fr; } }
+    .meal-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
+    .meal-box strong { display: block; font-size: 11px; color: var(--muted); }
+    .meal-box.interactive-meal {
       cursor: pointer;
-      font-size: 13px;
-      transition: border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .meal-strip-row:hover,
-    .meal-strip-row:active {
+    .meal-box.interactive-meal:hover,
+    .meal-box.interactive-meal:active {
+      transform: translateY(-1px);
       border-color: var(--primary);
-      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
     }
-    .meal-strip-main {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-    .meal-strip-slot {
-      font-size: 12px;
+    .meal-selected-name {
       font-weight: 800;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .meal-strip-name {
-      font-size: 13px;
-      font-weight: 700;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-top: 2px;
+      line-height: 1.35;
     }
-    .meal-strip-meta {
-      display: inline-flex;
+    .meal-meta-row {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 4px;
-      flex-shrink: 0;
+      margin-top: 5px;
     }
     .meal-mini-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
-      line-height: 1.35;
     }
     .meal-mini-tag.booked {
       background: var(--gold-soft);
@@ -394,9 +360,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -421,8 +387,8 @@
       background: var(--green-soft);
       color: var(--green);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 3px 9px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -436,8 +402,8 @@
       background: rgba(190, 18, 60, 0.1);
       color: var(--crimson);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 3px 9px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -454,8 +420,8 @@
       background: var(--card-sub);
       color: var(--muted);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 3px 9px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -466,14 +432,13 @@
     }
 
     .tl-title {
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 800;
       margin: 4px 0 6px;
       color: var(--text);
-      line-height: 1.38;
     }
     .tl-preview {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -487,7 +452,7 @@
       margin-top: 7px;
     }
     .exp-mini-chip {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -502,7 +467,7 @@
       margin-top: 9px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .open-detail-hint {
       color: var(--primary);
@@ -513,8 +478,8 @@
       color: var(--teal);
       border: 1px solid rgba(15, 118, 110, 0.25);
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 3px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -533,21 +498,21 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       margin-bottom: 8px;
-      font-size: 13.5px;
+      font-size: 12.5px;
     }
     .inline-sec.traffic { border-left: 3.5px solid var(--teal); }
     .inline-sec.tip { border-left: 3.5px solid var(--gold); }
     .inline-sec-lbl {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 3px;
     }
     .inline-sec.traffic .inline-sec-lbl { color: var(--teal); }
     .inline-sec.tip .inline-sec-lbl { color: var(--gold); }
-    .inline-sec-txt { white-space: pre-line; line-height: 1.52; }
+    .inline-sec-txt { white-space: pre-line; line-height: 1.48; }
     .inline-actions {
       display: flex;
       flex-wrap: wrap;
@@ -559,8 +524,8 @@
       background: var(--card);
       color: var(--text);
       border-radius: 9px;
-      padding: 6px 11px;
-      font-size: 12.5px;
+      padding: 6px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -580,8 +545,8 @@
       background: var(--card);
       color: var(--text);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -596,7 +561,7 @@
       border-top: 1px dashed var(--border);
     }
     .meal-slot-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 7px;
@@ -632,21 +597,21 @@
       flex-wrap: wrap;
     }
     .dining-opt-name {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--text);
     }
     .dining-opt-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 5px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .dining-meta-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
     .dining-card-foot {
@@ -664,8 +629,8 @@
       background: var(--gold-soft);
       color: var(--gold);
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 4px 10px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -675,7 +640,7 @@
       border-color: #d97706;
     }
     .dining-click-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -690,7 +655,7 @@
       flex-wrap: wrap;
     }
     .map-zoom-label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -703,8 +668,8 @@
       background: var(--card-sub);
       color: var(--text);
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 4px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -724,16 +689,16 @@
       cursor: pointer;
     }
     .info-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
     .tag.warn { background: var(--gold-soft); color: var(--gold); }
     .tag.green { background: var(--green-soft); color: var(--green); }
     .tag.crimson { background: rgba(190, 18, 60, 0.12); color: var(--crimson); }
-    .info-title { font-size: 17px; font-weight: 800; margin: 4px 0 6px; line-height: 1.35; }
-    .info-meta { font-size: 13.5px; color: var(--muted); margin: 3px 0; }
+    .info-title { font-size: 16px; font-weight: 800; margin: 4px 0 6px; }
+    .info-meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
     .info-box {
-      font-size: 13.5px;
+      font-size: 13px;
       background: var(--card-sub);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       margin-top: 8px;
       border-left: 3px solid var(--primary);
@@ -745,7 +710,7 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       padding-bottom: var(--safe-bottom);
-      height: calc(var(--safe-bottom) + 64px);
+      height: calc(var(--safe-bottom) + 60px);
       background: var(--card);
       border-top: 1px solid var(--border);
       display: flex;
@@ -758,16 +723,16 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
     }
     .nav-btn.active { color: var(--crimson); }
-    .nav-icon { font-size: 20px; }
+    .nav-icon { font-size: 19px; }
 
     /* Bottom Sheet Modals */
     .modal-backdrop {
@@ -815,14 +780,14 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .sheet-title { font-size: 19px; font-weight: 800; margin: 4px 0 0; line-height: 1.35; }
+    .sheet-title { font-size: 18px; font-weight: 800; margin: 4px 0 0; }
     .sheet-close {
-      width: 34px; height: 34px;
+      width: 32px; height: 32px;
       border-radius: 50%;
       border: none;
       background: var(--card-sub);
       color: var(--text);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -836,10 +801,10 @@
     }
     .sheet-sec.traffic { border-left: 4px solid var(--teal); }
     .sheet-sec.tip { border-left: 4px solid var(--gold); }
-    .sheet-sec-label { font-size: 12.5px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .sheet-sec-label { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
     .sheet-sec.traffic .sheet-sec-label { color: var(--teal); }
     .sheet-sec.tip .sheet-sec-label { color: var(--gold); }
-    .sheet-sec-body { font-size: 14.5px; white-space: pre-line; line-height: 1.55; }
+    .sheet-sec-body { font-size: 13.5px; white-space: pre-line; }
 
     .map-box {
       width: 100%;
@@ -864,21 +829,21 @@
     }
     @media (max-width: 480px) { .exp-form-grid { grid-template-columns: 1fr; } }
     .exp-field { display: flex; flex-direction: column; gap: 4px; }
-    .exp-field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .exp-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .exp-input, .exp-select, .json-textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-family: inherit;
     }
     .json-textarea {
       min-height: 170px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
     }
     .exp-list-item {
@@ -891,15 +856,15 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       margin-bottom: 7px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
     .exp-del-btn {
       background: none;
       border: 1px solid rgba(190, 18, 60, 0.3);
       color: var(--crimson);
       border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 12px;
+      padding: 3px 8px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -916,7 +881,7 @@
       padding: 11px 12px;
       border-radius: 12px;
       border: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -929,7 +894,6 @@
     .btn-map { background: #047857; color: #fff; }
     .btn-bm { background: #d97706; color: #fff; }
     .btn-exp { background: #059669; color: #fff; }
-    .btn-ticket { background: #be123c; color: #fff; }
     .btn-close { background: var(--primary); color: #fff; }
 
     .toast {
@@ -939,9 +903,9 @@
       transform: translateX(-50%) translateY(-10px);
       background: rgba(15, 23, 42, 0.94);
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       z-index: 300;
       opacity: 0;
@@ -976,7 +940,7 @@
     <button type="button" class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
   </nav>
 
-  <!-- Event Detail Bottom Sheet Modal -->
+  <!-- Detail Bottom Sheet Modal -->
   <div class="modal-backdrop" id="detailModal" onclick="closeModal('detailModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
@@ -1043,7 +1007,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v2";
+    const TRIP_CACHE_KEY = "osaka2026_firestore_trip_cache_v3";
     const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
     const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
@@ -1075,7 +1039,6 @@
     let currentUser = null;
     let unsubscribeCloud = null;
     let cloudStatus = "connecting";
-    let isSavingToCloud = false;
 
     const DEFAULT_TRIP_DATA = {
       tripTitle: "2026 日本大阪關西10日9夜之旅",
@@ -1109,8 +1072,8 @@
               { name: "西梅田／酒店周邊便利店或輕食外帶", type: "輕食", budget: "約 JP¥600–JP¥1,200 / 人", queueTime: "0–5 分鐘", bookingMethod: "免預約，現場選購" }
             ],
             dinner: [
-              { name: "西梅田／梅田周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "視晚間時段約 10–25 分鐘", bookingMethod: "視店家支援 Tabelog / 官網預約或現場候位" },
-              { name: "難波／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "現場候位或線上訂位" },
+              { name: "神座拉麵（LUCUA 大阪店）", type: "晚餐推介", budget: "約 JP¥1,000–JP¥1,800 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場售票機／排隊入座" },
+              { name: "西梅田／梅田周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "視店家支援 Tabelog / 官網預約或現場候位" },
               { name: "西梅田酒店附近晚市輕盈和食／定食", type: "晚餐推介", budget: "約 JP¥2,000–JP¥4,500 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場入座" }
             ]
           },
@@ -1235,7 +1198,7 @@
               { name: "心齋橋大丸／PARCO 室內輕食或咖啡簡餐", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "免預約，現場候位" }
             ],
             dinner: [
-              { name: "難波／難波 Parks 周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "週六晚間約 15–30 分鐘", bookingMethod: "建議提前線上預約或現場候位" },
+              { name: "豚匠 難波邸（黑豚涮涮鍋竹籠蒸）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "週六晚間約 15–30 分鐘", bookingMethod: "建議提前線上預約或現場候位" },
               { name: "心齋橋／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–25 分鐘", bookingMethod: "支援線上訂位者建議提前預約" },
               { name: "西梅田／梅田推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
             ]
@@ -1284,7 +1247,7 @@
               { name: "奈良町老街町家咖啡館輕食簡餐", type: "輕食", budget: "約 JP¥1,300–JP¥2,400 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "部分町家店支援電話／官網預約或現場候位" }
             ],
             dinner: [
-              { name: "難波／道頓堀周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "週日晚間約 15–30 分鐘", bookingMethod: "建議線上預約或提早入座" },
+              { name: "千房（道頓堀大廈店 / 梅田分店）", type: "晚餐推介", budget: "約 JP¥1,500–JP¥2,500 / 人", queueTime: "週日晚間約 15–30 分鐘", bookingMethod: "建議線上預約或提早入座" },
               { name: "近鐵難波／四橋線沿線推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" },
               { name: "西梅田／梅田周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場候位或線上預約" }
             ]
@@ -1381,7 +1344,7 @@
               { name: "六甲山／滑雪場輕食簡餐（備選）", type: "輕食", budget: "約 JP¥1,200–JP¥2,200 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "現場點餐" }
             ],
             dinner: [
-              { name: "京都站／烏丸御池周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前於官網／訂位平台預約" },
+              { name: "京的燒肉處 弘（京都站前店）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前於官網／訂位平台預約" },
               { name: "京都站 Porta / 地下街周邊推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "現場候位或線上訂位" },
               { name: "烏丸御池／三條一帶晚市推介餐廳（無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–20 分鐘", bookingMethod: "線上預約或現場候位" }
             ]
@@ -1479,7 +1442,7 @@
               { name: "嵐山大街輕食外帶／茶點（備選）", type: "輕食", budget: "約 JP¥900–JP¥1,700 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場購買" }
             ],
             dinner: [
-              { name: "烏丸御池・三條周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/24 晚間旺季約 15–35 分鐘", bookingMethod: "強烈建議提前線上預約" },
+              { name: "烏丸御池・三條精選和牛燒肉店（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/24 晚間旺季約 15–35 分鐘", bookingMethod: "強烈建議提前線上預約" },
               { name: "京都市區／四條周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
               { name: "京都站周邊推介餐廳（平安夜，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" }
             ]
@@ -1528,8 +1491,8 @@
               { name: "京都站周邊輕食外帶／簡餐", type: "輕食", budget: "約 JP¥900–JP¥1,700 / 人", queueTime: "約 5–15 分鐘", bookingMethod: "免預約，現場購買" }
             ],
             dinner: [
-              { name: "京都站周邊／京都站大階梯附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/25 聖誕晚市約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
-              { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "黑毛和牛壽喜燒專門店（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "12/25 聖誕晚市約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
+              { name: "四條／河原町周邊推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "約 15–30 分鐘", bookingMethod: "建議提前線上預約" },
               { name: "烏丸御池／酒店附近推介餐廳（聖誕日，無蟹）", type: "晚餐推介", budget: "JP¥6,000 以內 / 人", queueTime: "約 10–25 分鐘", bookingMethod: "線上預約或現場候位" }
             ]
           },
@@ -1667,6 +1630,16 @@
       ]
     };
 
+    function isValidTripData(data) {
+      return Boolean(
+        data &&
+        Array.isArray(data.days) &&
+        data.days.length > 0 &&
+        Array.isArray(data.hotels) &&
+        Array.isArray(data.food)
+      );
+    }
+
     function enrichTripDataWithDefaults(data) {
       if (!isValidTripData(data)) return { data, mutated: false };
       let mutated = false;
@@ -1713,16 +1686,6 @@
       return { data, mutated };
     }
 
-    function isValidTripData(data) {
-      return Boolean(
-        data &&
-        Array.isArray(data.days) &&
-        data.days.length > 0 &&
-        Array.isArray(data.hotels) &&
-        Array.isArray(data.food)
-      );
-    }
-
     function getSavedJpyRate() {
       const v = parseFloat(localStorage.getItem(JPY_RATE_KEY) || "");
       return !isNaN(v) && v > 0 ? v : DEFAULT_JPY_RATE;
@@ -1748,10 +1711,7 @@
     function formatOriginalCurrency(record) {
       const amt = Number(record && record.amount) || 0;
       const cur = (record && record.currency) || "HKD";
-      if (cur === "JPY") {
-        return `¥${formatMoney(amt)}`;
-      }
-      return `HK$${formatMoney(amt)}`;
+      return cur === "JPY" ? `¥${formatMoney(amt)}` : `HK$${formatMoney(amt)}`;
     }
 
     function loadCachedTripData() {
@@ -1767,9 +1727,7 @@
     }
 
     function saveCachedTripData(data) {
-      try {
-        localStorage.setItem(TRIP_CACHE_KEY, JSON.stringify(data));
-      } catch (e) {}
+      try { localStorage.setItem(TRIP_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
     }
 
     let tripData = loadCachedTripData() || DEFAULT_TRIP_DATA;
@@ -1793,25 +1751,88 @@
       return `hotel__${h && h.id ? h.id : hotelIdx}`;
     }
 
+    function getMealExpenseKey(dayIdx, mealKey) {
+      const d = tripData.days[dayIdx];
+      return `meal__${d ? d.isoDate : "d" + dayIdx}__${mealKey}`;
+    }
+
+    function getBookmarks() {
+      try {
+        const raw = localStorage.getItem(BOOKMARKS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        return list.map(b => {
+          if (b && typeof b === "object" && typeof b.dayIdx === "number" && typeof b.itemIdx === "number") {
+            return { ...b, key: b.key || makeEventKey(b.dayIdx, b.itemIdx) };
+          }
+          return null;
+        }).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list) {
+      try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch (e) {}
+      pushStateToCloud();
+    }
+
+    function isBookmarked(dayIdx, itemIdx) {
+      const key = makeEventKey(dayIdx, itemIdx);
+      return getBookmarks().some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
+    }
+
+    function toggleBookmark(dayIdx, itemIdx, label) {
+      const key = makeEventKey(dayIdx, itemIdx);
+      let list = getBookmarks();
+      const exists = list.some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
+      if (exists) {
+        list = list.filter(b => b.key !== key && !(b.dayIdx === dayIdx && b.itemIdx === itemIdx));
+        saveBookmarks(list);
+        showToast(`✖️ 已取消書籤：${String(label || "").slice(0, 14)}`);
+      } else {
+        list.push({ key, dayIdx, itemIdx, label: String(label || ""), savedAt: Date.now() });
+        saveBookmarks(list);
+        showToast(`🔖 已加入書籤：Day ${dayIdx + 1}・${String(label || "").slice(0, 14)}`);
+      }
+      renderAll();
+    }
+
+    function getAllExpenses() {
+      try {
+        const raw = localStorage.getItem(EXPENSES_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllExpenses(obj) {
+      try { localStorage.setItem(EXPENSES_KEY, JSON.stringify(obj)); } catch (e) {}
+      pushStateToCloud();
+    }
+
+    function getEventExpenses(dayIdx, itemIdx) {
+      const all = getAllExpenses();
+      const list = all[makeEventKey(dayIdx, itemIdx)];
+      return Array.isArray(list) ? list : [];
+    }
+
     function getTicketExpenses(dayIdx, itemIdx) {
       return getEventExpenses(dayIdx, itemIdx).filter(r => r.sourceType === "ticket" || r.category === "門票");
     }
 
     function getHotelExpenses(hotelIdx) {
       const all = getAllExpenses();
-      const key = makeHotelKey(hotelIdx);
-      return Array.isArray(all[key]) ? all[key] : [];
-    }
-
-    function getMealExpenseKey(dayIdx, mealKey) {
-      const d = tripData.days[dayIdx];
-      return `meal__${d ? d.isoDate : "d" + dayIdx}__${mealKey}`;
+      const list = all[makeHotelKey(hotelIdx)];
+      return Array.isArray(list) ? list : [];
     }
 
     function getMealExpenses(dayIdx, mealKey) {
       const all = getAllExpenses();
-      const key = getMealExpenseKey(dayIdx, mealKey);
-      return Array.isArray(all[key]) ? all[key] : [];
+      const list = all[getMealExpenseKey(dayIdx, mealKey)];
+      return Array.isArray(list) ? list : [];
     }
 
     function getMealSelections() {
@@ -1836,9 +1857,7 @@
       const key = `${d.isoDate}__${mealKey}`;
       if (selMap[key]) return selMap[key];
       const fallback = d[mealKey] || "";
-      if (fallback && !["早餐", "午餐", "晚餐"].includes(fallback.trim())) {
-        return fallback.trim();
-      }
+      if (fallback && !["早餐", "午餐", "晚餐"].includes(fallback.trim())) return fallback.trim();
       return "";
     }
 
@@ -1872,35 +1891,24 @@
 
     function makeReservationId(dayIdx, mealKey, optName) {
       const d = tripData.days[dayIdx];
-      const datePart = d ? d.isoDate : `d${dayIdx}`;
-      return `${datePart}__${mealKey}__${String(optName || "").trim()}`;
+      return `${d ? d.isoDate : `d${dayIdx}`}__${mealKey}__${String(optName || "").trim()}`;
     }
 
     function getReservationInfo(dayIdx, mealKey, optName) {
-      const resMap = getReservations();
-      const id = makeReservationId(dayIdx, mealKey, optName);
-      return resMap[id] || null;
+      return getReservations()[makeReservationId(dayIdx, mealKey, optName)] || null;
     }
 
     function setReservationTime(dayIdx, mealKey, optName, bookedTime) {
       const resMap = getReservations();
       const id = makeReservationId(dayIdx, mealKey, optName);
       const cleanTime = String(bookedTime || "").trim();
-      if (!cleanTime) {
-        delete resMap[id];
-      } else {
-        resMap[id] = {
-          time: cleanTime,
-          updatedAt: Date.now()
-        };
-      }
+      if (!cleanTime) delete resMap[id];
+      else resMap[id] = { time: cleanTime, updatedAt: Date.now() };
       saveReservations(resMap);
     }
 
     function enrichRestaurantMetadata(opt, mealKey, dayArea) {
       const name = String(opt && opt.name ? opt.name : "").trim();
-      const lower = name.toLowerCase();
-
       let signatureDishes = opt && opt.signatureDishes ? opt.signatureDishes : "";
       let review = opt && opt.review ? opt.review : "";
       let bookingUrl = opt && opt.bookingUrl ? opt.bookingUrl : "";
@@ -1916,41 +1924,21 @@
         } else if (name.includes("あぶりや") || name.includes("燒肉")) {
           signatureDishes = signatureDishes || "國產牛燒肉拼盤、牛肋肉、蒜香牛舌、冷麵/白飯（嚴格不吃蟹）";
           review = review || "肉質穩定、性價比高，13 歲少年食量啱啱好；記得提前訂位並再次提示不吃蟹。";
-          if (!bookingUrl) {
-            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約 訂位");
-            bookingLabel = "前往燒肉訂位／查詢";
-          }
         } else if (name.includes("豚匠")) {
           signatureDishes = signatureDishes || "鹿兒島黑豚涮涮鍋、竹籠蒸野菜黑豚、雜炊（無蟹）";
           review = review || "黑豚肉味濃郁唔腥，竹籠蒸清甜健康，位置近四橋線返西梅田非常順路。";
-          if (!bookingUrl) {
-            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約");
-            bookingLabel = "前往預約豚匠";
-          }
         } else if (name.includes("千房")) {
           signatureDishes = signatureDishes || "千房燒大阪燒、廣島燒、炒麵（點餐避開含蟹配料）";
           review = review || "師傅即場鐵板製作氣氛好，香口暖胃，適合行完奈良返市區醫肚。";
-          if (!bookingUrl) {
-            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 預約");
-            bookingLabel = "前往千房訂位／查詢";
-          }
         } else if (name.includes("弘")) {
           signatureDishes = signatureDishes || "京的精選和牛燒肉拼盤、厚切牛排、石鍋拌飯（無蟹）";
           review = review || "京都老字號和牛口碑極佳，油花分布靚，平安夜或抵埗晚餐建議提早預約。";
-          if (!bookingUrl) {
-            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent("京的燒肉處 弘 預約");
-            bookingLabel = "前往「弘」官方訂位頁";
-          }
         } else if (name.includes("御苑")) {
           signatureDishes = signatureDishes || "有馬御苑會席料理／日式朝食（已備註嚴格不吃蟹）";
           review = review || "泡完金泉銀泉後於旅館內安心用餐，免外出吹冷風，入住時再核對無蟹菜單。";
         } else if (name.includes("壽喜燒")) {
           signatureDishes = signatureDishes || "黑毛和牛壽喜燒、生雞蛋沾醬、蔬菜拼盤（無蟹）";
           review = review || "甜鹹醬汁配和牛在冬天非常暖身，聖誕節日氣氛濃，建議提前訂座。";
-          if (!bookingUrl) {
-            bookingUrl = "https://www.google.com/search?q=" + encodeURIComponent(name + " 壽喜燒 預約");
-            bookingLabel = "前往壽喜燒訂位頁";
-          }
         } else if (name.includes("便利店") || name.includes("烘焙") || name.includes("咖啡") || name.includes("輕食")) {
           signatureDishes = signatureDishes || (mealKey === "breakfast"
             ? "日式飯糰、蛋治/火腿三文治、現磨咖啡／熱牛奶／熱茶"
@@ -1974,8 +1962,7 @@
         method.includes("Tabelog") ||
         method.includes("EPARK") ||
         method.includes("官網") ||
-        method.includes("平台") ||
-        lower.includes("tabelog")
+        method.includes("平台")
       );
 
       if (supportsBooking && !bookingUrl) {
@@ -1991,25 +1978,6 @@
         bookingUrl,
         bookingLabel: bookingLabel || "前往訂枱頁面"
       };
-    }
-
-    function getBookmarks() {
-      try {
-        const raw = localStorage.getItem(BOOKMARKS_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(list)) return [];
-        return list.map(b => {
-          if (b && typeof b === "object" && typeof b.dayIdx === "number" && typeof b.itemIdx === "number") {
-            return {
-              ...b,
-              key: b.key || makeEventKey(b.dayIdx, b.itemIdx)
-            };
-          }
-          return null;
-        }).filter(Boolean);
-      } catch (e) {
-        return [];
-      }
     }
 
     function isFirebaseConfigured() {
@@ -2047,25 +2015,13 @@
         payload.mealPrefsUpdatedAt = Date.now();
       }
 
-      isSavingToCloud = true;
       try {
         await setDoc(ref, payload, { merge: true });
         return true;
       } catch (err) {
         console.error("Cloud push failed:", err);
         return false;
-      } finally {
-        setTimeout(() => { isSavingToCloud = false; }, 250);
       }
-    }
-
-    // Helper: Only re-render when data actually changed and avoid clobbering active modals/inputs
-    function hasActiveUserModalOpen() {
-      return Boolean(
-        document.getElementById("detailModal")?.classList.contains("open") ||
-        document.getElementById("mapModal")?.classList.contains("open") ||
-        document.getElementById("expenseModal")?.classList.contains("open")
-      );
     }
 
     function subscribeToCloudRoom() {
@@ -2074,125 +2030,83 @@
         unsubscribeCloud = null;
       }
       if (!db || !currentUser) return;
-
       const ref = getSharedDocRef();
       if (!ref) return;
 
       unsubscribeCloud = onSnapshot(ref, (snap) => {
-        const prevStatus = cloudStatus;
         cloudStatus = "online";
-        if (isSavingToCloud) return;
-
-        let changed = false;
-
         if (snap.exists()) {
           const data = snap.data() || {};
+          let changed = false;
 
           if (typeof data.itineraryJson === "string" && data.itineraryJson.trim()) {
             try {
               const parsedTrip = JSON.parse(data.itineraryJson);
               if (isValidTripData(parsedTrip)) {
                 const { data: enriched, mutated } = enrichTripDataWithDefaults(parsedTrip);
-                const nextTripStr = JSON.stringify(enriched);
-                const curTripStr = JSON.stringify(tripData);
-                if (nextTripStr !== curTripStr) {
-                  tripData = enriched;
-                  saveCachedTripData(enriched);
-                  if (selectedDay >= tripData.days.length) selectedDay = 0;
-                  changed = true;
-                }
-                if (mutated) {
-                  pushStateToCloud({ includeItinerary: true });
-                }
+                tripData = enriched;
+                saveCachedTripData(enriched);
+                if (selectedDay >= tripData.days.length) selectedDay = 0;
+                changed = true;
+                if (mutated) pushStateToCloud({ includeItinerary: true });
               }
             } catch (e) {}
           }
 
           if (typeof data.bookmarksJson === "string") {
-            const curBm = localStorage.getItem(BOOKMARKS_KEY) || "[]";
-            if (data.bookmarksJson !== curBm) {
-              try {
-                const parsedBm = JSON.parse(data.bookmarksJson);
-                if (Array.isArray(parsedBm)) {
-                  localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsedBm));
-                  changed = true;
-                }
-              } catch (e) {}
-            }
+            try {
+              const parsedBm = JSON.parse(data.bookmarksJson);
+              if (Array.isArray(parsedBm)) {
+                localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsedBm));
+                changed = true;
+              }
+            } catch (e) {}
           }
 
           if (typeof data.expensesJson === "string") {
-            const curExp = localStorage.getItem(EXPENSES_KEY) || "{}";
-            if (data.expensesJson !== curExp) {
-              try {
-                const parsedExp = JSON.parse(data.expensesJson);
-                if (parsedExp && typeof parsedExp === "object") {
-                  localStorage.setItem(EXPENSES_KEY, JSON.stringify(parsedExp));
-                  changed = true;
-                }
-              } catch (e) {}
-            }
+            try {
+              const parsedExp = JSON.parse(data.expensesJson);
+              if (parsedExp && typeof parsedExp === "object") {
+                localStorage.setItem(EXPENSES_KEY, JSON.stringify(parsedExp));
+                changed = true;
+              }
+            } catch (e) {}
           }
 
           if (typeof data.mealSelectionsJson === "string") {
-            const curSel = localStorage.getItem(MEAL_SELECTIONS_KEY) || "{}";
-            if (data.mealSelectionsJson !== curSel) {
-              try {
-                const parsedSel = JSON.parse(data.mealSelectionsJson);
-                if (parsedSel && typeof parsedSel === "object") {
-                  localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(parsedSel));
-                  changed = true;
-                }
-              } catch (e) {}
-            }
+            try {
+              const parsedSel = JSON.parse(data.mealSelectionsJson);
+              if (parsedSel && typeof parsedSel === "object") {
+                localStorage.setItem(MEAL_SELECTIONS_KEY, JSON.stringify(parsedSel));
+                changed = true;
+              }
+            } catch (e) {}
           }
 
           if (typeof data.reservationsJson === "string") {
-            const curRes = localStorage.getItem(RESERVATIONS_KEY) || "{}";
-            if (data.reservationsJson !== curRes) {
-              try {
-                const parsedRes = JSON.parse(data.reservationsJson);
-                if (parsedRes && typeof parsedRes === "object") {
-                  localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(parsedRes));
-                  changed = true;
-                }
-              } catch (e) {}
-            }
+            try {
+              const parsedRes = JSON.parse(data.reservationsJson);
+              if (parsedRes && typeof parsedRes === "object") {
+                localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(parsedRes));
+                changed = true;
+              }
+            } catch (e) {}
           }
 
-          if (changed && activeExpenseTarget && document.getElementById("expenseModal")?.classList.contains("open")) {
+          if (changed && activeExpenseTarget && document.getElementById("expenseModal").classList.contains("open")) {
             renderExpenseModalContent();
           }
+          if (changed && activeMealModalTarget && document.getElementById("detailModal").classList.contains("open")) {
+            openDayMealModal(activeMealModalTarget.dayIdx, activeMealModalTarget.mealKey);
+          }
         } else {
-          // Seed room once if empty, preserving current local state
           pushStateToCloud({ includeItinerary: true, includeMealPrefs: true });
         }
-
-        if ((changed || prevStatus !== cloudStatus) && !hasActiveUserModalOpen()) {
-          renderAll();
-        } else if (prevStatus !== cloudStatus) {
-          updateSyncIndicatorsOnly();
-        }
+        renderAll();
       }, (error) => {
         console.error("Cloud sync snapshot error:", error);
         cloudStatus = "offline";
-        if (!hasActiveUserModalOpen()) renderAll();
-      });
-    }
-
-    function updateSyncIndicatorsOnly() {
-      document.querySelectorAll(".sync-pill").forEach(pill => {
-        pill.classList.remove("online", "offline");
-        if (cloudStatus === "online") {
-          pill.classList.add("online");
-          pill.textContent = `☁️ 房間：${familyRoomId}`;
-        } else if (cloudStatus === "unconfigured") {
-          pill.classList.add("offline");
-          pill.textContent = "⚙️ 雲端設定";
-        } else {
-          pill.classList.add("offline");
-          pill.textContent = "⏳ 連線中";
-        }
+        renderAll();
       });
     }
 
@@ -2209,9 +2123,7 @@
 
         onAuthStateChanged(auth, (user) => {
           currentUser = user;
-          if (user) {
-            subscribeToCloudRoom();
-          }
+          if (user) subscribeToCloudRoom();
         });
 
         if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
@@ -2239,11 +2151,7 @@
         selectedDay = 0;
         renderAll();
         const synced = await pushStateToCloud({ includeItinerary: true });
-        if (synced) {
-          showToast("✅ 已匯入新行程與餐飲資料並同步至 Firestore！");
-        } else {
-          showToast("✅ 已更新本機行程與餐飲資料（連線 Firestore 後將自動同步）");
-        }
+        showToast(synced ? "✅ 已匯入新行程並同步至 Firestore！" : "✅ 已更新本機行程（連線後將自動同步）");
         return true;
       } catch (e) {
         showToast("❌ JSON 解析失敗，請檢查括號或逗號格式");
@@ -2294,6 +2202,17 @@
       const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
       showToast(`💲 已記帳：${cleanTitle}（${disp}）`);
       return true;
+    }
+
+    function deleteEventExpense(dayIdx, itemIdx, expId) {
+      const all = getAllExpenses();
+      const key = makeEventKey(dayIdx, itemIdx);
+      if (!Array.isArray(all[key])) return;
+      all[key] = all[key].filter(e => e.id !== expId);
+      saveAllExpenses(all);
+      showToast("🗑️ 已刪除支出記錄");
+      renderExpenseModalContent();
+      renderAll();
     }
 
     function addHotelExpense(hotelIdx, title, currency, amount, rate) {
@@ -2395,7 +2314,7 @@
       });
       saveAllExpenses(all);
       const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
-      showToast(`🍽️ 已記帳 ${mealLabel}：${disp}（已計入支出總匯）`);
+      showToast(`🍽️ 已記帳 ${mealLabel}：${disp}（已計入支出總覽）`);
       return true;
     }
 
@@ -2449,7 +2368,7 @@
                     <span class="tag ${mealKey === "dinner" ? "crimson" : "green"}">${isPicked ? "已選食呢間" : "點選此餐廳"}</span>
                   </div>
                 </div>
-                <div class="dining-opt-sub">🍽️ <strong>主打：</strong>${escapeHtml(opt.signatureDishes)}</div>
+                <div class="dining-opt-sub">🍖 <strong>主打：</strong>${escapeHtml(opt.signatureDishes)}</div>
                 <div class="dining-meta-grid">
                   <div>💴 <strong>預算：</strong>${escapeHtml(opt.budget || "-")} ・ ⏳ <strong>排隊：</strong>${escapeHtml(opt.queueTime || "-")}</div>
                   <div>📅 <strong>預約：</strong>${escapeHtml(opt.bookingMethod || "-")}</div>
@@ -2519,7 +2438,7 @@
               <input id="mealRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
             </div>
           </div>
-          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitMealExpense(${dayIdx}, '${mealKey}', '${mealConfig.label}')">💾 儲存${mealConfig.label}支出（自動計入支出總匯）</button>
+          <button type="button" class="btn-action btn-exp" style="width:100%;" onclick="submitMealExpense(${dayIdx}, '${mealKey}', '${mealConfig.label}')">💾 儲存${mealConfig.label}支出（自動計入支出總覽）</button>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
@@ -2555,9 +2474,7 @@
       const amt = document.getElementById("mealAmountInput")?.value;
       const rate = document.getElementById("mealRateInput")?.value || getSavedJpyRate();
       const customName = document.getElementById("mealCustomNameInput")?.value || "";
-      if (customName.trim()) {
-        setSelectedRestaurant(dayIdx, mealKey, customName.trim());
-      }
+      if (customName.trim()) setSelectedRestaurant(dayIdx, mealKey, customName.trim());
       if (addMealExpense(dayIdx, mealKey, mealLabel, customName, cur, amt, rate)) {
         openDayMealModal(dayIdx, mealKey);
         renderAll();
@@ -2606,8 +2523,7 @@
         </div>
         <div class="sheet-sec">
           <div class="sheet-sec-label">💴 預算與排隊參考</div>
-          <div class="sheet-sec-body">• 每人預算：${escapeHtml(opt.budget || "-")}
-• 排隊時間：${escapeHtml(opt.queueTime || "-")}</div>
+          <div class="sheet-sec-body">• 每人預算：${escapeHtml(opt.budget || "-")}\n• 排隊時間：${escapeHtml(opt.queueTime || "-")}</div>
         </div>
         ${bookingSectionHtml}
         <div class="sheet-sec" style="border-left:4px solid var(--gold);">
@@ -2671,11 +2587,7 @@
       const val = document.getElementById("cardBookTimeInput")?.value || "";
       setReservationTime(dayIdx, mealKey, opt.name, val);
       closeModal("detailModal");
-      if (val.trim()) {
-        showToast(`⏰ 已標記訂枱時間：${val.trim()}`);
-      } else {
-        showToast("已清除訂枱時間標籤");
-      }
+      showToast(val.trim() ? `⏰ 已標記訂枱時間：${val.trim()}` : "已清除訂枱時間標籤");
       renderAll();
     }
 
@@ -2702,7 +2614,7 @@
       renderAll();
     }
 
-    window.openItineraryImportModal = function() {
+    function openItineraryImportModal() {
       document.getElementById("modalTime").textContent = "📥 Firestore 行程與餐飲 JSON 匯入器";
       document.getElementById("modalTitle").textContent = "匯入更新版行程 / 餐飲 JSON";
       document.getElementById("modalBody").innerHTML = `
@@ -2728,9 +2640,9 @@
         <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
-    };
+    }
 
-    window.handleItineraryFileSelect = function(ev) {
+    function handleItineraryFileSelect(ev) {
       const file = ev.target && ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2740,9 +2652,9 @@
         showToast(`📄 已載入檔案：${file.name}`);
       };
       reader.readAsText(file, "utf-8");
-    };
+    }
 
-    window.copyCurrentTripJson = async function() {
+    async function copyCurrentTripJson() {
       const text = JSON.stringify(tripData, null, 2);
       try {
         await navigator.clipboard.writeText(text);
@@ -2752,20 +2664,20 @@
         if (ta) ta.value = text;
         showToast("已將現有 JSON 填入輸入框");
       }
-    };
+    }
 
-    window.submitItineraryImport = async function() {
+    async function submitItineraryImport() {
       const ta = document.getElementById("itineraryJsonTextarea");
       if (!ta) return;
       const ok = await importItineraryJsonText(ta.value);
       if (ok) closeModal("detailModal");
-    };
+    }
 
-    window.openRoomSettingsModal = function() {
+    function openRoomSettingsModal() {
       const statusText = cloudStatus === "online"
         ? `🟢 已連線至 Firestore 房間「${familyRoomId}」（行程、餐飲、書籤、開支即時雙向同步中）`
         : (cloudStatus === "unconfigured"
-          ? "🟠 尚未填入 OsakaWeb 嘅 firebaseConfig（目前僅存於本機瀏覽器）"
+          ? "🟠 尚未填入 Firebase 設定（目前僅存於本機瀏覽器）"
           : "🟡 離線或連線中（更改會先暫存本機）");
 
       document.getElementById("modalTime").textContent = "☁️ Firebase Firestore 同步設定";
@@ -2780,7 +2692,7 @@
           <div class="exp-field" style="margin-top:6px;">
             <input id="roomCodeInput" class="exp-input" type="text" value="${escapeAttr(familyRoomId)}" placeholder="例如：family-osaka-2026" />
           </div>
-          <div class="info-meta" style="margin-top:6px;">你同太太兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、餐飲、書籤同開支。</div>
+          <div class="info-meta" style="margin-top:6px;">兩部手機用同一個房間碼（預設 <strong>family-osaka-2026</strong>），就會自動同步行程、餐飲、書籤同開支。</div>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
@@ -2789,9 +2701,9 @@
         <button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
       `;
       document.getElementById("detailModal").classList.add("open");
-    };
+    }
 
-    window.saveFamilyRoomCode = function() {
+    function saveFamilyRoomCode() {
       const val = (document.getElementById("roomCodeInput")?.value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
       if (!val) {
         showToast("請輸入英文字母或數字組成嘅房間碼");
@@ -2801,74 +2713,7 @@
       localStorage.setItem(ROOM_STORAGE_KEY, val);
       closeModal("detailModal");
       showToast(`☁️ 已切換至房間：${val}`);
-      if (currentUser) {
-        subscribeToCloudRoom();
-      }
-      renderAll();
-    };
-
-    function saveBookmarks(list) {
-      try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list)); } catch (e) {}
-      pushStateToCloud();
-    }
-
-    function isBookmarked(dayIdx, itemIdx) {
-      const key = makeEventKey(dayIdx, itemIdx);
-      return getBookmarks().some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-    }
-
-    function toggleBookmark(dayIdx, itemIdx, label) {
-      const key = makeEventKey(dayIdx, itemIdx);
-      let list = getBookmarks();
-      const exists = list.some(b => b.key === key || (b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-      if (exists) {
-        list = list.filter(b => b.key !== key && !(b.dayIdx === dayIdx && b.itemIdx === itemIdx));
-        saveBookmarks(list);
-        showToast(`✖️ 已取消書籤：${String(label || "").slice(0, 14)}`);
-      } else {
-        list.push({
-          key,
-          dayIdx,
-          itemIdx,
-          label: String(label || ""),
-          savedAt: Date.now()
-        });
-        saveBookmarks(list);
-        showToast(`🔖 已加入書籤：Day ${dayIdx + 1}・${String(label || "").slice(0, 14)}`);
-      }
-      renderAll();
-    }
-
-    function getAllExpenses() {
-      try {
-        const raw = localStorage.getItem(EXPENSES_KEY);
-        const obj = raw ? JSON.parse(raw) : {};
-        return obj && typeof obj === "object" ? obj : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveAllExpenses(obj) {
-      try { localStorage.setItem(EXPENSES_KEY, JSON.stringify(obj)); } catch (e) {}
-      pushStateToCloud();
-    }
-
-    function getEventExpenses(dayIdx, itemIdx) {
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      const list = all[key];
-      return Array.isArray(list) ? list : [];
-    }
-
-    function deleteEventExpense(dayIdx, itemIdx, expId) {
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      if (!Array.isArray(all[key])) return;
-      all[key] = all[key].filter(e => e.id !== expId);
-      saveAllExpenses(all);
-      showToast("🗑️ 已刪除支出記錄");
-      renderExpenseModalContent();
+      if (currentUser) subscribeToCloudRoom();
       renderAll();
     }
 
@@ -3029,11 +2874,8 @@
 
     function toggleExpandEvent(dayIdx, itemIdx) {
       const key = makeEventKey(dayIdx, itemIdx);
-      if (expandedEvents.has(key)) {
-        expandedEvents.delete(key);
-      } else {
-        expandedEvents.add(key);
-      }
+      if (expandedEvents.has(key)) expandedEvents.delete(key);
+      else expandedEvents.add(key);
       renderAll();
     }
 
@@ -3270,10 +3112,7 @@
         ${statusBanner}
         <div class="sheet-sec">
           <div class="sheet-sec-label">📍 酒店資料與入住備註</div>
-          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}
-電話：${escapeHtml(h.tel)}
-時間：${escapeHtml(h.time)}
-備註：${escapeHtml(h.note)}</div>
+          <div class="sheet-sec-body">地址：${escapeHtml(h.addr)}\n電話：${escapeHtml(h.tel)}\n時間：${escapeHtml(h.time)}\n備註：${escapeHtml(h.note)}</div>
         </div>
         <div class="sheet-sec traffic">
           <div class="sheet-sec-label">💳 ${isPaid ? "新增另一筆住宿/稅項支出" : "登記住宿實付金額（轉為已付款）"}</div>
@@ -3380,8 +3219,7 @@
               const orig = formatOriginalCurrency(r);
               const extra = r.currency === "JPY" ? `（匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}）` : "";
               return `• [${r.category}] ${r.title}：${orig}${extra}`;
-            }).join("
-")}</div>
+            }).join("\n")}</div>
           </div>
         `;
       }
@@ -3398,32 +3236,11 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function openInfoModal(badge, title, lines, mapQuery = null) {
-      document.getElementById("modalTime").textContent = badge;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = lines.map(l => `
-        <div class="sheet-sec ${l.type || ""}">
-          <div class="sheet-sec-label">${escapeHtml(l.label)}</div>
-          <div class="sheet-sec-body">${escapeHtml(l.text)}</div>
-        </div>
-      `).join("");
-
-      let actions = "";
-      if (mapQuery) {
-        actions += `<button type="button" class="btn-action btn-map" onclick="closeModal('detailModal'); openPopupMap('${escapeAttr(mapQuery)}', '${escapeAttr(title)}')">📍 地圖</button>`;
-      }
-      actions += `<button type="button" class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>`;
-      document.getElementById("modalActions").innerHTML = actions;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
     function closeModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("open");
-      if (id === "mapModal") {
-        document.getElementById("mapIframe").src = "about:blank";
-      }
+      if (id === "mapModal") document.getElementById("mapIframe").src = "about:blank";
     }
 
     function renderEventCard(dayIdx, itemIdx) {
@@ -3582,7 +3399,7 @@
 
       const filterBarHtml = `
         <div class="status-bar">
-          <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP$${limitText}/人</span>
+          <span class="status-pill st-today">🦀 嚴格不吃蟹 ・ 晚餐上限 JP¥${limitText}/人</span>
           <span class="info-meta" style="margin:0;">點擊餐廳卡片睇主打食咩、食評及訂枱</span>
         </div>
         <div class="filter-row">
@@ -3641,7 +3458,7 @@
             <div class="meal-slot-block">
               <div class="meal-slot-title">
                 <span>${slot.icon} ${slot.label}</span>
-                <span class="info-meta" style="margin:0;font-size:12px;">${list.length} 間選擇</span>
+                <span class="info-meta" style="margin:0;font-size:11px;">${list.length} 間選擇</span>
               </div>
               ${cardsHtml}
             </div>
@@ -3651,7 +3468,7 @@
         return `
           <div class="info-card" style="cursor:default;">
             <div class="info-head">
-              <span class="tag">${d.day} ・ ${d.date} (${escapeHtml(d.weekday || "")})</span>
+              <span class="tag">${d.day} ・ ${d.date}</span>
               <button type="button" class="bm-jump-chip" onclick="selectDay(${dIdx})">查看當日行程 ›</button>
             </div>
             <div class="info-title">${escapeHtml(d.area)}</div>
@@ -3664,8 +3481,7 @@
       return filterBarHtml + daysHtml;
     }
 
-    // Compact single-row meal strip item (Requirement 2: reduces vertical height taken by breakfast/lunch/dinner)
-    function renderDayMealRow(dayIdx, mealKey, icon, label) {
+    function renderDayMealBox(dayIdx, mealKey, icon, label) {
       const d = tripData.days[dayIdx];
       const chosenName = getSelectedRestaurantName(dayIdx, mealKey);
       const mealExps = getMealExpenses(dayIdx, mealKey);
@@ -3674,19 +3490,18 @@
       const opts = (d && d.diningOptions && Array.isArray(d.diningOptions[mealKey])) ? d.diningOptions[mealKey] : [];
       const matchedRes = opts.map(o => getReservationInfo(dayIdx, mealKey, o.name)).find(r => r && r.time);
 
-      const displayText = chosenName || `點選揀${label}`;
+      const displayText = chosenName || `${label}（點選揀餐廳）`;
       const badges = [];
+      if (chosenName) badges.push(`<span class="meal-mini-tag pick">已選</span>`);
       if (matchedRes && matchedRes.time) badges.push(`<span class="meal-mini-tag booked">⏰ ${escapeHtml(matchedRes.time)}</span>`);
       if (mealExps.length > 0) badges.push(`<span class="meal-mini-tag paid">💲 HK$${formatMoney(mealTotalHkd)}</span>`);
-      else badges.push(`<span class="meal-mini-tag pick">${chosenName ? "改選/記帳" : "揀店/記帳"}</span>`);
+      else badges.push(`<span class="meal-mini-tag pick">+ 記帳</span>`);
 
       return `
-        <div class="meal-strip-row" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
-          <div class="meal-strip-main">
-            <span class="meal-strip-slot">${icon} ${label}：</span>
-            <span class="meal-strip-name">${escapeHtml(displayText)}</span>
-          </div>
-          <div class="meal-strip-meta">${badges.join("")}</div>
+        <div class="meal-box interactive-meal" onclick="openDayMealModal(${dayIdx}, '${mealKey}')">
+          <strong>${icon} ${label}</strong>
+          <div class="meal-selected-name">${escapeHtml(displayText)}</div>
+          <div class="meal-meta-row">${badges.join("")}</div>
         </div>
       `;
     }
@@ -3711,11 +3526,10 @@
         const syncBadgeHtml = cloudStatus === "online"
           ? `<button type="button" class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
           : (cloudStatus === "unconfigured"
-            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 雲端設定</button>`
+            ? `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⚙️ 待填設定</button>`
             : `<button type="button" class="sync-pill offline" onclick="openRoomSettingsModal()">⏳ 連線中</button>`);
 
-        const items = Array.isArray(d?.items) ? d.items : [];
-        const timelineHtml = items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
+        const timelineHtml = d.items.map((_, idx) => renderEventCard(selectedDay, idx)).join("");
 
         container.innerHTML = `
           <div class="status-bar">
@@ -3728,10 +3542,10 @@
               <span class="hero-hotel">🏨 ${escapeHtml(d.hotel)}</span>
             </div>
             <div class="hero-title">${escapeHtml(d.area)}</div>
-            <div class="hero-meals-compact">
-              ${renderDayMealRow(selectedDay, "breakfast", "🌅", "早")}
-              ${renderDayMealRow(selectedDay, "lunch", "🥪", "午")}
-              ${renderDayMealRow(selectedDay, "dinner", "🥩", "晚")}
+            <div class="hero-meals">
+              ${renderDayMealBox(selectedDay, "breakfast", "🌅", "早餐")}
+              ${renderDayMealBox(selectedDay, "lunch", "🥪", "午餐")}
+              ${renderDayMealBox(selectedDay, "dinner", "🥩", "晚餐")}
             </div>
           </div>
           <div class="timeline">${timelineHtml}</div>
@@ -3823,7 +3637,7 @@
                 </button>
               </div>
             </div>
-            <div class="hero-title" style="font-size:23px;color:var(--green);margin:8px 0 4px;">
+            <div class="hero-title" style="font-size:22px;color:var(--green);margin:8px 0 4px;">
               支出總額 (港元)：HK$${formatMoney(totalHkdSum)}
             </div>
             <div class="info-meta">
@@ -3839,9 +3653,9 @@
                 const origDisp = formatOriginalCurrency(r);
                 const hkdEq = computeHkdAmount(r);
                 const rateNote = r.currency === "JPY"
-                  ? `<span style="font-size:11.5px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
+                  ? `<span style="font-size:11px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
                   : "";
-                const evHint = r.eventTitle ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
+                const evHint = r.eventTitle ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
                 return `
                   <div class="exp-list-item" style="align-items:flex-start;">
                     <div>
@@ -3954,8 +3768,13 @@
       confirmCardReservationTime,
       clearCardReservationTime,
       saveReservationFromPopup,
+      openItineraryImportModal,
+      handleItineraryFileSelect,
+      copyCurrentTripJson,
+      submitItineraryImport,
+      openRoomSettingsModal,
+      saveFamilyRoomCode,
       openEventModal,
-      openInfoModal,
       closeModal,
       toggleBookmark
     });
@@ -3973,14 +3792,8 @@
       initCloudSync();
 
       setInterval(() => {
-        if (currentTab === "itinerary" && !hasActiveUserModalOpen()) renderAll();
+        if (currentTab === "itinerary") renderAll();
       }, 60000);
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        });
-      }
     })();
   </script>
 </body>
