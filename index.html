@@ -30,7 +30,7 @@
       --green-soft: #ecfdf5;
       --border: #e2e8f0;
       --tl-line: #cbd5e1;
-      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-top: max(env(safe-area-inset-top, 44px), 44px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
     @media (prefers-color-scheme: dark) {
@@ -59,42 +59,43 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: calc(var(--safe-top) + 104px);
+      padding-top: calc(var(--safe-top) + 114px);
       padding-bottom: calc(var(--safe-bottom) + 74px);
       line-height: 1.5;
     }
     body.no-day-strip {
-      padding-top: calc(var(--safe-top) + 58px);
+      padding-top: calc(var(--safe-top) + 66px);
     }
 
-    /* Sticky Top Header + Day Strip */
+    /* Sticky Top Header + Day Strip (Safe clearance below iPhone Dynamic Island) */
     .top-chrome {
       position: fixed;
       top: 0; left: 0; right: 0;
-      padding-top: var(--safe-top);
+      padding-top: calc(var(--safe-top) + 6px);
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #7f1d1d 100%);
       color: #fff;
       z-index: 100;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
     }
     .header-row {
-      height: 52px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 4px 14px;
       gap: 8px;
     }
     .header-title h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: 0.2px; }
     .header-title span { font-size: 11px; color: #cbd5e1; display: block; }
     .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .hdr-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11.5px;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -357,6 +358,19 @@
       background: #059669;
       color: #fff;
       border-color: #059669;
+    }
+    .ticket-badge-btn {
+      border: 1px solid rgba(190, 18, 60, 0.35);
+      background: rgba(190, 18, 60, 0.1);
+      color: var(--crimson);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
     .bm-btn {
       border: 1px solid var(--border);
@@ -643,6 +657,7 @@
     .btn-map { background: #047857; color: #fff; }
     .btn-bm { background: #d97706; color: #fff; }
     .btn-exp { background: #059669; color: #fff; }
+    .btn-ticket { background: #be123c; color: #fff; }
     .btn-close { background: var(--primary); color: #fff; }
 
     /* Toast */
@@ -687,7 +702,7 @@
     <button class="nav-btn active" data-nav="itinerary" onclick="switchTab('itinerary', this)"><span class="nav-icon">🗓️</span>每日時間軸</button>
     <button class="nav-btn" data-nav="hotels" onclick="switchTab('hotels', this)"><span class="nav-icon">🏨</span>住宿行李</button>
     <button class="nav-btn" data-nav="food" onclick="switchTab('food', this)"><span class="nav-icon">🥩</span>精選飲食</button>
-    <button class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">🎫</span>票務開支</button>
+    <button class="nav-btn" data-nav="tickets" onclick="switchTab('tickets', this)"><span class="nav-icon">💰</span>支出總覽</button>
   </nav>
 
   <!-- Event Detail Bottom Sheet Modal -->
@@ -753,9 +768,9 @@
     const ROOM_STORAGE_KEY = "osaka2026_family_room_id_v1";
     const BOOKMARKS_KEY = "osaka2026_bookmarks_list_v1";
     const EXPENSES_KEY = "osaka2026_event_expenses_v1";
+    const JPY_RATE_KEY = "osaka2026_jpy_to_hkd_rate_v1";
     const EXPENSE_CATEGORIES = ["餐飲", "交通", "門票", "購物", "住宿/行李", "其他"];
-
-    // =========================================================================
+    const DEFAULT_JPY_RATE = 0.052; // 1 JPY = 0.052 HKD (即 100 JPY ≈ 5.2 HKD)
     // OsakaWeb firebaseConfig (專案：Osaka20261217)
     // =========================================================================
     const USER_FIREBASE_CONFIG = {
@@ -793,6 +808,7 @@
               traffic: "太太與仔仔 11:45 太古站乘港島綫至中環站步行至香港站，搭 12:30 機場快綫；爸爸 12:00 南昌站乘東涌綫至九龍站搭 12:33 同班列車會合，約 12:54 抵達機場。",
               tip: "刷八達通或預訂二維碼乘車；出發前 48 小時填妥 Visit Japan Web 並截圖保存 3 人 QR Code。",
               detail: "• 家庭成員：2 位成人＋1 位 13 歲少年（按 3 成人計）。\n• 證件檢查：出門前再次確認帶齊 3 本有效實體護照（退稅與酒店入住均需實體護照）。",
+              ticketInfo: "• 機場快綫（香港/九龍站 ➔ 機場）：約 HK$315–$345（3人）\n• 備註：太太及仔仔香港站 12:30 上車；爸爸九龍站 12:33 同車會合；可用八達通或預訂二維碼車票。",
               mapQuery: "香港國際機場"
             },
             {
@@ -801,6 +817,7 @@
               traffic: "前往 HK Express UO688 櫃檯辦理登機與行李寄艙（起飛前 60 分鐘關櫃），隨後辦理出境及安檢前往登機閘口，14:45 起飛。",
               tip: "鋰電池、行動電源（尿袋）必須手提上機，嚴禁放入寄艙行李。",
               detail: "• 航班編號：HK Express UO688\n• 起飛時間：14:45 香港國際機場 (HKG)\n• 預計抵達：19:20 關西國際機場第 1 航廈 (KIX T1)",
+              ticketInfo: "• 去程機票（HK Express UO688）：已預付（來回機票合共 HK$13,073）\n• Visit Japan Web 入境及海關申報：免費 (JP¥0)，出發前 48 小時填妥並截圖 3 人 QR Code。",
               mapQuery: "香港國際機場一號客運大樓"
             },
             {
@@ -809,6 +826,7 @@
               traffic: "下機後跟隨指示辦理入境審查及海關申報（出示 Visit Japan Web QR Code），取行李後乘升降機上 2 樓經天橋步行往關西機場站，掃南海數位 QR 票入閘搭 20:35 特急 Rapi:t 指定席。",
               tip: "南海官網數位 QR 票可直接掃碼入閘，免排隊兌換實體票；車廂設大型行李專用架與密碼鎖。",
               detail: "• 車程約 38 分鐘直達南海難波站。\n• 若入境較預期早，可於網上改簽更早一班 Rapi:t 座位。",
+              ticketInfo: "• 南海特急 Rapi:t ＋ 地鐵四橋線套票：JP¥4,950（3人）\n• 購票方式：南海電鐵官網預購數位 QR 票，手機直接掃碼入閘，免排隊兌換實體票。",
               mapQuery: "關西國際機場站"
             },
             {
@@ -839,6 +857,7 @@
               traffic: "07:15 由西梅田步行至 JR 大阪站，搭 JR 環狀線至西九條站轉乘 JR 夢咲線（或直通列車）至環球城站（Universal City），步行約 5 分鐘抵 USJ 大門。",
               tip: "不買 Express Pass 採「一頭一尾」攻防！過閘後首 5 分鐘內務必開啟 USJ 官方 App 抽取「超級任天堂世界」區域入場整理券（優先鎖定 16:00 亮燈時段）。",
               detail: "• 建議 07:30–07:45 抵達大門排隊，通常會較官方表定時間提早開園。\n• 出門前確認已在 USJ App 預先掃描綁定 3 張門票 QR Code。",
+              ticketInfo: "• 日本環球影城 (USJ) 1 日門票：約 JP¥25,800–32,700（3位成人計，視乎當日浮動票價）\n• 購票建議：提前於官網或 Klook / KKday 購買電子 QR 門票並預先掃描入 USJ 官方 App；不買 Express Pass，入園後即時用 App 免費搶「超級任天堂世界」入場整理券。",
               mapQuery: "日本環球影城"
             },
             {
@@ -885,6 +904,7 @@
               traffic: "西梅田站搭地鐵四橋線至本町站，轉乘中央線至大阪港站（1 號出口步行約 5 分鐘）抵海遊館。",
               tip: "建議提前網上購買指定入場時段門票免排隊；館內全暖氣非常適合冬日親子。",
               detail: "• 午餐於隔壁天保山 Marketplace「浪花美食橫丁」享用（推薦北極星蛋包飯、自由軒咖哩，避開蟹類）。\n• 餐後可視天氣決定是否搭乘天保山大摩天輪。",
+              ticketInfo: "• 大阪海遊館電子門票：約 JP¥2,700–3,500／成人（3人約 JP¥8,100–10,500，視乎平日/假日浮動）\n• 購票建議：出發前數日於海遊館官網預約指定入場時段（e-ticket），到場直接掃 QR Code 入場。",
               mapQuery: "大阪海遊館"
             },
             {
@@ -915,6 +935,7 @@
               traffic: "西梅田站搭地鐵四橋線至難波站，轉乘 09:20 近鐵奈良線「快速急行」直達近鐵奈良站（2 號出口設升降機），步行或乘市巴士往奈良公園與東大寺。",
               tip: "餵鹿餅時先把紙條撕掉，餵完攤開雙手示意沒有食物；冬日奈良較市區低 2–3 度，注意保暖。",
               detail: "• 近鐵快速急行無需額外特急券，直接刷 Apple Pay Suica / ICOCA 即可搭乘。\n• 東大寺參道平坦好走，適合一家大小慢慢參觀。",
+              ticketInfo: "• 近鐵奈良線「快速急行」：刷 Apple Pay Suica / ICOCA 拍卡入閘（約 JP¥680／程／人，無需買特急券）\n• 東大寺大佛殿門票：JP¥800／成人（3人合共 JP¥2,400，現場售票處購買）",
               mapQuery: "東大寺"
             },
             {
@@ -983,6 +1004,7 @@
               traffic: "12:30 搭接駁車至纜車站，乘空中纜車登上六甲山頂站，轉乘六甲山上巴士直達「六甲山滑雪場 (Rokko Snow Park)」。",
               tip: "場內設有專為親子設計的「雪樂園 (Snow Land)」玩雪區（可玩雪盆、堆雪人），並可現場租借防寒雪衣、雪褲與雪靴。",
               detail: "• 山上氣溫接近 0°C 或以下，務必戴好冷帽、手套及圍巾。\n• 16:30 結束玩雪，搭山上巴士轉六甲纜車下山至六甲纜車下站。",
+              ticketInfo: "• 六甲有馬空中纜車（單程）：JP¥1,050／成人（3人 JP¥3,150）\n• 六甲山滑雪場 (Rokko Snow Park) 入園門票：約 JP¥2,500–3,000／人（玩雪盆、租借雪衣雪褲及雪靴另計）",
               mapQuery: "六甲山滑雪場"
             },
             {
@@ -1013,6 +1035,7 @@
               traffic: "京都站前巴士站乘市巴士 206 號至「清水道」站下車，沿緩坡步行上清水寺參拜，隨後經三年坂、二年坂一路下坡漫步至八坂神社與祇園。",
               tip: "先搭車上清水寺再沿二三年坂一路「下坡」行往祇園，比逆向爬坡省力得多；石板路較滑，建議穿防滑鞋。",
               detail: "• 沿途可品嚐抹茶雪糕、八橋甜點及購買京都限定伴手禮。",
+              ticketInfo: "• 清水寺參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場購買）\n• 京都市巴士：單程 JP¥230／成人（刷 Suica / ICOCA 拍卡）",
               mapQuery: "清水寺"
             },
             {
@@ -1043,6 +1066,7 @@
               traffic: "搭乘 14:02 嵯峨野觀光小火車由嵯峨站往龜岡站（約 25 分鐘），抵達後出站步行約 8–10 分鐘平路至 JR 馬堀站，搭 JR 嵯峨野線返回京都市區。",
               tip: "冬季強烈建議預訂 1–4 號「有玻璃窗車廂」（避開無窗富貴號冷風）；單數號 A/B 座位靠近保津川峽谷景觀。",
               detail: "• JR 馬堀站往京都方向班次頻密，約 25 分鐘即返抵京都站。",
+              ticketInfo: "• 嵯峨野觀光小火車車票：JP¥880／成人（3人合共 JP¥2,640）\n• 購票提醒：乘車日前 1 個月於官網開賣，務必預訂 1–4 號有窗車廂（避開 5 號無窗富貴號）。",
               mapQuery: "小火車嵯峨站"
             },
             {
@@ -1065,6 +1089,7 @@
               traffic: "京都站前巴士站乘市巴士（205 / 208 號）或 JR 嵯峨野線 1 站至「梅小路京都西站」步行 2 分鐘即達博物館。",
               tip: "週五正常開館！館內展出 53 輛真實蒸汽火車、新幹線 0 系及模擬駕駛體驗，全室內暖氣舒適好逛。",
               detail: "• 12:30 返回京都站 Porta 地下街或伊勢丹百貨享用午餐。",
+              ticketInfo: "• 京都鐵道博物館門票：JP¥1,500／成人（3人合共 JP¥4,500）\n• 購票方式：現場售票機或便利店預售電子票均可。",
               mapQuery: "京都鐵道博物館"
             },
             {
@@ -1073,6 +1098,7 @@
               traffic: "京都站前 B3 乘車處搭市巴士 205 號直達「金閣寺道」站（車程約 40 分鐘），步行 3 分鐘入園。",
               tip: "金閣寺 17:00 閉園（最後入場約 16:30），務必於 15:30 前抵達，午後陽光照射金閣倒影最清晰。",
               detail: "• 參觀完畢可乘巴士返四條烏丸或京都站。",
+              ticketInfo: "• 金閣寺（鹿苑寺）參拜門票：JP¥500／成人（3人合共 JP¥1,500，現場入口購買）",
               mapQuery: "金閣寺"
             },
             {
@@ -1095,6 +1121,7 @@
               traffic: "今日不寄黑貓宅急便！全家自攜 3 件大行李，由烏丸御池站 6 號出口升降機搭地鐵烏丸線至京都站，前往 JR 京都站 30 號月台乘搭 08:45（Haruka 13 號）或 09:30（Haruka 15 號）直達關西機場（約 75–80 分鐘）。",
               tip: "Haruka 車廂頭尾設有大型行李專用置物架；預先購買指定席確保全家連座。",
               detail: "• 預計 10:00–10:50 抵達關西機場站。",
+              ticketInfo: "• JR 特急 Haruka（京都 ➔ 關西機場）指定席：約 JP¥2,200–3,600／人（視乎購買外國人優惠票或正價指定席，3人約 JP¥6,600–10,800）\n• 購票建議：提前於 JR West 官網或旅遊平台預購外國人優惠指定席車票並於京都站綠色售票機取票。",
               mapQuery: "JR京都站"
             },
             {
@@ -1168,9 +1195,39 @@
         Array.isArray(data.days) &&
         data.days.length > 0 &&
         Array.isArray(data.hotels) &&
-        Array.isArray(data.food) &&
-        Array.isArray(data.tickets)
+        Array.isArray(data.food)
       );
+    }
+
+    function getSavedJpyRate() {
+      const v = parseFloat(localStorage.getItem(JPY_RATE_KEY) || "");
+      return !isNaN(v) && v > 0 ? v : DEFAULT_JPY_RATE;
+    }
+
+    function saveJpyRate(rate) {
+      const num = parseFloat(rate);
+      if (!isNaN(num) && num > 0) {
+        try { localStorage.setItem(JPY_RATE_KEY, String(num)); } catch (e) {}
+      }
+    }
+
+    function computeHkdAmount(record) {
+      const amt = Number(record && record.amount) || 0;
+      const cur = (record && record.currency) || "HKD";
+      if (cur === "JPY") {
+        const rate = Number(record && record.rate) > 0 ? Number(record.rate) : getSavedJpyRate();
+        return amt * rate;
+      }
+      return amt;
+    }
+
+    function formatOriginalCurrency(record) {
+      const amt = Number(record && record.amount) || 0;
+      const cur = (record && record.currency) || "HKD";
+      if (cur === "JPY") {
+        return `¥${formatMoney(amt)}`;
+      }
+      return `HK$${formatMoney(amt)}`;
     }
 
     function loadCachedTripData() {
@@ -1349,37 +1406,84 @@
           }
         });
       } catch (err) {
-        console.error("Firebase init failed:", err);
+        console.error("Firebase init error:", err);
         cloudStatus = "offline";
         renderAll();
       }
     }
 
-    // Import new itinerary JSON into Firestore (and local cache)
-    async function importItineraryJsonText(rawJson) {
-      let parsed;
+    async function importItineraryJsonText(rawText) {
+      const trimmed = String(rawText || "").trim();
+      if (!trimmed) {
+        showToast("請貼上行程 JSON 內容");
+        return false;
+      }
       try {
-        parsed = JSON.parse(rawJson);
-      } catch (err) {
-        showToast("❌ JSON 格式有誤，請檢查括號或逗號");
+        const parsed = JSON.parse(trimmed);
+        if (!isValidTripData(parsed)) {
+          showToast("JSON 格式不完整，必須包含 days、hotels 及 food 陣列");
+          return false;
+        }
+        tripData = parsed;
+        saveCachedTripData(parsed);
+        if (selectedDay >= tripData.days.length) selectedDay = 0;
+        renderAll();
+
+        if (db && currentUser) {
+          const synced = await pushStateToCloud({ includeItinerary: true });
+          if (synced) {
+            showToast("✅ 新行程已成功匯入並同步至 Firestore！");
+          } else {
+            showToast("⚠️ 已更新本機行程，但 Firestore 寫入失敗");
+          }
+        } else {
+          showToast("✅ 已更新本機行程（離線模式）");
+        }
+        return true;
+      } catch (e) {
+        showToast("❌ JSON 語法錯誤，請檢查括號或引號");
         return false;
       }
-      if (!isValidTripData(parsed)) {
-        showToast("❌ 缺少 days / hotels / food / tickets 陣列");
+    }
+
+    function addEventExpense(dayIdx, itemIdx, category, title, currency, amount, rate) {
+      const num = parseFloat(amount);
+      if (!title.trim() || isNaN(num) || num <= 0) {
+        showToast("請輸入有效嘅支出標題同大於 0 嘅金額");
         return false;
       }
-
-      tripData = parsed;
-      saveCachedTripData(parsed);
-      if (selectedDay >= tripData.days.length) selectedDay = 0;
-
-      const pushed = await pushStateToCloud({ includeItinerary: true });
-      renderAll();
-      if (pushed) {
-        showToast("✅ 已匯入新行程並同步至 Firestore！");
-      } else {
-        showToast("✅ 已更新本機行程（若未連線 Firestore，重整後請再同步）");
+      const cleanCur = currency === "JPY" ? "JPY" : "HKD";
+      let cleanRate = 1;
+      if (cleanCur === "JPY") {
+        const parsedRate = parseFloat(rate);
+        if (isNaN(parsedRate) || parsedRate <= 0) {
+          showToast("請輸入有效嘅日元兌港元匯率（例如 0.052）");
+          return false;
+        }
+        cleanRate = parsedRate;
+        saveJpyRate(cleanRate);
       }
+
+      const d = tripData.days[dayIdx];
+      const it = d && d.items && d.items[itemIdx];
+      const all = getAllExpenses();
+      const key = makeEventKey(dayIdx, itemIdx);
+      if (!Array.isArray(all[key])) all[key] = [];
+      all[key].push({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        dayNum: d ? d.dayNum : dayIdx + 1,
+        dayLabel: d ? `${d.day} (${d.date})` : `Day ${dayIdx + 1}`,
+        eventTitle: it ? it.title : "",
+        category: category || "其他",
+        title: title.trim(),
+        currency: cleanCur,
+        amount: num,
+        rate: cleanRate,
+        createdAt: Date.now()
+      });
+      saveAllExpenses(all);
+      const disp = cleanCur === "JPY" ? `¥${formatMoney(num)}` : `HK$${formatMoney(num)}`;
+      showToast(`💲 已新增支出：${title.trim()} (${disp})`);
       return true;
     }
 
@@ -1542,26 +1646,6 @@
       return Array.isArray(list) ? list : [];
     }
 
-    function addEventExpense(dayIdx, itemIdx, category, title, amount) {
-      const num = parseFloat(amount);
-      if (!title.trim() || isNaN(num) || num <= 0) {
-        showToast("請輸入有效嘅支出標題同大於 0 嘅金額");
-        return false;
-      }
-      const all = getAllExpenses();
-      const key = makeEventKey(dayIdx, itemIdx);
-      if (!Array.isArray(all[key])) all[key] = [];
-      all[key].push({
-        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-        category: category || "其他",
-        title: title.trim(),
-        amount: num
-      });
-      saveAllExpenses(all);
-      showToast(`💲 已新增支出：${title.trim()} (${formatMoney(num)})`);
-      return true;
-    }
-
     function deleteEventExpense(dayIdx, itemIdx, expId) {
       const all = getAllExpenses();
       const key = makeEventKey(dayIdx, itemIdx);
@@ -1669,6 +1753,15 @@
       }
     }
 
+    function returnToItinerary() {
+      currentTab = "itinerary";
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === "itinerary");
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function switchTab(tab, btn) {
       currentTab = tab;
       document.querySelectorAll(".nav-btn").forEach(b => {
@@ -1700,23 +1793,32 @@
       if (!activeExpenseTarget) return;
       const { dayIdx, itemIdx } = activeExpenseTarget;
       const list = getEventExpenses(dayIdx, itemIdx);
-      const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const totalHkd = list.reduce((sum, r) => sum + computeHkdAmount(r), 0);
+      const currentRate = getSavedJpyRate();
 
       const catOptions = EXPENSE_CATEGORIES.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
 
       const rowsHtml = list.length > 0
-        ? list.map(r => `
-            <div class="exp-list-item">
-              <div>
-                <span class="tag green" style="margin-right:6px;">${escapeHtml(r.category)}</span>
-                <strong>${escapeHtml(r.title)}</strong>
+        ? list.map(r => {
+            const origStr = formatOriginalCurrency(r);
+            const hkdVal = computeHkdAmount(r);
+            const rateSub = (r.currency === "JPY")
+              ? `<div style="font-size:11px;color:var(--muted);">匯率 ${r.rate} ➔ 約 HK$${formatMoney(hkdVal)}</div>`
+              : "";
+            return `
+              <div class="exp-list-item">
+                <div>
+                  <span class="tag green" style="margin-right:6px;">${escapeHtml(r.category)}</span>
+                  <strong>${escapeHtml(r.title)}</strong>
+                  ${rateSub}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <span style="font-weight:800;color:var(--green);">${origStr}</span>
+                  <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
+                </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                <span style="font-weight:800;color:var(--green);">$${formatMoney(r.amount)}</span>
-                <button class="exp-del-btn" onclick="deleteEventExpense(${dayIdx}, ${itemIdx}, '${escapeAttr(r.id)}')">刪除</button>
-              </div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<div class="info-meta" style="text-align:center;padding:10px 0;">此 Event 暫時未有支出記錄，可於上方新增。</div>`;
 
       document.getElementById("expModalContent").innerHTML = `
@@ -1728,8 +1830,21 @@
               <select id="expCategoryInput" class="exp-select">${catOptions}</select>
             </div>
             <div class="exp-field">
-              <label for="expAmountInput">金額 ($)</label>
-              <input id="expAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 120 或 3500" inputmode="decimal" />
+              <label for="expCurrencyInput">貨幣</label>
+              <select id="expCurrencyInput" class="exp-select" onchange="toggleExpenseRateField()">
+                <option value="JPY" selected>日元 (JPY ¥)</option>
+                <option value="HKD">港元 (HKD $)</option>
+              </select>
+            </div>
+          </div>
+          <div class="exp-form-grid">
+            <div class="exp-field">
+              <label for="expAmountInput">金額</label>
+              <input id="expAmountInput" class="exp-input" type="number" step="0.01" min="0" placeholder="例如 3500 或 120" inputmode="decimal" />
+            </div>
+            <div class="exp-field" id="expRateFieldWrap">
+              <label for="expRateInput">當時匯率 (1 日元 = ? 港元)</label>
+              <input id="expRateInput" class="exp-input" type="number" step="0.0001" min="0.0001" value="${currentRate}" inputmode="decimal" />
             </div>
           </div>
           <div class="exp-field" style="margin-bottom:10px;">
@@ -1742,7 +1857,7 @@
         <div class="sheet-sec">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span class="sheet-sec-label" style="margin:0;">📋 已記支出 (${list.length} 筆)</span>
-            <span style="font-size:13.5px;font-weight:800;color:var(--green);">小計：$${formatMoney(total)}</span>
+            <span style="font-size:13.5px;font-weight:800;color:var(--green);">折合港元：HK$${formatMoney(totalHkd)}</span>
           </div>
           ${rowsHtml}
         </div>
@@ -1753,16 +1868,44 @@
       `;
     }
 
+    function toggleExpenseRateField() {
+      const cur = document.getElementById("expCurrencyInput")?.value;
+      const wrap = document.getElementById("expRateFieldWrap");
+      if (wrap) {
+        wrap.style.display = cur === "JPY" ? "flex" : "none";
+      }
+    }
+
     function submitExpenseForm() {
       if (!activeExpenseTarget) return;
       const { dayIdx, itemIdx } = activeExpenseTarget;
       const cat = document.getElementById("expCategoryInput").value;
+      const cur = document.getElementById("expCurrencyInput").value;
       const title = document.getElementById("expTitleInput").value;
       const amount = document.getElementById("expAmountInput").value;
-      if (addEventExpense(dayIdx, itemIdx, cat, title, amount)) {
+      const rate = document.getElementById("expRateInput")?.value || getSavedJpyRate();
+      if (addEventExpense(dayIdx, itemIdx, cat, title, cur, amount, rate)) {
         renderExpenseModalContent();
         renderAll();
       }
+    }
+
+    function openTicketModal(dayIdx, itemIdx) {
+      const d = tripData.days[dayIdx];
+      const item = d.items[itemIdx];
+      document.getElementById("modalTime").textContent = `🎫 購票與票務詳情 ・ ${d.day}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="sheet-sec tip">
+          <div class="sheet-sec-label">🎫 需購買票券、參考價錢與預訂提示</div>
+          <div class="sheet-sec-body">${escapeHtml(item.ticketInfo || "此項目無額外購票說明。")}</div>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button class="btn-action btn-exp" onclick="closeModal('detailModal'); openExpenseModal(${dayIdx}, ${itemIdx})">💲 記錄實際購票支出</button>
+        <button class="btn-action btn-close" onclick="closeModal('detailModal')">關閉</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
     }
 
     function openEventModal(dayIdx, itemIdx) {
@@ -1772,12 +1915,20 @@
       const state = getEventTemporalState(d.isoDate, item.time);
       const stateLabel = state === "past" ? " ・ 已過時段" : (state === "current" ? " ・ 進行中" : "");
       const exps = getEventExpenses(dayIdx, itemIdx);
-      const expTotal = exps.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
 
       document.getElementById("modalTime").textContent = `${d.day} ${d.date} ・ ${item.time}${stateLabel}`;
       document.getElementById("modalTitle").textContent = item.title;
 
       let bodyHtml = "";
+      if (item.ticketInfo) {
+        bodyHtml += `
+          <div class="sheet-sec tip">
+            <div class="sheet-sec-label">🎫 購票詳情與參考價錢</div>
+            <div class="sheet-sec-body">${escapeHtml(item.ticketInfo)}</div>
+          </div>
+        `;
+      }
       if (item.traffic) {
         bodyHtml += `
           <div class="sheet-sec traffic">
@@ -1805,8 +1956,12 @@
       if (exps.length > 0) {
         bodyHtml += `
           <div class="sheet-sec">
-            <div class="sheet-sec-label">💲 此 Event 支出明細 (${exps.length} 筆・合共 $${formatMoney(expTotal)})</div>
-            <div class="sheet-sec-body">${exps.map(r => `• [${r.category}] ${r.title}：$${formatMoney(r.amount)}`).join("\n")}</div>
+            <div class="sheet-sec-label">💲 此 Event 支出明細 (${exps.length} 筆・折合 HK$${formatMoney(expTotalHkd)})</div>
+            <div class="sheet-sec-body">${exps.map(r => {
+              const orig = formatOriginalCurrency(r);
+              const extra = r.currency === "JPY" ? `（匯率 ${r.rate} ➔ HK$${formatMoney(computeHkdAmount(r))}）` : "";
+              return `• [${r.category}] ${r.title}：${orig}${extra}`;
+            }).join("\n")}</div>
           </div>
         `;
       }
@@ -1859,10 +2014,14 @@
       const statusTag = evState === "past" ? "（已過）" : (evState === "current" ? "（進行中）" : "");
       const mapQ = item.mapQuery || item.title;
       const exps = getEventExpenses(dayIdx, itemIdx);
-      const expTotal = exps.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
+
+      const ticketBtnHtml = item.ticketInfo
+        ? `<button class="ticket-badge-btn" onclick="openTicketModal(${dayIdx}, ${itemIdx})">🎫 購票</button>`
+        : "";
 
       const expChipsHtml = exps.length > 0
-        ? `<div class="tl-exp-chips">${exps.map(r => `<span class="exp-mini-chip">💲 ${escapeHtml(r.category)}・${escapeHtml(r.title)} $${formatMoney(r.amount)}</span>`).join("")}</div>`
+        ? `<div class="tl-exp-chips">${exps.map(r => `<span class="exp-mini-chip">💲 ${escapeHtml(r.category)}・${escapeHtml(r.title)} ${formatOriginalCurrency(r)}</span>`).join("")}</div>`
         : "";
 
       return `
@@ -1872,8 +2031,9 @@
             <div class="tl-head">
               <span class="time-badge">🕒 ${escapeHtml(item.time)}${statusTag}</span>
               <div class="card-tools" onclick="event.stopPropagation()">
+                ${ticketBtnHtml}
                 <button class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${dayIdx}, ${itemIdx})">
-                  ${exps.length > 0 ? `💲 $${formatMoney(expTotal)}` : "💲"}
+                  ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
                 </button>
                 <button class="bm-btn ${checked ? "checked" : ""}" onclick="toggleBookmark(${dayIdx}, ${itemIdx}, '${escapeAttr(item.title)}')">
                   ${checked ? "🔖 已書籤" : "☆ 書籤"}
@@ -1900,7 +2060,7 @@
         return `
           <div class="status-bar">
             <span class="status-pill st-upcoming">🔖 我的書籤 (0)</span>
-            <button class="bm-jump-chip" onclick="switchTab('itinerary', document.querySelector('[data-nav=\"itinerary\"]'))">← 返回每日時間軸</button>
+            <button type="button" class="bm-jump-chip" onclick="returnToItinerary()">← 返回每日時間軸</button>
           </div>
           <div class="info-card" style="text-align:center;padding:24px 16px;">
             <div class="info-title">暫時未有書籤 Event</div>
@@ -1913,7 +2073,7 @@
         const d = tripData.days[b.dayIdx];
         const item = d.items[b.itemIdx];
         const exps = getEventExpenses(b.dayIdx, b.itemIdx);
-        const expTotal = exps.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const expTotalHkd = exps.reduce((s, r) => s + computeHkdAmount(r), 0);
         const mapQ = item.mapQuery || item.title;
         return `
           <div class="info-card" style="border-color:#f59e0b;" onclick="openEventModal(${b.dayIdx}, ${b.itemIdx})">
@@ -1921,7 +2081,7 @@
               <span class="tag warn">🔖 ${d.day} ${d.date} ・ ${escapeHtml(item.time)}</span>
               <div class="card-tools" onclick="event.stopPropagation()">
                 <button class="expense-btn ${exps.length > 0 ? "has-exp" : ""}" onclick="openExpenseModal(${b.dayIdx}, ${b.itemIdx})">
-                  ${exps.length > 0 ? `💲 $${formatMoney(expTotal)}` : "💲"}
+                  ${exps.length > 0 ? `💲 HK$${formatMoney(expTotalHkd)}` : "💲"}
                 </button>
                 <button class="bm-btn checked" onclick="toggleBookmark(${b.dayIdx}, ${b.itemIdx}, '${escapeAttr(item.title)}')">
                   取消書籤
@@ -1941,7 +2101,7 @@
       return `
         <div class="status-bar">
           <span class="status-pill st-today">🔖 我的書籤 (${validItems.length} 個 Event)</span>
-          <button class="bm-jump-chip" onclick="switchTab('itinerary', document.querySelector('[data-nav=\"itinerary\"]'))">← 返回每日時間軸</button>
+          <button type="button" class="bm-jump-chip" onclick="returnToItinerary()">← 返回每日時間軸</button>
         </div>
         ${cardsHtml}
       `;
@@ -1957,7 +2117,6 @@
       if (currentTab === "itinerary") {
         const d = tripData.days[selectedDay];
         const dayState = getDayTemporalState(d.isoDate);
-        const bmList = getBookmarks();
 
         const stHtml = dayState === "past"
           ? `<span class="status-pill st-past">⏳ 已過期日期 (${d.isoDate})</span>`
@@ -1965,7 +2124,6 @@
             ? `<span class="status-pill st-today">✨ 今日行程 (${d.isoDate})</span>`
             : `<span class="status-pill st-upcoming">📅 即將出發 (${d.isoDate})</span>`);
 
-        const bmHtml = `<button class="bm-jump-chip" onclick="switchTab('bookmarks', null)">🔖 我的書籤 (${bmList.length})</button>`;
         const syncBadgeHtml = cloudStatus === "online"
           ? `<button class="sync-pill online" onclick="openRoomSettingsModal()">☁️ Firestore 已同步</button>`
           : (cloudStatus === "unconfigured"
@@ -1976,11 +2134,8 @@
 
         container.innerHTML = `
           <div class="status-bar">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              ${stHtml}
-              ${syncBadgeHtml}
-            </div>
-            ${bmHtml}
+            ${stHtml}
+            ${syncBadgeHtml}
           </div>
           <div class="hero-card is-${dayState}">
             <div class="hero-top">
@@ -2031,41 +2186,116 @@
         let allRecords = [];
         Object.keys(allExpObj).forEach(k => {
           const arr = Array.isArray(allExpObj[k]) ? allExpObj[k] : [];
-          arr.forEach(r => allRecords.push({ ...r, key: k }));
+          arr.forEach(r => {
+            let dayNum = r.dayNum;
+            let dayLabel = r.dayLabel;
+            let eventTitle = r.eventTitle;
+            if (!dayNum || !dayLabel) {
+              const parts = String(k).split("__");
+              const foundDayIdx = tripData.days.findIndex(d => d.isoDate === parts[0]);
+              const foundItemIdx = parseInt(parts[2], 10);
+              if (foundDayIdx !== -1) {
+                const dObj = tripData.days[foundDayIdx];
+                dayNum = dObj.dayNum;
+                dayLabel = `${dObj.day} (${dObj.date})`;
+                if (!eventTitle && dObj.items && dObj.items[foundItemIdx]) {
+                  eventTitle = dObj.items[foundItemIdx].title;
+                }
+              } else {
+                dayNum = 99;
+                dayLabel = "其他日期";
+              }
+            }
+            allRecords.push({
+              ...r,
+              key: k,
+              dayNum,
+              dayLabel,
+              eventTitle: eventTitle || ""
+            });
+          });
         });
-        const loggedSum = allRecords.reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
-        const summaryCardHtml = `
-          <div class="info-card" style="border-color:#059669;">
-            <div class="info-head">
-              <span class="tag green">💲 行程 Event 記帳總覽</span>
+        const totalHkdSum = allRecords.reduce((s, r) => s + computeHkdAmount(r), 0);
+        const totalJpyOrig = allRecords.filter(r => r.currency === "JPY").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const totalHkdOrig = allRecords.filter(r => (r.currency || "HKD") === "HKD").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+        // Group records by dayNum
+        const groupedMap = new Map();
+        allRecords.forEach(r => {
+          const gKey = `${r.dayNum}__${r.dayLabel}`;
+          if (!groupedMap.has(gKey)) {
+            groupedMap.set(gKey, { dayNum: r.dayNum, dayLabel: r.dayLabel, items: [] });
+          }
+          groupedMap.get(gKey).items.push(r);
+        });
+        const groupedDays = Array.from(groupedMap.values()).sort((a, b) => a.dayNum - b.dayNum);
+
+        const heroSummaryHtml = `
+          <div class="hero-card is-today" style="border-left-color:var(--green);">
+            <div class="hero-top">
+              <span class="hero-day" style="color:var(--green);">💰 全行程支出總覽（按輸入時匯率換算）</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="bm-jump-chip" onclick="event.stopPropagation(); openItineraryImportModal()">📥 匯入行程 JSON</button>
-                <button class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="event.stopPropagation(); openRoomSettingsModal()">
+                <button class="bm-jump-chip" onclick="openItineraryImportModal()">📥 匯入行程 JSON</button>
+                <button class="sync-pill ${cloudStatus === "online" ? "online" : "offline"}" onclick="openRoomSettingsModal()">
                   ${cloudStatus === "online" ? `☁️ 房間：${escapeHtml(familyRoomId)}` : "⚙️ 雲端設定"}
                 </button>
               </div>
             </div>
-            <div class="info-title">已記 Event 支出合計：$${formatMoney(loggedSum)}</div>
-            <div class="info-box">${allRecords.length > 0
-              ? allRecords.map(r => `• [${r.category}] ${r.title}：$${formatMoney(r.amount)}`).join("\n")
-              : "尚未於各 Event 新增自訂支出記錄，點擊任何 Event 卡片頂部「💲」即可隨時加入。"}</div>
+            <div class="hero-title" style="font-size:22px;color:var(--green);margin:8px 0 4px;">
+              支出總額 (港元)：HK$${formatMoney(totalHkdSum)}
+            </div>
+            <div class="info-meta">
+              共 ${allRecords.length} 筆支出明細（原幣累計：日元 ¥${formatMoney(totalJpyOrig)} ＋ 港元 HK$${formatMoney(totalHkdOrig)}）
+            </div>
           </div>
         `;
 
-        container.innerHTML = summaryCardHtml + tripData.tickets.map(t => `
-          <div class="info-card" onclick="openInfoModal('${escapeAttr(t.cat)}', '${escapeAttr(t.name)}', [
-            {label:'💰 費用估算', text:'${escapeAttr(t.cost)}'},
-            {label:'🎫 使用與備忘', text:'${escapeAttr(t.note)}', type:'traffic'}
-          ])">
-            <div class="info-head">
-              <span class="tag">${escapeHtml(t.cat)}</span>
-              <span class="tag warn">${escapeHtml(t.cost)}</span>
+        const dayGroupsHtml = groupedDays.length > 0
+          ? groupedDays.map(g => {
+              const daySubHkd = g.items.reduce((s, r) => s + computeHkdAmount(r), 0);
+              const linesHtml = g.items.map(r => {
+                const origDisp = formatOriginalCurrency(r);
+                const hkdEq = computeHkdAmount(r);
+                const rateNote = r.currency === "JPY"
+                  ? `<span style="font-size:11px;color:var(--muted);margin-left:4px;">(匯率 ${r.rate} ≈ HK$${formatMoney(hkdEq)})</span>`
+                  : "";
+                const evHint = r.eventTitle ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📍 ${escapeHtml(r.eventTitle)}</div>` : "";
+                return `
+                  <div class="exp-list-item" style="align-items:flex-start;">
+                    <div>
+                      <div>
+                        <span class="tag green" style="margin-right:5px;">${escapeHtml(r.category)}</span>
+                        <strong>${escapeHtml(r.title)}</strong>
+                      </div>
+                      ${evHint}
+                    </div>
+                    <div style="text-align:right;flex-shrink:0;">
+                      <div style="font-weight:800;color:var(--text);">${origDisp}</div>
+                      ${rateNote}
+                    </div>
+                  </div>
+                `;
+              }).join("");
+
+              return `
+                <div class="info-card" style="cursor:default;">
+                  <div class="info-head">
+                    <span class="tag">${escapeHtml(g.dayLabel)}</span>
+                    <span class="tag green">當日折合：HK$${formatMoney(daySubHkd)}</span>
+                  </div>
+                  <div style="margin-top:8px;">${linesHtml}</div>
+                </div>
+              `;
+            }).join("")
+          : `
+            <div class="info-card" style="text-align:center;padding:24px 16px;cursor:default;">
+              <div class="info-title">暫時未有任何支出記錄</div>
+              <div class="info-meta">喺「每日時間軸」任何 Event 卡片頂部撳「💲」，揀選日元或港元並輸入金額即可記帳，呢度會自動按匯率合計成港元總額。</div>
             </div>
-            <div class="info-title">${escapeHtml(t.name)}</div>
-            <div class="info-box">${escapeHtml(t.note)}</div>
-          </div>
-        `).join("");
+          `;
+
+        container.innerHTML = heroSummaryHtml + dayGroupsHtml;
       }
     }
 
@@ -2115,11 +2345,14 @@
 
     Object.assign(window, {
       selectDay,
+      returnToItinerary,
       switchTab,
       openPopupMap,
       openExpenseModal,
+      toggleExpenseRateField,
       deleteEventExpense,
       submitExpenseForm,
+      openTicketModal,
       openEventModal,
       openInfoModal,
       closeModal,
