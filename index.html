@@ -3551,27 +3551,49 @@
           <div class="timeline">${timelineHtml}</div>
         `;
       } else if (currentTab === "hotels") {
-        container.innerHTML = tripData.hotels.map((h, hIdx) => {
+        const hotelsList = Array.isArray(tripData && tripData.hotels) && tripData.hotels.length > 0
+          ? tripData.hotels
+          : (Array.isArray(DEFAULT_TRIP_DATA.hotels) ? DEFAULT_TRIP_DATA.hotels : []);
+
+        if (hotelsList.length === 0) {
+          container.innerHTML = `
+            <div class="info-card" style="text-align:center;padding:24px 16px;cursor:default;">
+              <div class="info-title">暫時未有住宿資料</div>
+              <div class="info-meta">請檢查雲端行程資料或重新匯入行程 JSON。</div>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = hotelsList.map((h, hIdx) => {
+          const safeHotel = h || {};
           const hExps = getHotelExpenses(hIdx);
           const isPaid = hExps.length > 0;
           const paidHkd = hExps.reduce((s, r) => s + computeHkdAmount(r), 0);
           const paidOrigStr = hExps.map(r => formatOriginalCurrency(r)).join(" ＋ ");
+          const hotelName = safeHotel.name || "未命名住宿";
+          const hotelDates = safeHotel.dates || "";
+          const hotelAddr = safeHotel.addr || "";
+          const hotelTel = safeHotel.tel || "";
+          const hotelTime = safeHotel.time || "";
+          const hotelNote = safeHotel.note || "";
+
           return `
             <div class="info-card" style="${isPaid ? "border-color:rgba(5,150,105,0.45);" : ""}" onclick="openHotelExpenseModal(${hIdx})">
               <div class="info-head">
-                <span class="tag">${escapeHtml(h.dates)}</span>
+                <span class="tag">${escapeHtml(hotelDates)}</span>
                 <div style="display:flex;gap:6px;align-items:center;" onclick="event.stopPropagation()">
                   <button type="button" class="ticket-badge-btn ${isPaid ? "purchased" : ""}" onclick="openHotelExpenseModal(${hIdx})">
                     ${isPaid ? `✅ 已付款 (HK$${formatMoney(paidHkd)})` : "💳 未付款・登記金額"}
                   </button>
-                  <button type="button" class="mini-map-btn" onclick="openPopupMap('${escapeAttr(h.name)}', '${escapeAttr(h.name)}')">📍 地圖</button>
+                  <button type="button" class="mini-map-btn" onclick="openPopupMap('${escapeAttr(hotelName)}', '${escapeAttr(hotelName)}')">📍 地圖</button>
                 </div>
               </div>
-              <div class="info-title">${escapeHtml(h.name)}</div>
-              <div class="info-meta">📍 ${escapeHtml(h.addr)}</div>
-              <div class="info-meta">📞 ${escapeHtml(h.tel)} ｜ 🕒 ${escapeHtml(h.time)}</div>
+              <div class="info-title">${escapeHtml(hotelName)}</div>
+              <div class="info-meta">📍 ${escapeHtml(hotelAddr)}</div>
+              <div class="info-meta">📞 ${escapeHtml(hotelTel)} ｜ 🕒 ${escapeHtml(hotelTime)}</div>
               ${isPaid ? `<div class="tl-exp-chips"><span class="exp-mini-chip">✅ 已計入支出總覽：${escapeHtml(paidOrigStr)}（折合 HK$${formatMoney(paidHkd)}）</span></div>` : ""}
-              <div class="info-box">${escapeHtml(h.note)}</div>
+              <div class="info-box">${escapeHtml(hotelNote)}</div>
             </div>
           `;
         }).join("");
